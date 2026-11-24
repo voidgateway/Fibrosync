@@ -66,9 +66,12 @@
 .barra-nav a:hover { background: var(--bg-sunken); color: var(--text-primary); }
 .barra-nav a[aria-current="page"] { background: var(--accent-subtle); color: var(--accent); font-weight: var(--weight-strong); }
 .barra-nav a:focus-visible { outline-offset: calc(var(--focus-width) * -1); }
+/* destino que ainda não existe no código (Padrões, até a pasta padroes/ nascer): <a aria-disabled="true"> sem href */
+.barra-nav a[aria-disabled="true"] { color: var(--state-disabled-text); cursor: default; }
+.barra-nav a[aria-disabled="true"]:hover { background: transparent; color: var(--state-disabled-text); }
 .barra-nav .icone { width: 26px; height: 26px; }
 
-.barra-rodape { margin-top: auto; }
+.barra .barra-rodape { margin-top: auto; } /* .barra na frente: o ul[role="list"] do base.css zera a margem */
 .barra-rodape a { color: var(--text-tertiary); }
 
 .com-barra-conteudo { min-width: 0; }

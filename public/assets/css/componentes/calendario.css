@@ -1,0 +1,100 @@
+/* Calendário (aprovado em 11/11/2026). Serve para navegar o histórico; o seletor de data do
+   Registro usa o mesmo componente, menor (.calendario-compacto, num balão: 24/11/2026).
+   Cada dia mostra se há registro e a dor do dia (barra embaixo; o tamanho é a intensidade,
+   sempre terracota; dor 0 = traço curto). Semana começa no domingo. Dias futuros tracejados.
+   Base: redesign/revisao/componentes/calendario/02-prototipo.html.
+   HTML montado por js/componentes/calendario.js. */
+
+.calendario { --celula: var(--bg-raised); }
+[data-theme="dark"] .calendario { --celula: var(--bg-sunken); }
+
+.calendario-topo { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-4); }
+.calendario-topo .btn-icone { width: var(--size-control); padding: 0; }
+.calendario-mes { padding: 0 var(--space-3); font: var(--weight-strong) var(--text-h3-size)/1 var(--font-display); }
+.calendario-mes .icone { color: var(--text-secondary); }
+.calendario-hoje { margin-left: auto; }
+
+.calendario-semana, .calendario-grade { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-1); }
+.calendario-semana { margin-bottom: var(--space-2); }
+.calendario-semana span { text-align: center; font: var(--weight-regular) var(--text-caption-size)/1 var(--font-text); color: var(--text-tertiary); }
+.calendario-linha { display: contents; }
+
+.calendario-dia {
+  appearance: none;
+  position: relative;
+  display: block;
+  min-height: 64px;
+  padding: var(--space-2);
+  border: var(--border-width-thin) solid var(--border-subtle);
+  border-radius: var(--radius-inner);
+  background: var(--celula);
+  color: var(--text-secondary);
+  font: var(--weight-regular) var(--text-body-size)/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
+}
+[data-theme="dark"] .calendario-dia { box-shadow: inset 0 1px 2px rgb(0 0 0 / .35); }
+.calendario-dia:hover:not(:disabled) { border-color: var(--border-strong); color: var(--text-primary); }
+.calendario-dia:focus-visible { z-index: 1; outline: var(--focus-width) solid var(--focus-ring); outline-offset: 1px; }
+.calendario-dor { position: absolute; left: var(--space-2); bottom: var(--space-2); min-width: 6px; height: 6px; border-radius: 3px; background: var(--metric-pain); }
+.calendario-dia.com-registro { color: var(--text-primary); }
+.calendario-dia.hoje .calendario-n { color: var(--accent); font-weight: var(--weight-strong); }
+.calendario-dia.hoje::after {
+  content: "hoje";
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  font: var(--weight-strong) var(--text-caption-size)/1 var(--font-text);
+  color: var(--accent);
+}
+.calendario-dia[aria-selected="true"] {
+  padding: calc(var(--space-2) - (var(--border-width-strong) - var(--border-width-thin)));
+  border: var(--border-width-strong) solid var(--accent);
+  background: var(--accent-subtle);
+  box-shadow: none;
+}
+.calendario-dia[aria-selected="true"] .calendario-n { color: var(--text-primary); font-weight: var(--weight-strong); }
+/* escuro, acabamento leve (Histórico, 18/11): luz de cima no dia escolhido */
+[data-theme="dark"] .calendario-dia[aria-selected="true"] {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--accent-subtle), var(--accent) 30%) 0%, var(--accent-subtle) 80%);
+  box-shadow: inset 0 1px 0 var(--glass-border);
+}
+/* dias de outro mês: vazios (Histórico, 2ª checagem) */
+.calendario-dia.outro-mes { visibility: hidden; }
+/* dias que ainda não chegaram */
+.calendario-dia.futuro { border-style: dashed; background: transparent; box-shadow: none; color: var(--state-disabled-text); cursor: default; }
+/* dias que não dá para escolher (no seletor do Registro, os anteriores aos 7 dias) */
+.calendario-dia.fora { border-color: transparent; background: transparent; box-shadow: none; color: var(--text-tertiary); cursor: default; }
+.calendario-dia.fora .calendario-dor { opacity: .55; }
+
+/* meses e anos */
+.calendario-escolha { display: none; }
+.calendario.escolhendo .calendario-semana, .calendario.escolhendo .calendario-grade { display: none; }
+.calendario.escolhendo .calendario-escolha { display: block; }
+.calendario-ano { display: flex; align-items: center; justify-content: center; gap: var(--space-3); margin-bottom: var(--space-3); font: var(--weight-strong) var(--text-h3-size)/1 var(--font-display); }
+.calendario-meses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.calendario-meses button {
+  appearance: none;
+  min-height: var(--size-control);
+  border: var(--border-width-thin) solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--celula);
+  color: var(--text-primary);
+  font: var(--weight-regular) var(--text-body-size)/1 var(--font-text);
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--motion-ease);
+}
+.calendario-meses button:hover:not(:disabled) { border-color: var(--border-strong); }
+.calendario-meses button[aria-current="true"] { border: var(--border-width-strong) solid var(--accent); background: var(--accent-subtle); font-weight: var(--weight-strong); }
+.calendario-meses button:disabled { border-style: dashed; background: transparent; color: var(--state-disabled-text); cursor: default; }
+
+/* versão menor (seletor de data do Registro) */
+.calendario-compacto .calendario-semana, .calendario-compacto .calendario-grade { grid-template-columns: repeat(7, var(--size-control)); }
+.calendario-compacto .calendario-topo { margin-bottom: var(--space-3); }
+.calendario-compacto .calendario-mes { font-size: var(--text-body-lg-size); }
+.calendario-compacto .calendario-dia { min-height: var(--size-control); padding: var(--space-1) var(--space-2); font-size: var(--text-caption-size); }
+.calendario-compacto .calendario-dia[aria-selected="true"] { padding: calc(var(--space-1) - .5px) calc(var(--space-2) - .5px); }
+.calendario-compacto .calendario-dor { left: var(--space-1); bottom: var(--space-1); height: 4px; }
+.calendario-compacto .calendario-dia.hoje::after { display: none; } /* "hoje" não cabe: fica a cor no número */

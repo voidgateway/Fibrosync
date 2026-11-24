@@ -1,6 +1,28 @@
 const pacientesService = require('./pacientes.service');
+const registrosService = require('./registros.service');
 const registrosRepository = require('../repositories/registros.repository');
 const climaRepository = require('../repositories/clima.repository');
+
+// PONTE (24/11/2026): o registro do dia mudou de formato com o redesign (registros.service.js),
+// mas este dashboard é o antigo e ainda lê o formato de antes. Esta função traduz um registro
+// novo para o que as contas abaixo esperam. Sai junto com o dashboard, quando o Início novo entrar.
+//   dor        -> a maior medida do dia
+//   disposicao -> 10 - cansaço (o registro novo pergunta cansaço, na direção contrária)
+//   areas      -> regiões com nome
+//   sintomas   -> só o cansaço (os outros sintomas saíram do registro)
+function paraFormatoAntigo(registro) {
+  return {
+    data: registro.data,
+    dor: registrosService.dorDoDia(registro),
+    disposicao: registro.cansaco === null ? null : 10 - registro.cansaco,
+    areas: Object.entries(registro.regioes).map(([id, intensidade]) => ({
+      regiao: registrosService.NOMES_DAS_REGIOES[id],
+      intensidade,
+    })),
+    sintomas: registro.cansaco === null ? {} : { fadiga: registro.cansaco },
+    observacao: registro.observacao,
+  };
+}
 
 // regras de negócio do dashboard: transforma os registros brutos do
 // paciente nos números e mensagens que a tela só precisa exibir.
@@ -97,7 +119,10 @@ function areasMaisCitadas(registros, limite = 3) {
 function cargaDeSintomas(registros) {
   if (registros.length === 0) return null;
 
-  const cargasDiarias = registros.map((registro) => media(Object.values(registro.sintomas)));
+  const cargasDiarias = registros
+    .map((registro) => media(Object.values(registro.sintomas)))
+    .filter((carga) => carga !== null);
+  if (cargasDiarias.length === 0) return null;
 
   return {
     media: media(cargasDiarias),
@@ -118,8 +143,9 @@ function alertaDoClima(clima) {
 }
 
 function insightDisposicao(atual, anterior, dias) {
-  const mediaAtual = media(atual.map((registro) => registro.disposicao));
-  const mediaAnterior = media(anterior.map((registro) => registro.disposicao));
+  const comDisposicao = (lista) => lista.map((registro) => registro.disposicao).filter((valor) => valor !== null);
+  const mediaAtual = media(comDisposicao(atual));
+  const mediaAnterior = media(comDisposicao(anterior));
   const quando = TEXTO_PERIODO[dias];
 
   if (mediaAtual === null || mediaAnterior === null) {
@@ -191,7 +217,7 @@ function montarResumo(pacienteId, dias, hoje = new Date()) {
   const inicio = somarDias(fim, -(dias - 1));
   const inicioAnterior = somarDias(inicio, -dias);
 
-  const registros = registrosRepository.listarPorPaciente(pacienteId);
+  const registros = registrosRepository.listarPorPaciente(pacienteId).map(paraFormatoAntigo);
   const doPeriodo = filtrarPeriodo(registros, inicio, fim);
   const doPeriodoAnterior = filtrarPeriodo(registros, inicioAnterior, somarDias(inicio, -1));
 

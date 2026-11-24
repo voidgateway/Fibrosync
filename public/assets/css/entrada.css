@@ -177,3 +177,58 @@ a.voltar:hover { color: var(--text-primary); }
 @media (max-width: 480px) {
   .regras { grid-template-columns: 1fr; }
 }
+
+/* ---------- troca entre as três rotas ----------
+   Exceção ao padrão 6 do sistema de movimento (aprovada em 24/11/2026): login, cadastro e
+   trocar senha dividem o card, então ele não se dissolve com a página. O card ajusta a altura
+   no lugar, o painel fica parado e só o formulário se dissolve. Os grupos ficam na mesma
+   ordem do DOM: card (fundo), painel e formulário. */
+.entrada-card { view-transition-name: entrada-card; }
+.painel       { view-transition-name: entrada-painel; }
+.entrada-form { view-transition-name: entrada-form; }
+
+::view-transition-group(entrada-card),
+::view-transition-group(entrada-painel),
+::view-transition-group(entrada-form) {
+  animation-duration: var(--motion-page);
+  animation-timing-function: var(--motion-ease);
+}
+/* fundo do card: um retângulo liso, então pode esticar até a altura nova */
+::view-transition-old(entrada-card),
+::view-transition-new(entrada-card) { height: 100%; }
+/* painel: o mesmo nas três telas. Não esmaece nem estica; o grupo corta o que passa da
+   altura do momento, com os cantos do card */
+::view-transition-group(entrada-painel) {
+  overflow: clip;
+  border-radius: var(--radius-card) 0 0 var(--radius-card);
+}
+::view-transition-old(entrada-painel),
+::view-transition-new(entrada-painel) { animation: none; }
+/* formulário: dissolve com a curva de chegada, não linear */
+::view-transition-old(entrada-form),
+::view-transition-new(entrada-form) {
+  animation-duration: var(--motion-page);
+  animation-timing-function: var(--motion-ease);
+}
+/* vindo de fora da Entrada (landing, termos) ou indo para fora: o card só existe de um lado.
+   Aí ele entra ou sai no mesmo dissolve linear da página inteira (padrão 6), senão o painel,
+   que não esmaece, aparecia já pronto sobre a landing ainda sumindo, ou ficava até o fim. */
+::view-transition-new(entrada-card):only-child,
+::view-transition-new(entrada-painel):only-child,
+::view-transition-new(entrada-form):only-child {
+  animation: fs-fundo-entra var(--motion-page) linear both;
+}
+::view-transition-old(entrada-card):only-child,
+::view-transition-old(entrada-painel):only-child,
+::view-transition-old(entrada-form):only-child {
+  animation: fs-fundo-sai var(--motion-page) linear both;
+}
+@media (max-width: 860px) {
+  ::view-transition-group(entrada-painel) { border-radius: var(--radius-card) var(--radius-card) 0 0; }
+}
+/* reduzir movimento: nada muda de tamanho nem de lugar; sobra só o fade curto do formulário */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(entrada-card),
+  ::view-transition-group(entrada-painel),
+  ::view-transition-group(entrada-form) { animation: none; }
+}

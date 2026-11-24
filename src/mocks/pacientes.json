@@ -10,5 +10,11 @@
     "nome": "teste1",
     "email": "teste1@fibrosync.com",
     "senha": "9AgXytMncK9pE9F@"
+  },
+  {
+    "id": 3,
+    "nome": "Teste",
+    "email": "teste@fibrosync.com",
+    "senha": "9AgXytMncK9pE9F@"
   }
 ]

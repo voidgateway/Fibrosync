@@ -10,6 +10,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Urbanist:wght@400;600&display=swap" rel="stylesheet">
+<!-- SVGs do card: entram por mask-image, que o navegador só pede depois do CSS. Pedir já,
+     para estarem prontos na primeira pintura (e na troca de página). Máscara é pedida em CORS. -->
+<link rel="preload" as="image" type="image/svg+xml" crossorigin href="../../assets/marca/simbolo.svg">
+<link rel="preload" as="image" type="image/svg+xml" crossorigin href="../../assets/marca/nome.svg">
+<link rel="preload" as="image" type="image/svg+xml" crossorigin href="../../assets/icones/registrar.svg">
+<link rel="preload" as="image" type="image/svg+xml" crossorigin href="../../assets/icones/calendario.svg">
+<link rel="preload" as="image" type="image/svg+xml" crossorigin href="../../assets/icones/padroes.svg">
+<link rel="preload" as="image" type="image/svg+xml" crossorigin href="../../assets/icones/cadeado.svg">
+<link rel="preload" as="image" type="image/svg+xml" crossorigin href="../../assets/icones/mostrar-senha.svg">
 <link rel="stylesheet" href="../../assets/css/fibrosync-tokens.css">
 <link rel="stylesheet" href="../../assets/css/base.css">
 <link rel="stylesheet" href="../../assets/css/componentes/botoes.css">

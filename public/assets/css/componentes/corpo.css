@@ -1,0 +1,78 @@
+/* Mapa do corpo (aprovado em 11/11/2026, ajustes de 14/11). Registra onde dói e quanto em cada lugar.
+   Frente e costas lado a lado, silhueta neutra; organização A · régua ao lado (seletor de região,
+   régua da região e a lista "Onde dói hoje"). Região pintada pelo tamanho da dor, sempre terracota.
+   Base: o mapa em tamanho menor do Registro (redesign/revisao/telas/registro/02-prototipo.html).
+   Precisa de regua.css. HTML montado por js/componentes/corpo.js (dados em corpo-regioes.js).
+   O desenho é só para o mouse; o seletor "Região" é o caminho do teclado e do leitor de tela. */
+
+.corpo { --celula: var(--bg-raised); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+[data-theme="dark"] .corpo { --celula: var(--bg-sunken); }
+
+.corpo-vistas { display: flex; gap: var(--space-4); }
+.corpo-vista { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+.corpo-vista-nome { font: var(--weight-strong) var(--text-caption-size)/1 var(--font-text); color: var(--text-secondary); }
+.corpo-vista svg { display: block; width: 150px; height: 315px; overflow: visible; } /* canvas 200 × 420 a 75% */
+.corpo-lados { display: flex; justify-content: space-between; width: 100%; padding: 0 var(--space-1); font: var(--weight-regular) var(--text-caption-size)/1 var(--font-text); color: var(--text-secondary); }
+
+.corpo-contorno { fill: none; stroke: var(--border-strong); stroke-width: 3; stroke-linejoin: round; }
+[data-theme="dark"] .corpo-contorno { stroke: var(--text-secondary); } /* contraste do escuro (24/11/2026) */
+.corpo-fundo { fill: var(--celula); stroke: none; }
+.corpo-regiao {
+  fill: transparent;
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill var(--motion-fast) var(--motion-ease);
+}
+.corpo-regiao:hover { fill: color-mix(in oklab, var(--metric-pain-subtle), transparent 40%); }
+.corpo-regiao.marcada { fill: var(--metric-pain); fill-opacity: var(--intensidade); stroke: var(--metric-pain); stroke-opacity: .5; }
+.corpo-regiao.atual { stroke: var(--accent); stroke-width: 2.5; stroke-opacity: 1; }
+.corpo-regiao.atual:not(.marcada) { fill: var(--accent-subtle); }
+
+.corpo-painel { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.corpo-rotulo { display: block; margin-bottom: var(--space-2); font: var(--weight-strong) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-secondary); }
+.corpo-seletor {
+  width: 100%;
+  min-height: var(--size-control);
+  padding: 0 var(--space-4);
+  border: var(--border-width-thin) solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--celula);
+  color: var(--text-primary);
+  font: inherit;
+}
+.corpo-dica { font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-secondary); }
+.corpo-regua .regua-titulo { float: none; min-height: 0; margin-bottom: var(--space-2); }
+.corpo-regua .regua-titulo h3 { font: var(--weight-strong) var(--text-body-size)/1.3 var(--font-text); }
+.corpo-acoes { display: flex; justify-content: space-between; align-items: center; min-height: var(--size-control); margin-top: var(--space-2); }
+.corpo-acoes .regua-valor { color: var(--metric-pain); }
+
+.corpo-lista-titulo { margin-bottom: var(--space-2); font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-secondary); }
+.corpo-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.corpo-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 36px;
+  padding: 0 var(--space-3) 0 var(--space-1);
+  border: var(--border-width-thin) solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--celula);
+  color: var(--text-primary);
+  font: var(--weight-regular) var(--text-caption-size)/1 var(--font-text);
+  cursor: pointer;
+  transition: border-color var(--motion-fast) var(--motion-ease);
+}
+.corpo-chip:hover { border-color: var(--border-strong); }
+.corpo-chip b { display: grid; place-items: center; min-width: 26px; height: 26px; border-radius: var(--radius-pill); background: var(--metric-pain-fill); color: var(--text-on-metric); font: var(--weight-strong) var(--text-caption-size)/1 var(--font-display); }
+.corpo-chip[aria-current="true"] { border: var(--border-width-strong) solid var(--accent); }
+
+/* só leitura: dá para escolher a região e ver o valor, nada muda */
+.corpo.leitura .corpo-regiao:hover:not(.marcada) { fill: transparent; }
+
+@media (max-width: 1100px) {
+  .corpo { grid-template-columns: 1fr; }
+}

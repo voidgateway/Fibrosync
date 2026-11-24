@@ -1,0 +1,74 @@
+/* Humor (aprovado em 09/11/2026). Seis estados nominais + "Não sei", seleção múltipla.
+   Organização B · em linha: rosto 32 + rótulo + caixa de seleção.
+   Base: redesign/revisao/componentes/humor/ (02-prototipo e 03-acabamento, dose média) e o Registro.
+   Acabamento: no claro chapado; no escuro, repouso afundado e luz de cima no marcado (regra de 11/11).
+   O rosto marcado ganha volume tonal de 14% e responde com a mola inclinando −3° (movimento, 19/11).
+   HTML montado por js/componentes/humor.js. */
+
+.humor-lista { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+.humor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-control);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  border: var(--border-width-strong) solid transparent;
+  border-radius: var(--radius-control);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
+}
+.humor input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.humor-rosto { --motion-spring-tilt: -3deg; width: 32px; height: 32px; flex: none; }
+.humor-rosto svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.3125; stroke-linecap: round; stroke-linejoin: round; }
+.humor-rosto .ponto { stroke-width: 1.95; }
+.humor-texto { white-space: nowrap; }
+.humor-marca {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-left: var(--space-1);
+  border: var(--border-width-strong) solid var(--border-strong);
+  border-radius: 6px; /* raio da caixa de seleção do protótipo */
+  color: transparent;
+  transition: background-color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
+}
+.humor-marca svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* o ✓ se desenha: 240 ms com 60 ms de atraso (padrão 3) */
+.humor-marca path { stroke-dasharray: 16; stroke-dashoffset: 16; transition: stroke-dashoffset 240ms var(--motion-ease) 60ms; }
+.humor:has(input:checked) .humor-marca path { stroke-dashoffset: 0; }
+
+.humor:hover { border-color: var(--border-strong); color: var(--text-primary); }
+.humor:has(input:focus-visible) { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+
+.humor:has(input:checked) { background: var(--metric-mood-subtle); border-color: var(--metric-mood); color: var(--metric-mood); }
+.humor:has(input:checked) .humor-texto { color: var(--text-primary); font-weight: var(--weight-strong); }
+.humor:has(input:checked) .humor-marca { background: var(--metric-mood); border-color: var(--metric-mood); color: var(--bg-surface); }
+.humor:has(input:checked) .humor-rosto path:first-child { fill: currentColor; fill-opacity: .14; }
+
+/* "Não sei" não é um humor: fica neutro */
+.humor.nao-sei { background: transparent; border-style: dashed; border-color: var(--border-strong); }
+.humor.nao-sei:has(input:checked) { background: var(--bg-raised); border-style: solid; border-color: var(--text-secondary); color: var(--text-primary); }
+.humor.nao-sei:has(input:checked) .humor-marca { background: var(--text-secondary); border-color: var(--text-secondary); }
+
+/* escuro: repouso afundado com borda sutil; marcado com luz de cima */
+[data-theme="dark"] .humor:not(.nao-sei) { border-color: var(--border-subtle); box-shadow: inset 0 1px 2px rgb(0 0 0 / .35); }
+[data-theme="dark"] .humor:not(.nao-sei):has(input:checked) {
+  border-color: var(--metric-mood);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--metric-mood-subtle), var(--text-primary) 9%) 0%, var(--metric-mood-subtle) 70%);
+  box-shadow: inset 0 1px 0 var(--glass-border);
+}
+
+/* só leitura */
+.humor:has(input:disabled), .humor:has(input:disabled) input { cursor: default; }
+.humor:has(input:disabled):not(:has(input:checked)):hover { border-color: transparent; color: var(--text-secondary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .humor-marca path { transition: none; }
+}

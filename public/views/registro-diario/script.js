@@ -1,342 +1,534 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const mensagemStatus = document.getElementById("mensagem-status");
-    const etapa1 = document.getElementById("etapa-1");
-    const etapa2 = document.getElementById("etapa-2");
-    const pontos = [...document.querySelectorAll(".ponto")];
-    const escalas = [...document.querySelectorAll(".escala-controle")];
-    const cardClima = document.querySelector(".card-clima");
-    const climaCidade = document.getElementById("clima-cidade");
-    const climaCondicao = document.getElementById("clima-condicao");
-    const campoLocal = document.getElementById("campo-local");
-    const listaCidades = document.getElementById("lista-cidades");
-    const erroLocal = document.getElementById("erro-local");
+// Registro do dia (protótipo aprovado em 14/11/2026: redesign/revisao/telas/registro/02-prototipo.html).
+// Precisa de movimento.js, aviso.js, campo.js, regua.js, humor.js, corpo-regioes.js, corpo.js e calendario.js.
+//
+// - Abre o dia de hoje; ?data=AAAA-MM-DD abre outro dia (até 7 dias atrás dá para preencher e
+//   editar; antes disso, só leitura). Sem sessão ainda: ?paciente= escolhe o paciente (padrão 1).
+// - O rascunho é guardado em silêncio no navegador a cada mudança; sair com algo preenchido
+//   abre o aviso de rascunho. Nada expira enquanto a pessoa preenche.
+// - Salvar grava em POST /api/registros e volta ao Início.
+(function () {
+  var parametros = new URLSearchParams(window.location.search);
+  var pacienteId = Number(parametros.get('paciente')) || 1;
+  var DIAS_EDITAVEIS = 7;
 
-    // TODO(sessão): sem sessão, o paciente vem da URL (?paciente=1), como no dashboard.
-    const pacienteId = new URLSearchParams(window.location.search).get("paciente") || "1";
+  var MESES = window.calendario.MESES;
+  var SEMANA = window.calendario.SEMANA;
+  var iso = window.calendario.iso;
+  var maiuscula = function (texto) { return texto.charAt(0).toUpperCase() + texto.slice(1); };
 
-    const SUBTITULOS = {
-        1: "Registre como está se sentindo hoje",
-        2: "Diga sua energia e o registro pode ser salvo"
+  // ---------- o dia ----------
+  var hoje = iso(new Date());
+  var pedida = parametros.get('data');
+  var dia = pedida && /^\d{4}-\d{2}-\d{2}$/.test(pedida) && pedida <= hoje ? pedida : hoje;
+  var ehHoje = dia === hoje;
+  var leitura = diasEntre(dia, hoje) > DIAS_EDITAVEIS;
+
+  function paraData(texto) {
+    var p = texto.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+  function diasEntre(de, ate) {
+    return Math.round((paraData(ate) - paraData(de)) / 86400000);
+  }
+  function horaAgora() {
+    var agora = new Date();
+    return String(agora.getHours()).padStart(2, '0') + ':' + String(agora.getMinutes()).padStart(2, '0');
+  }
+  // '09:00' -> '9h' · '15:02' -> '15h02'
+  function horaCurta(hora) {
+    var p = hora.split(':');
+    return Number(p[0]) + 'h' + (p[1] === '00' ? '' : p[1]);
+  }
+
+  // mantém o ?paciente= ao navegar
+  function endereco(caminho, extras) {
+    var url = new URL(caminho, window.location.href);
+    if (parametros.has('paciente')) url.searchParams.set('paciente', parametros.get('paciente'));
+    Object.keys(extras || {}).forEach(function (k) { url.searchParams.set(k, extras[k]); });
+    return url.pathname + url.search;
+  }
+
+  // ---------- estado ----------
+  function vazio() {
+    return { dor: null, horaDor: null, antes: [], regioes: {}, humor: [], horas: '', acordou: null, deitou: '', levantou: '', acordes: '', cansaco: null, obs: '' };
+  }
+  var S = vazio();
+  var salvo = false;   // o dia já tem registro no servidor
+  var mudou = false;   // há mudança que ainda não foi salva
+
+  var $ = function (s) { return document.querySelector(s); };
+  var main = $('.registro');
+
+  // ---------- componentes ----------
+  $('[data-segs="dor"]').innerHTML = window.regua.segmentos('dor');
+  $('[data-segs="cansaco"]').innerHTML = window.regua.segmentos('cansaco');
+
+  var reguaDor = window.regua.ligar($('#dor'), {
+    vazia: 'Escolha um número',
+    aoMudar: function (v) {
+      S.dor = v;
+      S.horaDor = null; // medida nova: a hora é a de quando salvar
+      mexeu();
+      desenharAntes();
+    },
+  });
+  var reguaCansaco = window.regua.ligar($('#cansaco'), {
+    vazia: 'Opcional',
+    aoMudar: function (v) { S.cansaco = v; mexeu(); },
+  });
+  var humor = window.humorLista.ligar($('#humor'), {
+    aoMudar: function (lista) { S.humor = lista; mexeu(); },
+  });
+  var mapa = window.corpo.ligar($('#mapa'), {
+    aoMudar: function (regioes) { S.regioes = regioes; mexeu(); },
+  });
+
+  // ---------- medidas anteriores do dia ----------
+  // "Antes hoje: 4 às 9h" + "Nova medida de dor" (Registro, 2ª checagem de 14/11)
+  function desenharAntes() {
+    var caixa = $('#antes');
+    var mostrar = S.antes.length > 0 || (salvo && S.dor !== null);
+    caixa.hidden = !mostrar;
+    if (!mostrar) return;
+    caixa.innerHTML = '';
+    if (S.antes.length) {
+      var rotulo = document.createElement('span');
+      rotulo.className = 'registro-antes-rotulo';
+      rotulo.textContent = 'Antes hoje:';
+      caixa.appendChild(rotulo);
+    }
+    S.antes.forEach(function (medida, i) {
+      var item = document.createElement('span');
+      item.className = 'registro-medida';
+      var texto = medida.hora ? ' às ' + horaCurta(medida.hora) : '';
+      item.innerHTML = '<b>' + medida.valor + '</b>' + texto
+        + '<button type="button" class="registro-apagar" aria-label="Apagar a medida ' + medida.valor + texto + '">'
+        + '<span class="icone icone-sm" style="--icone: url(../../assets/icones/fechar.svg)" aria-hidden="true"></span></button>';
+      item.querySelector('button').addEventListener('click', function () {
+        var tirada = S.antes.splice(i, 1)[0];
+        mexeu();
+        desenharAntes();
+        window.aviso.mostrar('Medida ' + tirada.valor + texto + ' apagada.', {
+          desfazer: function () {
+            S.antes.push(tirada);
+            S.antes.sort(function (a, b) { return (a.hora || '').localeCompare(b.hora || ''); });
+            mexeu();
+            desenharAntes();
+          },
+        });
+      });
+      caixa.appendChild(item);
+    });
+    var nova = document.createElement('button');
+    nova.type = 'button';
+    nova.className = 'btn btn-quiet';
+    nova.textContent = 'Nova medida de dor';
+    nova.addEventListener('click', function () {
+      if (S.dor !== null) S.antes.push({ valor: S.dor, hora: S.horaDor || (ehHoje ? horaAgora() : null) });
+      S.dor = null;
+      S.horaDor = null;
+      reguaDor.limpar();
+      mexeu();
+      desenharAntes();
+      $('#dor input').focus();
+    });
+    caixa.appendChild(nova);
+  }
+
+  // ---------- sono e observação ----------
+  var horas = $('#horas');
+  var acordes = $('#acordes');
+  function numero(texto) {
+    return Number(String(texto).replace(',', '.'));
+  }
+  window.campo.validarAoSair(horas, function (valor) {
+    if (!valor) return '';
+    var n = numero(valor);
+    return Number.isFinite(n) && n >= 0 && n <= 16 && Number.isInteger(n * 2) ? '' : 'Escreva de 0 a 16 horas, de meia em meia (como 6 ou 7,5).';
+  });
+  window.campo.validarAoSair(acordes, function (valor) {
+    if (!valor) return '';
+    var n = Number(valor);
+    return Number.isInteger(n) && n >= 0 && n <= 20 ? '' : 'Escreva um número inteiro de 0 a 20.';
+  });
+  [['horas', horas], ['deitou', $('#deitou')], ['levantou', $('#levantou')], ['acordes', acordes], ['obs', $('#obs')]].forEach(function (par) {
+    par[1].addEventListener('input', function () { S[par[0]] = par[1].value; mexeu(); });
+  });
+  document.querySelectorAll('#acordou input').forEach(function (radio) {
+    radio.addEventListener('change', function () { S.acordou = radio.value; mexeu(); });
+    // clicar de novo no escolhido desmarca (o campo é opcional)
+    radio.addEventListener('click', function () {
+      if (radio.dataset.estava === 'sim') {
+        radio.checked = false;
+        S.acordou = null;
+        mexeu();
+      }
+      document.querySelectorAll('#acordou input').forEach(function (r) { r.dataset.estava = r.checked ? 'sim' : ''; });
+    });
+  });
+
+  // ---------- desenhar tudo a partir do estado ----------
+  function desenhar() {
+    reguaDor.definir(S.dor);
+    reguaCansaco.definir(S.cansaco);
+    humor.definir(S.humor);
+    mapa.definir(S.regioes);
+    horas.value = S.horas;
+    acordes.value = S.acordes;
+    $('#deitou').value = S.deitou;
+    $('#levantou').value = S.levantou;
+    $('#obs').value = S.obs;
+    document.querySelectorAll('#acordou input').forEach(function (r) {
+      r.checked = r.value === S.acordou;
+      r.dataset.estava = r.checked ? 'sim' : '';
+    });
+    if (S.obs) $('#obs-mais').open = true;
+    if (S.deitou || S.levantou || S.acordes) $('#sono-mais').open = true;
+    desenharAntes();
+    desenharPainel();
+  }
+
+  // ---------- painel "Hoje até agora" ----------
+  var ITENS = [['dor', 'Dor', 'b-dor'], ['onde', 'Onde dói', 'b-onde'], ['humor', 'Humor', 'b-humor'], ['sono', 'Sono', 'b-sono'], ['cansaco', 'Cansaço', 'b-cansaco'], ['obs', 'Observação', 'b-obs']];
+  function feito(k) {
+    return {
+      dor: S.dor !== null || S.antes.length > 0,
+      onde: Object.keys(S.regioes).length > 0,
+      humor: S.humor.length > 0,
+      sono: S.horas !== '' || S.acordou !== null,
+      cansaco: S.cansaco !== null,
+      obs: S.obs.trim() !== '',
+    }[k];
+  }
+  var MARCA = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
+  function desenharPainel() {
+    var lista = $('#status');
+    lista.innerHTML = ITENS.map(function (item) {
+      var ok = feito(item[0]);
+      return '<li><button type="button" class="' + (ok ? 'feito' : '') + '" data-ir="' + item[2] + '">'
+        + '<span class="registro-marca">' + MARCA + '</span><span>' + item[1]
+        + '<span class="visualmente-oculto">' + (ok ? ', preenchido' : ', em branco') + '</span></span></button></li>';
+    }).join('');
+    lista.querySelectorAll('[data-ir]').forEach(function (botao) {
+      botao.addEventListener('click', function () { irAoBloco(botao.dataset.ir); });
+    });
+
+    var salvar = $('#salvar');
+    if (salvar.getAttribute('aria-busy') === 'true') return;
+    var temDor = feito('dor');
+    salvar.disabled = !temDor || (salvo && !mudou);
+    salvar.textContent = salvo && !mudou ? 'Tudo salvo' : salvo ? 'Salvar alterações' : 'Salvar registro';
+    $('#porque').hidden = temDor || salvo;
+    $('#limpar').hidden = salvo || !ITENS.some(function (item) { return feito(item[0]); });
+  }
+
+  function irAoBloco(id) {
+    var bloco = document.getElementById(id);
+    bloco.scrollIntoView({ behavior: window.movimento.reduzido() ? 'auto' : 'smooth', block: 'start' });
+    var detalhes = bloco.querySelector('details');
+    if (detalhes) detalhes.open = true;
+    var alvo = bloco.querySelector('input:checked, input:not([type="radio"]):not([type="checkbox"]), input, select, textarea, summary');
+    if (alvo) alvo.focus({ preventScroll: true });
+  }
+
+  // ---------- rascunho (salvo em silêncio no navegador) ----------
+  var CHAVE = 'fibrosync:rascunho:' + pacienteId + ':' + dia;
+  function algoPreenchido() {
+    return ITENS.some(function (item) { return feito(item[0]); });
+  }
+  function guardarRascunho() {
+    try {
+      if (algoPreenchido() || salvo) localStorage.setItem(CHAVE, JSON.stringify(S));
+      else localStorage.removeItem(CHAVE);
+    } catch (e) { /* sem armazenamento: o rascunho só não sobrevive à página */ }
+  }
+  function lerRascunho() {
+    try { return JSON.parse(localStorage.getItem(CHAVE)); } catch (e) { return null; }
+  }
+  function apagarRascunho() {
+    try { localStorage.removeItem(CHAVE); } catch (e) { /* sem armazenamento */ }
+  }
+
+  function mexeu() {
+    if (leitura) return;
+    mudou = true;
+    guardarRascunho();
+    desenharPainel();
+  }
+
+  // ---------- limpar tudo ----------
+  $('#limpar').addEventListener('click', function () {
+    var antes = JSON.parse(JSON.stringify(S));
+    S = vazio();
+    mudou = false;
+    apagarRascunho();
+    desenhar();
+    window.aviso.mostrar('Registro limpo.', {
+      desfazer: function () {
+        S = antes;
+        desenhar();
+        mexeu();
+      },
+    });
+  });
+
+  // ---------- salvar ----------
+  function paraEnviar() {
+    var dor = S.antes.slice();
+    if (S.dor !== null) dor.push({ valor: S.dor, hora: S.horaDor || (ehHoje ? horaAgora() : null) });
+    var temSono = S.horas !== '' || S.acordou !== null || S.deitou || S.levantou || S.acordes !== '';
+    return {
+      pacienteId: pacienteId,
+      data: dia,
+      dor: dor,
+      regioes: S.regioes,
+      humor: S.humor,
+      sono: temSono ? {
+        horas: S.horas === '' ? null : numero(S.horas),
+        acordou: S.acordou,
+        deitou: S.deitou || null,
+        levantou: S.levantou || null,
+        acordes: S.acordes === '' ? null : Number(S.acordes),
+      } : null,
+      cansaco: S.cansaco,
+      observacao: S.obs,
     };
+  }
 
-    // perguntas obrigatórias da etapa 1 e o aviso de cada uma
-    const OBRIGATORIOS = {
-        humor: "Conte como está o seu humor antes de continuar.",
-        sono: "Conte como foi seu sono antes de continuar."
+  $('#registro').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (leitura || !feito('dor')) return;
+    if (!window.campo.validarFormulario($('#registro'))) {
+      $('#sono-mais').open = $('#sono-mais').open || acordes.getAttribute('aria-invalid') === 'true';
+      return;
+    }
+    var botao = $('#salvar');
+    var editando = salvo;
+    botao.disabled = true;
+    botao.setAttribute('aria-busy', 'true');
+    var pedido = fetch('/api/registros', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(paraEnviar()),
+    }).then(function (resposta) {
+      return resposta.json().catch(function () { return {}; }).then(function (corpo) {
+        if (!resposta.ok) throw new Error(corpo.error || '');
+        return corpo;
+      });
+    });
+    window.movimento.esperar(pedido, function () { botao.textContent = 'Salvando…'; })
+      .then(function () {
+        apagarRascunho();
+        mudou = false;
+        // o Início novo mostra este aviso ao chegar (o dashboard antigo ainda não mostra)
+        try { sessionStorage.setItem('fibrosync:aviso', editando ? 'Alterações salvas.' : 'Registro salvo.'); } catch (erro) { /* sem armazenamento */ }
+        window.location.href = endereco('../dashboard/');
+      })
+      .catch(function (erro) {
+        botao.removeAttribute('aria-busy');
+        desenharPainel();
+        window.aviso.mostrar(erro.message || 'Não deu para salvar. Tente de novo em instantes.');
+      });
+  });
+
+  // ---------- sair com algo preenchido: aviso de rascunho ----------
+  var dialogo = $('#sair');
+  var destino = null;
+  function resumo() {
+    var n = Object.keys(S.regioes).length;
+    return [
+      S.dor !== null && 'Dor ' + S.dor,
+      n && n + (n > 1 ? ' regiões' : ' região'),
+      S.humor.length && 'Humor',
+      (S.horas !== '' || S.acordou) && (S.horas !== '' ? 'Sono · ' + S.horas + ' h' : 'Sono'),
+      S.cansaco !== null && 'Cansaço ' + S.cansaco,
+      S.obs.trim() && 'Observação',
+    ].filter(Boolean);
+  }
+  function abrirDialogo(para) {
+    destino = para;
+    var itens = $('#sair-itens');
+    itens.innerHTML = '';
+    resumo().forEach(function (texto) {
+      var li = document.createElement('li');
+      li.textContent = texto;
+      itens.appendChild(li);
+    });
+    dialogo.showModal();
+    window.movimento.mostrarCamada(dialogo);
+  }
+  function fecharDialogo() {
+    return window.movimento.esconderCamada(dialogo).then(function () {
+      dialogo.close();
+      dialogo.hidden = false;
+    });
+  }
+  function sair(para) {
+    if (mudou && !leitura && algoPreenchido()) abrirDialogo(para);
+    else window.location.href = para;
+  }
+  dialogo.addEventListener('cancel', function (e) {
+    e.preventDefault(); // Esc = Voltar, com a saída animada
+    fecharDialogo();
+  });
+  dialogo.addEventListener('click', function (e) {
+    var acao = e.target.closest('[data-acao]');
+    if (!acao) return;
+    var qual = acao.dataset.acao;
+    if (qual === 'voltar') return fecharDialogo();
+    if (qual === 'descartar') {
+      // guardado à parte: o Início novo poderá oferecer "Desfazer" (aviso de rascunho, 14/11)
+      try { localStorage.setItem(CHAVE + ':descartado', JSON.stringify(S)); } catch (erro) { /* sem armazenamento */ }
+      apagarRascunho();
+    }
+    // "Guardar rascunho": ele já está guardado; só sai
+    mudou = false;
+    window.location.href = destino;
+  });
+  document.querySelectorAll('[data-sair]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return; // abrir em outra aba não sai daqui
+      e.preventDefault();
+      sair(endereco(link.getAttribute('href')));
+    });
+  });
+
+  // ---------- trocar dia: calendário menor num balão ----------
+  var trocar = $('#trocar');
+  var balao = $('#seletor');
+  var cal = null;
+  function abrirBalao() {
+    balao.hidden = false;
+    trocar.setAttribute('aria-expanded', 'true');
+    window.movimento.mostrarCamada(balao);
+    if (!cal) {
+      cal = window.calendario.ligar(balao, {
+        hoje: hoje,
+        selecionado: dia,
+        compacto: true,
+        podeEscolher: function (d) { return diasEntre(d, hoje) <= DIAS_EDITAVEIS; },
+        carregarMes: function (ano, mes) {
+          var de = iso(new Date(ano, mes, 1));
+          var ate = iso(new Date(ano, mes + 1, 0));
+          return fetch('/api/registros?pacienteId=' + pacienteId + '&de=' + de + '&ate=' + ate)
+            .then(function (r) { return r.ok ? r.json() : { registros: [] }; })
+            .then(function (corpo) {
+              var mapaDores = {};
+              corpo.registros.forEach(function (r) {
+                mapaDores[r.data] = Math.max.apply(null, r.dor.map(function (m) { return m.valor; }));
+              });
+              return mapaDores;
+            });
+        },
+        aoEscolher: function (d) {
+          fecharBalao(false);
+          if (d !== dia) sair(endereco('./', { data: d }));
+        },
+      });
+    }
+    cal.focar();
+  }
+  function fecharBalao(devolverFoco) {
+    if (balao.hidden) return;
+    trocar.setAttribute('aria-expanded', 'false');
+    window.movimento.esconderCamada(balao);
+    if (devolverFoco !== false) trocar.focus();
+  }
+  trocar.addEventListener('click', function () {
+    if (balao.hidden) abrirBalao();
+    else fecharBalao();
+  });
+  balao.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') fecharBalao();
+  });
+  document.addEventListener('pointerdown', function (e) {
+    if (!balao.hidden && !balao.contains(e.target) && e.target !== trocar && !trocar.contains(e.target)) fecharBalao(false);
+  });
+
+  // ---------- cabeçalho ----------
+  function cabecalho(salvoEm) {
+    var d = paraData(dia);
+    var semana = SEMANA[d.getDay()];
+    $('#titulo').textContent = ehHoje
+      ? 'Hoje, ' + semana + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()]
+      : maiuscula(semana) + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()];
+    var anterior = SEMANA[(d.getDay() + 6) % 7];
+    $('#noite').textContent = 'Noite de ' + anterior + ' para ' + semana;
+
+    var sub = $('#sub');
+    if (salvoEm) {
+      var quando = new Date(salvoEm);
+      sub.textContent = 'Salvo às ' + horaCurta(String(quando.getHours()).padStart(2, '0') + ':' + String(quando.getMinutes()).padStart(2, '0'));
+    } else if (!ehHoje && !salvo && !leitura) {
+      sub.textContent = 'Preenchendo um dia anterior';
+    } else {
+      sub.textContent = '';
+    }
+    sub.hidden = !sub.textContent;
+    trocar.hidden = ehHoje || leitura; // como no protótipo: só ao preencher outro dia
+  }
+
+  function aplicarLeitura() {
+    main.classList.add('so-leitura');
+    $('#leitura').hidden = false;
+    $('#dor').disabled = true;
+    $('#cansaco').disabled = true;
+    humor.desabilitar(true);
+    mapa.desabilitar(true);
+    document.querySelectorAll('#acordou input').forEach(function (r) { r.disabled = true; });
+    [horas, acordes, $('#deitou'), $('#levantou'), $('#obs')].forEach(function (campo) { campo.readOnly = true; });
+  }
+
+  // ---------- carregar ----------
+  function doRegistro(registro) {
+    var medidas = registro.dor.slice();
+    var atual = medidas.pop();
+    var sono = registro.sono || {};
+    return {
+      dor: atual ? atual.valor : null,
+      horaDor: atual ? atual.hora : null,
+      antes: medidas,
+      regioes: registro.regioes || {},
+      humor: registro.humor || [],
+      horas: sono.horas === null || sono.horas === undefined ? '' : String(sono.horas).replace('.', ','),
+      acordou: sono.acordou || null,
+      deitou: sono.deitou || '',
+      levantou: sono.levantou || '',
+      acordes: sono.acordes === null || sono.acordes === undefined ? '' : String(sono.acordes),
+      cansaco: registro.cansaco,
+      obs: registro.observacao || '',
     };
+  }
 
-    // mesmo valor de --popup-duracao no style.css
-    const DURACAO_POPUP_MS = 260;
+  cabecalho(null);
+  if (leitura) aplicarLeitura();
+  desenhar();
 
-    // mensagem acima do formulário; tipo "info" muda a cor (vazia, some)
-    function mostrarMensagem(texto, tipo = "erro") {
-        mensagemStatus.textContent = texto;
-        mensagemStatus.dataset.tipo = tipo;
-    }
-
-    function criarItem(texto) {
-        const item = document.createElement("li");
-        item.textContent = texto;
-        return item;
-    }
-
-    // troca a etapa visível e o subtítulo do cabeçalho
-    function mostrarEtapa(numero) {
-        etapa1.hidden = numero !== 1;
-        etapa2.hidden = numero !== 2;
-        document.getElementById("subtitulo").textContent = SUBTITULOS[numero];
-        mostrarMensagem("");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    // cada ponto do corpo liga e desliga ao ser tocado
-    pontos.forEach((ponto) => {
-        ponto.setAttribute("aria-label", ponto.dataset.regiao);
-        ponto.addEventListener("click", () => {
-            ponto.setAttribute("aria-pressed", String(ponto.getAttribute("aria-pressed") !== "true"));
-        });
+  fetch('/api/registros/' + dia + '?pacienteId=' + pacienteId)
+    .then(function (resposta) {
+      if (!resposta.ok) throw new Error();
+      return resposta.json().then(function (corpo) { return corpo.registro; });
+    })
+    .then(function (registro) {
+      if (registro) {
+        salvo = true;
+        S = doRegistro(registro);
+      }
+      var rascunho = leitura ? null : lerRascunho();
+      if (rascunho) {
+        S = Object.assign(vazio(), rascunho);
+        mudou = true;
+      }
+      cabecalho(registro && registro.salvoEm);
+      desenhar();
+    })
+    .catch(function () {
+      var rascunho = leitura ? null : lerRascunho();
+      if (rascunho) {
+        S = Object.assign(vazio(), rascunho);
+        mudou = true;
+        desenhar();
+      }
+      window.aviso.mostrar('Não deu para carregar o registro deste dia. Tente de novo em instantes.');
     });
-
-    function locaisMarcados() {
-        return pontos.filter((ponto) => ponto.getAttribute("aria-pressed") === "true").map((ponto) => ponto.dataset.regiao);
-    }
-
-    // monta os números da escala e, a cada mudança, atualiza o preenchimento,
-    // o número em destaque e o texto lido pelo leitor de tela
-    escalas.forEach((controle) => {
-        const escala = controle.closest(".escala");
-        const maximo = Number(controle.max);
-        const [textoMinimo, textoMaximo] = [...escala.querySelectorAll(".escala-extremos span")].map((s) => s.textContent);
-        const numeros = Array.from({ length: maximo + 1 }, (_, numero) => criarItem(numero));
-
-        escala.querySelector(".escala-numeros").append(...numeros);
-
-        controle.addEventListener("input", () => {
-            const valor = Number(controle.value);
-
-            // o preenchimento acompanha o centro do polegar (22px)
-            escala.style.setProperty("--progresso", `calc(${valor / maximo} * (100% - 22px) + 11px)`);
-            numeros.forEach((item, indice) => item.classList.toggle("atual", indice === valor));
-
-            const extremo = valor === 0 ? textoMinimo : valor === maximo ? textoMaximo : "";
-            controle.setAttribute("aria-valuetext", extremo ? `${valor}, ${extremo}` : String(valor));
-        });
-
-        controle.dispatchEvent(new Event("input"));
-    });
-
-    // abre e fecha um <dialog> com a animação do CSS (.aberto); Esc e clique no
-    // fundo também fecham, e o navegador devolve o foco para quem abriu
-    function criarPopup(dialog) {
-        let gatilho = null;
-
-        function abrir(origem) {
-            if (dialog.open) return;
-            gatilho = origem;
-            gatilho.setAttribute("aria-expanded", "true");
-            dialog.showModal();
-            // espera o navegador desenhar o estado fechado antes de animar a entrada
-            requestAnimationFrame(() => requestAnimationFrame(() => dialog.classList.add("aberto")));
-        }
-
-        function fechar() {
-            if (!dialog.classList.contains("aberto")) return;
-            dialog.classList.remove("aberto");
-            gatilho.setAttribute("aria-expanded", "false");
-            setTimeout(() => dialog.close(), DURACAO_POPUP_MS);
-        }
-
-        dialog.querySelectorAll("[data-popup-fechar]").forEach((botao) => botao.addEventListener("click", fechar));
-
-        dialog.addEventListener("cancel", (evento) => {
-            evento.preventDefault();
-            fechar();
-        });
-
-        // o padding do <dialog> também é o próprio dialog: só fecha fora da caixa
-        dialog.addEventListener("click", (evento) => {
-            const area = dialog.getBoundingClientRect();
-            const fora = evento.clientX < area.left || evento.clientX > area.right ||
-                evento.clientY < area.top || evento.clientY > area.bottom;
-            if (evento.target === dialog && fora) fechar();
-        });
-
-        return { abrir, fechar };
-    }
-
-    // um único "Tem certeza?" para o "Limpar" e o "Finalizar":
-    // quem abre informa o que o "Continuar" deve fazer
-    const popupConfirmar = criarPopup(document.getElementById("popup-confirmar"));
-    let acaoConfirmada = null;
-
-    function confirmar(origem, acao) {
-        acaoConfirmada = acao;
-        popupConfirmar.abrir(origem);
-    }
-
-    document.getElementById("popup-confirmar-continuar").addEventListener("click", () => {
-        popupConfirmar.fechar();
-        acaoConfirmada?.();
-        acaoConfirmada = null;
-    });
-
-    function temAlgoPreenchido() {
-        const dados = new FormData(etapa1);
-        return locaisMarcados().length > 0 || dados.has("humor") || dados.has("sono") ||
-            escalas.some((controle) => Number(controle.value) > 0);
-    }
-
-    // "Limpar" só pede confirmação se houver algo a perder
-    const botaoLimpar = document.getElementById("botao-limpar");
-    botaoLimpar.addEventListener("click", () => {
-        if (temAlgoPreenchido()) confirmar(botaoLimpar, () => etapa1.reset());
-        else etapa1.reset();
-    });
-
-    etapa1.addEventListener("reset", () => {
-        pontos.forEach((ponto) => ponto.setAttribute("aria-pressed", "false"));
-        mostrarMensagem("");
-        // o reset do form só muda o valor depois deste evento
-        setTimeout(() => escalas.forEach((controle) => controle.dispatchEvent(new Event("input"))));
-    });
-
-    // "Próximo": confere as perguntas obrigatórias e mostra o resumo
-    etapa1.addEventListener("submit", (evento) => {
-        evento.preventDefault();
-
-        const dados = new FormData(etapa1);
-        const faltando = Object.keys(OBRIGATORIOS).find((nome) => !dados.get(nome));
-
-        if (faltando) {
-            mostrarMensagem(OBRIGATORIOS[faltando]);
-            etapa1.querySelector(`input[name="${faltando}"]`).focus();
-            return;
-        }
-
-        mostrarResumo();
-        mostrarEtapa(2);
-    });
-
-    // texto da opção marcada, como aparece na tela ("Triste", "Péssimo"...)
-    function textoMarcado(nome) {
-        return etapa1.querySelector(`input[name="${nome}"]:checked`).closest("label").textContent.trim();
-    }
-
-    // "3/5": o número grande e o máximo menor, como no Figma
-    function mostrarNota(id, controle) {
-        const total = document.createElement("small");
-        total.textContent = `/${controle.max}`;
-        document.getElementById(id).replaceChildren(controle.value, total);
-    }
-
-    // preenche o card "Tudo certo?" da etapa 2 com o que foi marcado na etapa 1
-    function mostrarResumo() {
-        const locais = locaisMarcados();
-        const resumoLocais = document.getElementById("resumo-locais");
-
-        resumoLocais.replaceChildren(...(locais.length ? locais : ["Nenhum local marcado"]).map(criarItem));
-        resumoLocais.firstChild.classList.toggle("vazio", locais.length === 0);
-
-        mostrarNota("resumo-disposicao", document.getElementById("nivel-disposicao"));
-        mostrarNota("resumo-dor", document.getElementById("nivel-dor"));
-        document.getElementById("resumo-humor").textContent = textoMarcado("humor");
-        document.getElementById("resumo-sono").textContent = textoMarcado("sono");
-    }
-
-    document.getElementById("voltar-etapa-1").addEventListener("click", () => mostrarEtapa(1));
-
-    // "Finalizar" sempre pede confirmação, sem conferir o que foi preenchido
-    etapa2.addEventListener("submit", (evento) => {
-        evento.preventDefault();
-        confirmar(evento.submitter, finalizarRegistro);
-    });
-
-    function finalizarRegistro() {
-        const dados = new FormData(etapa1);
-        const energia = new FormData(etapa2).get("energia");
-        const registro = {
-            pacienteId: Number(pacienteId),
-            locais: locaisMarcados(),
-            humor: dados.get("humor"),
-            sono: dados.get("sono"),
-            dor: Number(dados.get("dor")),
-            disposicao: Number(dados.get("disposicao")),
-            energia: energia ? Number(energia) : null
-        };
-
-        // TODO(registro): ainda não existe POST /api/registros, então o registro
-        // não é salvo. quando a rota existir, enviar `registro` aqui e só
-        // redirecionar se a resposta for ok (em erro, mostrarMensagem).
-        console.info("registro (ainda não salvo):", registro);
-
-        window.location.href = "../dashboard/index.html";
-    }
-
-    // nome e inicial do paciente no menu (o dashboard é a única rota que devolve o nome)
-    async function carregarPaciente() {
-        const usuarioNome = document.getElementById("usuario-nome");
-
-        try {
-            const resposta = await fetch(`/api/dashboard?pacienteId=${encodeURIComponent(pacienteId)}&dias=7`);
-            if (!resposta.ok) throw new Error();
-
-            const { paciente } = await resposta.json();
-            usuarioNome.textContent = paciente.nome;
-            document.getElementById("usuario-inicial").textContent = paciente.nome.trim().charAt(0).toUpperCase();
-        } catch {
-            usuarioNome.textContent = "Paciente";
-        }
-    }
-
-    // busca e mostra o clima; devolve a mensagem de erro, ou nada se deu certo
-    async function buscarClima(url) {
-        cardClima.setAttribute("aria-busy", "true");
-
-        try {
-            const resposta = await fetch(url);
-            const clima = await resposta.json();
-
-            if (!resposta.ok) return clima.error || "Clima indisponível no momento.";
-
-            climaCidade.textContent = clima.cidade;
-            climaCondicao.textContent = clima.condicao;
-            document.getElementById("clima-temperatura").textContent = clima.temperatura;
-            document.getElementById("clima-extremos").textContent = `${clima.minima}° / ${clima.maxima}°`;
-            document.getElementById("clima-ilustracao").dataset.tipo =
-                /nubl|chuv|garoa|tempestade/i.test(clima.condicao) ? "nublado" : "sol";
-        } catch {
-            return "Não foi possível carregar o clima.";
-        } finally {
-            cardClima.setAttribute("aria-busy", "false");
-        }
-    }
-
-    // sugestões do campo de cidade; sem a lista, o campo continua aceitando o nome digitado
-    async function carregarCidades() {
-        try {
-            const resposta = await fetch("/api/clima/cidades");
-            if (!resposta.ok) return;
-
-            const cidades = await resposta.json();
-            listaCidades.replaceChildren(...cidades.map(({ cidade, uf }) => new Option(uf, cidade)));
-        } catch { }
-    }
-
-    const popupLocal = criarPopup(document.getElementById("popup-local"));
-    const botaoMudarLocal = document.getElementById("mudar-localizacao");
-    const formLocal = document.getElementById("form-local");
-    const botaoAutomatico = document.getElementById("local-automatico");
-
-    // troca a cidade do clima; em erro, avisa dentro do popup e ele continua aberto
-    async function escolherLocal(url) {
-        const erro = await buscarClima(url);
-
-        if (erro) {
-            erroLocal.textContent = erro;
-            return;
-        }
-
-        popupLocal.fechar();
-        mostrarMensagem(`Clima atualizado para ${climaCidade.textContent}.`, "info");
-    }
-
-    botaoMudarLocal.addEventListener("click", () => {
-        campoLocal.value = "";
-        erroLocal.textContent = "";
-        popupLocal.abrir(botaoMudarLocal);
-    });
-
-    // escolher uma sugestão da lista já confirma, sem precisar apertar Enter
-    campoLocal.addEventListener("input", () => {
-        erroLocal.textContent = "";
-        if ([...listaCidades.options].some((opcao) => opcao.value === campoLocal.value)) formLocal.requestSubmit();
-    });
-
-    formLocal.addEventListener("submit", (evento) => {
-        evento.preventDefault();
-
-        const cidade = campoLocal.value.trim();
-
-        if (!cidade) {
-            erroLocal.textContent = "Digite o nome de uma cidade.";
-            campoLocal.focus();
-            return;
-        }
-
-        escolherLocal(`/api/clima?cidade=${encodeURIComponent(cidade)}`);
-    });
-
-    // TODO(localização): com um serviço de clima real, pedir navigator.geolocation
-    // aqui e mandar lat/long; hoje /api/clima/automatica devolve a cidade do mock.
-    botaoAutomatico.addEventListener("click", async () => {
-        botaoAutomatico.setAttribute("aria-busy", "true");
-        await escolherLocal("/api/clima/automatica");
-        botaoAutomatico.setAttribute("aria-busy", "false");
-    });
-
-    carregarPaciente();
-    buscarClima("/api/clima").then((erro) => {
-        if (erro) climaCondicao.textContent = erro;
-    });
-    carregarCidades();
-});
+})();
