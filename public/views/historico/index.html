@@ -6,6 +6,8 @@
 <meta name="description" content="Reveja os dias passados: o mês com a dor de cada dia, o que foi registrado e a busca nas anotações.">
 <title>Histórico</title>
 <script src="../../assets/js/tema.js"></script>
+<script src="../../assets/js/sessao.js"></script>
+<script src="../../assets/js/troca-de-tela.js"></script>
 <link rel="icon" href="../../assets/marca/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,23 +25,25 @@
 <script src="../../assets/js/componentes/calendario.js" defer></script>
 <script src="../../assets/js/componentes/humor.js" defer></script>
 <script src="../../assets/js/componentes/corpo-regioes.js" defer></script>
-<script src="script.js" defer></script>
+<script src="script.js" defer blocking="render"></script>
+<!-- pré-carrega a próxima tela ao passar o mouse num link (Chrome e Edge); "Sair" fica de fora -->
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":"a[href]"},{"not":{"selector_matches":"a[href*='sair']"}},{"not":{"selector_matches":"[target]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <div class="com-barra">
   <aside class="barra">
-    <a class="barra-marca" href="../dashboard/" data-paciente aria-label="Fibrosync, Início">
+    <a class="barra-marca" href="../inicio/" aria-label="Fibrosync, Início">
       <span class="marca-simbolo" aria-hidden="true"></span><span class="marca-nome" aria-hidden="true"></span>
     </a>
     <nav aria-label="Principal"><ul class="barra-nav" role="list">
-      <li><a href="../dashboard/" data-paciente><span class="icone" style="--icone: url(../../assets/icones/inicio.svg)" aria-hidden="true"></span>Início</a></li>
-      <li><a href="../historico/" data-paciente aria-current="page"><span class="icone" style="--icone: url(../../assets/icones/historico.svg)" aria-hidden="true"></span>Histórico</a></li>
-      <li><a href="../padroes/" data-paciente><span class="icone" style="--icone: url(../../assets/icones/padroes.svg)" aria-hidden="true"></span>Padrões</a></li>
-      <li><a href="../perfil-usuario/" data-paciente><span class="icone" style="--icone: url(../../assets/icones/perfil.svg)" aria-hidden="true"></span>Perfil</a></li>
-      <li><a href="../configuracao/" data-paciente><span class="icone" style="--icone: url(../../assets/icones/configuracoes.svg)" aria-hidden="true"></span>Configurações</a></li>
+      <li><a href="../inicio/"><span class="icone" style="--icone: url(../../assets/icones/inicio.svg)" aria-hidden="true"></span>Início</a></li>
+      <li><a href="../historico/" aria-current="page"><span class="icone" style="--icone: url(../../assets/icones/historico.svg)" aria-hidden="true"></span>Histórico</a></li>
+      <li><a href="../padroes/"><span class="icone" style="--icone: url(../../assets/icones/padroes.svg)" aria-hidden="true"></span>Padrões</a></li>
+      <li><a href="../perfil/"><span class="icone" style="--icone: url(../../assets/icones/perfil.svg)" aria-hidden="true"></span>Perfil</a></li>
+      <li><a href="../configuracoes/"><span class="icone" style="--icone: url(../../assets/icones/configuracoes.svg)" aria-hidden="true"></span>Configurações</a></li>
     </ul></nav>
     <ul class="barra-nav barra-rodape" role="list">
-      <li><a href="../login-paciente/"><span class="icone" style="--icone: url(../../assets/icones/sair.svg)" aria-hidden="true"></span>Sair</a></li>
+      <li><a href="../sair/"><span class="icone" style="--icone: url(../../assets/icones/sair.svg)" aria-hidden="true"></span>Sair</a></li>
     </ul>
   </aside>
 
@@ -55,7 +59,7 @@
         </label>
         <ul class="busca-sugestoes" id="sugestoes" role="listbox" aria-label="Dias com essa palavra" hidden></ul>
       </div>
-      <a class="btn btn-primary" id="registrar-hoje" href="../registro-diario/" hidden><span class="icone" style="--icone: url(../../assets/icones/registrar.svg)" aria-hidden="true"></span>Registrar hoje</a>
+      <a class="btn btn-primary" id="registrar-hoje" href="../registro/" hidden><span class="icone" style="--icone: url(../../assets/icones/registrar.svg)" aria-hidden="true"></span>Registrar hoje</a>
     </div>
 
     <div class="historico-colunas">

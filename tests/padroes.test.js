@@ -15,6 +15,7 @@ fs.copyFileSync(path.join(__dirname, '..', 'src', 'mocks', 'registros.json'), pr
 
 const app = require('../src/app');
 const padroesService = require('../src/services/padroes.service');
+const { entrar, comCookie, cookieDa, VIVI } = require('./apoio/sessao');
 
 let server;
 let baseUrl;
@@ -30,11 +31,16 @@ after(() => {
   fs.rmSync(pasta, { recursive: true, force: true });
 });
 
-const pedir = (consulta) => fetch(new URL(`/api/padroes?${consulta}`, baseUrl));
+// a sessão abre na primeira chamada (o servidor já subiu)
+let comSessao;
+const pedir = async (consulta) => {
+  comSessao = comSessao || await entrar(baseUrl, VIVI.email, VIVI.senha);
+  return comSessao('GET', `/api/padroes?${consulta}`);
+};
 
 describe('GET /api/padroes', () => {
   it('sem período, usa os últimos 30 dias', async () => {
-    const resposta = await pedir('pacienteId=1');
+    const resposta = await pedir('');
     assert.equal(resposta.status, 200);
     const corpo = await resposta.json();
     assert.equal(corpo.periodo.tipo, '30');
@@ -43,13 +49,12 @@ describe('GET /api/padroes', () => {
   });
 
   it('aceita 7, 90 e um mês; recusa o resto', async () => {
-    assert.equal((await pedir('pacienteId=1&periodo=7')).status, 200);
-    assert.equal((await pedir('pacienteId=1&periodo=90')).status, 200);
-    assert.equal((await pedir('pacienteId=1&periodo=mes&ano=2026&mes=10')).status, 200);
-    assert.equal((await pedir('pacienteId=1&periodo=15')).status, 400);
-    assert.equal((await pedir('pacienteId=1&periodo=mes&ano=2026&mes=13')).status, 400);
-    assert.equal((await pedir('pacienteId=abc')).status, 400);
-    assert.equal((await pedir('pacienteId=9999')).status, 404);
+    assert.equal((await pedir('periodo=7')).status, 200);
+    assert.equal((await pedir('periodo=90')).status, 200);
+    assert.equal((await pedir('periodo=mes&ano=2026&mes=10')).status, 200);
+    assert.equal((await pedir('periodo=15')).status, 400);
+    assert.equal((await pedir('periodo=mes&ano=2026&mes=13')).status, 400);
+    assert.equal((await fetch(new URL('/api/padroes', baseUrl))).status, 401); // sem sessão
   });
 });
 

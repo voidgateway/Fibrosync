@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Anote como está o dia: a dor primeiro, depois humor, sono e cansaço.">
+<title>Registro do dia</title>
+<script src="../../assets/js/tema.js"></script>
+<script src="../../assets/js/sessao.js"></script>
+<script src="../../assets/js/troca-de-tela.js"></script>
+<link rel="icon" href="../../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Urbanist:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/fibrosync-tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/componentes/barra-lateral.css">
+<link rel="stylesheet" href="../../assets/css/componentes/botoes.css">
+<link rel="stylesheet" href="../../assets/css/componentes/campo.css">
+<link rel="stylesheet" href="../../assets/css/componentes/aviso.css">
+<link rel="stylesheet" href="../../assets/css/componentes/regua.css">
+<link rel="stylesheet" href="../../assets/css/componentes/humor.css">
+<link rel="stylesheet" href="../../assets/css/componentes/corpo.css">
+<link rel="stylesheet" href="../../assets/css/componentes/calendario.css">
+<link rel="stylesheet" href="../../assets/css/componentes/aviso-rascunho.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../assets/js/movimento.js" defer></script>
+<script src="../../assets/js/lembrete.js" defer></script>
+<script src="../../assets/js/componentes/aviso.js" defer></script>
+<script src="../../assets/js/componentes/campo.js" defer></script>
+<script src="../../assets/js/componentes/regua.js" defer></script>
+<script src="../../assets/js/componentes/humor.js" defer></script>
+<script src="../../assets/js/componentes/corpo-regioes.js" defer></script>
+<script src="../../assets/js/componentes/corpo.js" defer></script>
+<script src="../../assets/js/componentes/calendario.js" defer></script>
+<script src="script.js" defer blocking="render"></script>
+<!-- pré-carrega a próxima tela ao passar o mouse num link (Chrome e Edge); "Sair" fica de fora -->
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":"a[href]"},{"not":{"selector_matches":"a[href*='sair']"}},{"not":{"selector_matches":"[target]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<div class="com-barra">
+  <aside class="barra">
+    <a class="barra-marca" href="../inicio/" data-sair aria-label="Fibrosync, Início">
+      <span class="marca-simbolo" aria-hidden="true"></span><span class="marca-nome" aria-hidden="true"></span>
+    </a>
+    <!-- a barra só navega; o Registro é aberto pelo Início ou pelo Histórico, então nenhum destino fica marcado -->
+    <nav aria-label="Principal"><ul class="barra-nav" role="list">
+      <li><a href="../inicio/" data-sair><span class="icone" style="--icone: url(../../assets/icones/inicio.svg)" aria-hidden="true"></span>Início</a></li>
+      <li><a href="../historico/" data-sair><span class="icone" style="--icone: url(../../assets/icones/historico.svg)" aria-hidden="true"></span>Histórico</a></li>
+      <li><a href="../padroes/" data-sair><span class="icone" style="--icone: url(../../assets/icones/padroes.svg)" aria-hidden="true"></span>Padrões</a></li>
+      <li><a href="../perfil/" data-sair><span class="icone" style="--icone: url(../../assets/icones/perfil.svg)" aria-hidden="true"></span>Perfil</a></li>
+      <li><a href="../configuracoes/" data-sair><span class="icone" style="--icone: url(../../assets/icones/configuracoes.svg)" aria-hidden="true"></span>Configurações</a></li>
+    </ul></nav>
+    <ul class="barra-nav barra-rodape" role="list">
+      <li><a href="../sair/" data-sair><span class="icone" style="--icone: url(../../assets/icones/sair.svg)" aria-hidden="true"></span>Sair</a></li>
+    </ul>
+  </aside>
+
+  <main class="com-barra-conteudo registro">
+    <div class="registro-topo">
+      <div>
+        <h1 id="titulo">Registro do dia</h1>
+        <p class="registro-sub" id="sub" hidden></p>
+      </div>
+      <div class="registro-trocar">
+        <button type="button" class="btn btn-quiet" id="trocar" aria-expanded="false" aria-controls="seletor" hidden>Trocar dia</button>
+        <div class="registro-balao" id="seletor" role="dialog" aria-label="Escolher o dia" hidden></div>
+      </div>
+    </div>
+
+    <p class="registro-leitura" id="leitura" hidden>
+      <span class="icone" style="--icone: url(../../assets/icones/cadeado.svg)" aria-hidden="true"></span>
+      <span>Só para leitura: passou de 7 dias.</span>
+    </p>
+
+    <div class="registro-grade">
+      <form class="registro-blocos" id="registro" novalidate>
+        <!-- DOR -->
+        <section class="card" id="b-dor">
+          <fieldset class="regua regua-dor regua-grande" id="dor" aria-describedby="dor-pontas">
+            <legend class="regua-titulo"><h2>Dor agora</h2></legend>
+            <span class="regua-leitura" aria-live="polite"></span>
+            <div class="regua-segs" data-segs="dor"></div>
+            <div class="regua-pontas" id="dor-pontas"><span>Sem dor</span><span>Pior possível</span></div>
+          </fieldset>
+          <div class="registro-antes" id="antes" hidden></div>
+        </section>
+
+        <!-- ONDE DÓI -->
+        <section class="card" id="b-onde" aria-labelledby="onde-t">
+          <div class="card-topo"><h2 id="onde-t">Onde dói?</h2><span class="card-nota">Opcional</span></div>
+          <div id="mapa"></div>
+        </section>
+
+        <!-- HUMOR -->
+        <section class="card" id="b-humor">
+          <fieldset class="registro-fieldset">
+            <legend class="card-topo"><h2>Humor</h2><span class="card-nota">Marque quantos quiser</span></legend>
+            <div class="humor-lista" id="humor"></div>
+          </fieldset>
+        </section>
+
+        <!-- SONO -->
+        <section class="card" id="b-sono" aria-labelledby="sono-t">
+          <div class="card-topo"><h2 id="sono-t">Sono</h2><span class="card-nota" id="noite"></span></div>
+          <div class="registro-campos">
+            <div class="campo campo-curto">
+              <label class="campo-rotulo" for="horas">Horas dormidas</label>
+              <div class="campo-caixa"><input id="horas" inputmode="decimal" autocomplete="off" aria-describedby="horas-unidade horas-erro"><span class="campo-unidade" id="horas-unidade">h</span></div>
+              <p class="campo-erro" id="horas-erro" aria-live="polite"><span class="icone icone-sm" style="--icone: url(../../assets/icones/atencao.svg)" aria-hidden="true"></span><span></span></p>
+            </div>
+            <fieldset class="registro-fieldset">
+              <legend class="campo-rotulo">Como acordou</legend>
+              <div class="segmento" id="acordou">
+                <label><input type="radio" name="acordou" value="bem">Bem</label>
+                <label><input type="radio" name="acordou" value="mais-ou-menos">Mais ou menos</label>
+                <label><input type="radio" name="acordou" value="mal">Mal</label>
+              </div>
+            </fieldset>
+          </div>
+          <details class="registro-mais" id="sono-mais">
+            <summary>Mais detalhes do sono <span class="icone icone-sm" style="--icone: url(../../assets/icones/chevron-baixo.svg)" aria-hidden="true"></span></summary>
+            <div class="registro-campos">
+              <div class="campo campo-curto">
+                <label class="campo-rotulo" for="deitou">Deitou</label>
+                <div class="campo-caixa"><input id="deitou" type="time"></div>
+              </div>
+              <div class="campo campo-curto">
+                <label class="campo-rotulo" for="levantou">Levantou</label>
+                <div class="campo-caixa"><input id="levantou" type="time"></div>
+              </div>
+              <div class="campo campo-curto">
+                <label class="campo-rotulo" for="acordes">Acordou durante a noite</label>
+                <div class="campo-caixa"><input id="acordes" inputmode="numeric" autocomplete="off" aria-describedby="acordes-unidade acordes-erro"><span class="campo-unidade" id="acordes-unidade">vezes</span></div>
+                <p class="campo-erro" id="acordes-erro" aria-live="polite"><span class="icone icone-sm" style="--icone: url(../../assets/icones/atencao.svg)" aria-hidden="true"></span><span></span></p>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <!-- CANSAÇO -->
+        <section class="card" id="b-cansaco">
+          <fieldset class="regua regua-cansaco" id="cansaco" aria-describedby="cansaco-pontas">
+            <legend class="regua-titulo"><h2>Cansaço</h2></legend>
+            <span class="regua-leitura" aria-live="polite"></span>
+            <div class="regua-segs" data-segs="cansaco"></div>
+            <div class="regua-pontas" id="cansaco-pontas"><span>Nenhum</span><span>Extremo</span></div>
+          </fieldset>
+        </section>
+
+        <!-- OBSERVAÇÃO -->
+        <section class="card card-recolhido" id="b-obs">
+          <details id="obs-mais">
+            <summary><span>Observação <span class="card-nota">Opcional</span></span><span class="icone" style="--icone: url(../../assets/icones/chevron-baixo.svg)" aria-hidden="true"></span></summary>
+            <div class="campo">
+              <label class="campo-rotulo" for="obs">O que aconteceu de diferente hoje?</label>
+              <div class="campo-caixa area"><textarea id="obs" rows="3" maxlength="2000"></textarea></div>
+            </div>
+          </details>
+        </section>
+      </form>
+
+      <!-- PAINEL -->
+      <aside class="registro-painel" aria-labelledby="painel-t">
+        <div class="card">
+          <h2 id="painel-t">Hoje até agora</h2>
+          <ul class="registro-status" id="status" role="list"></ul>
+          <button type="submit" form="registro" class="btn btn-primary" id="salvar" disabled>Salvar registro</button>
+          <p class="registro-porque" id="porque">Só a dor é obrigatória</p>
+          <button type="button" class="btn btn-quiet registro-limpar" id="limpar" hidden>Limpar tudo</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<dialog class="rascunho" id="sair" aria-labelledby="sair-t" aria-describedby="sair-d">
+  <h2 id="sair-t">Sair do registro de hoje?</h2>
+  <p id="sair-d">O que você preencheu pode ficar guardado como rascunho, para continuar depois. Descartar apaga o que não foi salvo.</p>
+  <ul class="rascunho-itens" id="sair-itens" aria-label="Preenchido"></ul>
+  <div class="rascunho-acoes">
+    <button type="button" class="btn btn-danger" data-acao="descartar">Descartar rascunho</button><span></span>
+    <button type="button" class="btn btn-quiet" data-acao="voltar">Continuar preenchendo</button>
+    <button type="button" class="btn btn-primary" data-acao="guardar" autofocus>Guardar rascunho</button>
+  </div>
+</dialog>
+</body>
+</html>

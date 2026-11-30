@@ -2,14 +2,14 @@
 // Precisa de movimento.js, aviso.js e corpo-regioes.js antes.
 //
 // Os dados vêm de GET /api/padroes (o servidor calcula os achados e os números do período).
-// Sem sessão ainda: ?paciente= escolhe o paciente (padrão 1). ?periodo=7|30|90 ou
+// A conta é a da sessão. ?periodo=7|30|90 ou
 // ?periodo=mes&ano=AAAA&mes=M abre num período.
 // O 👍/👎 fica no navegador, na mesma chave do Início (o que foi dispensado lá some aqui também).
 // "Registrar hoje" abre o Registro com ?volta=padroes (e o período): ao salvar, ele volta para cá,
 // no mesmo período (29/11/2026).
 (function () {
   var parametros = new URLSearchParams(window.location.search);
-  var pacienteId = Number(parametros.get('paciente')) || 1;
+  var pacienteId = Number((document.cookie.match(/(?:^|; )fibrosync_paciente=(\d+)/) || [])[1]) || 0; // só nomeia o que fica no navegador; a API usa a sessão
 
   var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   var SEM3 = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
@@ -26,14 +26,12 @@
     return '<span class="icone' + (classe ? ' ' + classe : '') + '" style="--icone: url(../../assets/icones/' + nome + '.svg)" aria-hidden="true"></span>';
   }
 
-  // mantém o ?paciente= nos links
+  // monta o endereço de outra tela (com busca, se houver)
   function endereco(caminho, extras) {
     var url = new URL(caminho, window.location.href);
-    if (parametros.has('paciente')) url.searchParams.set('paciente', parametros.get('paciente'));
     Object.keys(extras || {}).forEach(function (k) { url.searchParams.set(k, extras[k]); });
     return url.pathname + url.search;
   }
-  $$('[data-paciente]').forEach(function (a) { a.href = endereco(a.getAttribute('href')); });
 
   // armazenamento que pode faltar: a tela continua funcionando
   var guardado = {
@@ -55,7 +53,7 @@
   var D = null; // a resposta de /api/padroes
 
   function consulta() {
-    return 'pacienteId=' + pacienteId + '&periodo=' + periodo.tipo + (periodo.tipo === 'mes' ? '&ano=' + periodo.ano + '&mes=' + periodo.mes : '');
+    return 'periodo=' + periodo.tipo + (periodo.tipo === 'mes' ? '&ano=' + periodo.ano + '&mes=' + periodo.mes : '');
   }
 
   // ---------- topo: registrar hoje e o segmento do período ----------
@@ -66,7 +64,7 @@
     var extras = { volta: 'padroes' };
     if (periodo.tipo !== '30') extras.periodo = periodo.tipo;
     if (periodo.tipo === 'mes') { extras.ano = periodo.ano; extras.mes = periodo.mes; }
-    botao.href = endereco('../registro-diario/', extras);
+    botao.href = endereco('../registro/', extras);
 
     var opcoes = [['7', '7 dias'], ['30', '30 dias'], ['90', '90 dias']];
     var mesEscolhido = periodo.tipo === 'mes';

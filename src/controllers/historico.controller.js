@@ -2,15 +2,11 @@ const historicoService = require('../services/historico.service');
 
 // lê a requisição e monta a resposta
 //
-// TODO(sessão): como as outras rotas, confia no pacienteId que vem da tela.
+// o paciente vem da sessão (req.pacienteId); a rota exige login
 
-// GET /api/historico?pacienteId=1
+// GET /api/historico
 function buscar(req, res) {
-  const pacienteId = Number(req.query.pacienteId);
-
-  if (!Number.isInteger(pacienteId) || pacienteId <= 0) {
-    return res.status(400).json({ error: 'Informe um paciente válido.' });
-  }
+  const { pacienteId } = req;
 
   const historico = historicoService.montar(pacienteId);
 

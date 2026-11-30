@@ -9,7 +9,7 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Assets compartilhados (imagens, tokens.css).
+// Assets compartilhados (tokens, componentes, ícones e marca).
 // As páginas usam ../../assets/... (relativo à pasta da página no disco).
 // Servidas em /<pagina>/, esse caminho sobe até a raiz e vira /assets/...
 // Ícones e marca mudam pouco: cache de um dia, sem perguntar de novo ao servidor a cada página.

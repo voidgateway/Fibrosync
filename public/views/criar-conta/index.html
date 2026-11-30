@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Crie a sua conta no Fibrosync.">
+<title>Criar conta</title>
+<script src="../../assets/js/tema.js"></script>
+<link rel="icon" href="../../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Urbanist:wght@400;600&display=swap" rel="stylesheet">
+<!-- SVGs do card: entram por mask-image, que o navegador só pede depois do CSS. Pedir já,
+     para estarem prontos na primeira pintura (e na troca de página). Máscara é pedida em CORS. -->
+<link rel="preload" as="image" type="image/svg+xml" crossorigin href="../../assets/marca/simbolo.svg">
+<link rel="preload" as="image" type="image/svg+xml" crossorigin href="../../assets/marca/nome.svg">
+<link rel="preload" as="image" type="image/svg+xml" crossorigin href="../../assets/icones/registrar.svg">
+<link rel="preload" as="image" type="image/svg+xml" crossorigin href="../../assets/icones/calendario.svg">
+<link rel="preload" as="image" type="image/svg+xml" crossorigin href="../../assets/icones/padroes.svg">
+<link rel="preload" as="image" type="image/svg+xml" crossorigin href="../../assets/icones/cadeado.svg">
+<link rel="preload" as="image" type="image/svg+xml" crossorigin href="../../assets/icones/mostrar-senha.svg">
+<link rel="stylesheet" href="../../assets/css/fibrosync-tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/componentes/botoes.css">
+<link rel="stylesheet" href="../../assets/css/componentes/campo.css">
+<link rel="stylesheet" href="../../assets/css/componentes/aviso.css">
+<link rel="stylesheet" href="../../assets/css/entrada.css">
+<script src="../../assets/js/movimento.js" defer></script>
+<script src="../../assets/js/componentes/campo.js" defer></script>
+<script src="../../assets/js/componentes/aviso.js" defer></script>
+<script src="../../assets/js/entrada.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<main class="entrada">
+  <div class="entrada-card">
+    <aside class="painel texture-halftone" aria-label="Sobre o app">
+      <div class="painel-marca"><span class="marca-simbolo" aria-hidden="true"></span><span class="marca-nome" role="img" aria-label="Fibrosync"></span></div>
+      <p class="painel-frase">Um diário da dor que mostra o que anda junto com ela.</p>
+      <ul class="painel-lista">
+        <li><span class="icone" style="--icone: url(../../assets/icones/registrar.svg)" aria-hidden="true"></span><div><b>Registre em menos de um minuto</b><span>Só a dor é obrigatória.</span></div></li>
+        <li><span class="icone" style="--icone: url(../../assets/icones/calendario.svg)" aria-hidden="true"></span><div><b>Veja o mês num olhar</b><span>O calendário mostra a dor de cada dia.</span></div></li>
+        <li><span class="icone" style="--icone: url(../../assets/icones/padroes.svg)" aria-hidden="true"></span><div><b>Entenda o que anda junto</b><span>Sono, cansaço e humor, com os dias que embasam cada achado.</span></div></li>
+        <li><span class="icone" style="--icone: url(../../assets/icones/cadeado.svg)" aria-hidden="true"></span><div><b>Seus dados são seus</b><span>Só você vê. Dá para exportar ou apagar quando quiser.</span></div></li>
+      </ul>
+    </aside>
+
+    <section class="entrada-form">
+      <form class="etapa" id="criar" novalidate>
+        <h1>Criar conta</h1>
+        <p class="etapa-sub">Depois, você já faz o primeiro registro.</p>
+
+        <div class="campo">
+          <label class="campo-rotulo" for="nome">Nome</label>
+          <div class="campo-caixa"><input id="nome" name="nome" type="text" autocomplete="name" aria-describedby="nome-erro"></div>
+          <p class="campo-erro" id="nome-erro" aria-live="polite"><span class="icone icone-erro" style="--icone: url(../../assets/icones/erro.svg)" aria-hidden="true"></span><span></span></p>
+        </div>
+
+        <div class="campo">
+          <label class="campo-rotulo" for="email">E-mail</label>
+          <div class="campo-caixa"><input id="email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="email-erro"></div>
+          <p class="campo-erro" id="email-erro" aria-live="polite"><span class="icone icone-erro" style="--icone: url(../../assets/icones/erro.svg)" aria-hidden="true"></span><span></span></p>
+        </div>
+
+        <div class="campo">
+          <label class="campo-rotulo" for="nova-senha">Senha</label>
+          <div class="campo-caixa">
+            <input id="nova-senha" name="senha" type="password" autocomplete="new-password" aria-describedby="nova-senha-erro nova-senha-regras">
+            <button type="button" class="campo-acao" aria-label="Mostrar senha" aria-pressed="false" data-mostrar-senha data-icone-mostrar="../../assets/icones/mostrar-senha.svg" data-icone-ocultar="../../assets/icones/ocultar-senha.svg"><span class="icone" style="--icone: url(../../assets/icones/mostrar-senha.svg)" aria-hidden="true"></span></button>
+          </div>
+          <p class="campo-erro" id="nova-senha-erro" aria-live="polite"><span class="icone icone-erro" style="--icone: url(../../assets/icones/erro.svg)" aria-hidden="true"></span><span></span></p>
+          <ul class="regras" id="nova-senha-regras" aria-label="A senha precisa ter"><li><i><svg class="sim" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="nao" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></i><span>8 caracteres ou mais</span></li><li><i><svg class="sim" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="nao" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></i><span>uma letra maiúscula</span></li><li><i><svg class="sim" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="nao" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></i><span>um número</span></li><li><i><svg class="sim" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="nao" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></i><span>um símbolo, como ! ? @ #</span></li></ul>
+        </div>
+
+        <label class="termos" id="termos-rotulo"><input type="checkbox" id="termos" name="termos" aria-describedby="termos-erro"><span class="termos-caixa"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="termos-texto">Li e aceito os <a href="../termos/" target="_blank">Termos de uso</a> e a <a href="../privacidade/" target="_blank">Política de privacidade</a>.</span></label>
+        <p class="termos-erro" id="termos-erro" hidden><span class="icone icone-erro" style="--icone: url(../../assets/icones/erro.svg)" aria-hidden="true"></span><span>Marque a caixa para criar a conta.</span></p>
+
+        <button class="btn btn-primary" id="enviar">Criar conta</button>
+
+        <div class="ou">ou</div>
+        <div class="sociais">
+          <button type="button" class="btn btn-secondary" data-social="Google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.27c0-.82-.07-1.6-.2-2.36H12v4.47h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.56-5.17 3.56-8.73Z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.9l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.95H1.28v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.29 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.28a12 12 0 0 0 0 10.8l4.01-3.1Z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.6 4.59 1.8l3.44-3.44A11.97 11.97 0 0 0 1.28 6.6l4.01 3.1C6.23 6.86 8.88 4.75 12 4.75Z"/></svg>Google</button>
+          <button type="button" class="btn btn-secondary" data-social="Apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.7c-.03-2.6 2.13-3.86 2.22-3.92-1.21-1.77-3.1-2.01-3.77-2.04-1.6-.16-3.13.95-3.94.95-.82 0-2.07-.93-3.4-.9-1.75.02-3.36 1.02-4.26 2.58-1.82 3.15-.47 7.82 1.3 10.38.87 1.25 1.9 2.66 3.25 2.61 1.3-.05 1.8-.84 3.38-.84s2.02.84 3.4.81c1.4-.02 2.29-1.27 3.15-2.53.99-1.45 1.4-2.86 1.42-2.93-.03-.01-2.72-1.04-2.75-4.17ZM13.8 5.06c.72-.87 1.2-2.08 1.07-3.29-1.03.04-2.29.69-3.03 1.56-.66.77-1.25 2-1.09 3.18 1.15.09 2.33-.58 3.05-1.45Z"/></svg>Apple</button>
+        </div>
+
+        <p class="alternativa">Já tem conta? <a href="../entrar/">Entrar</a></p>
+      </form>
+    </section>
+  </div>
+</main>
+</body>
+</html>

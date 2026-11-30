@@ -25,7 +25,7 @@ src/
 └── routes/
     ├── pacientes.routes.js         # GET/POST /api/pacientes
     ├── registros.routes.js         # GET/POST /api/registros
-    └── inicio.routes.js            # GET /api/inicio?pacienteId=1
+    └── inicio.routes.js            # GET /api/inicio (o paciente vem da sessão)
 
 formato de um registro (registros.json), redesign de 24/11/2026
 

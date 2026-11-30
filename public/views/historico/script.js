@@ -1,13 +1,13 @@
 // Histórico (protótipo aprovado em 18/11/2026: redesign/revisao/telas/historico/02-prototipo.html).
 // Precisa de movimento.js, aviso.js, calendario.js, humor.js e corpo-regioes.js antes.
 //
-// Os dados vêm de GET /api/historico (todos os registros até hoje). Sem sessão ainda: ?paciente=
-// escolhe o paciente (padrão 1). ?dia=AAAA-MM-DD abre um dia; ?ver=tabela abre na tabela.
+// Os dados vêm de GET /api/historico (todos os registros até hoje). A conta é a da sessão.
+// ?dia=AAAA-MM-DD abre um dia; ?ver=tabela abre na tabela.
 // Editar ou registrar um dia abre o Registro com ?volta=historico: ao salvar, ele volta para cá,
 // com o mesmo dia aberto e o aviso "Alterações salvas." / "Registro salvo.".
 (function () {
   var parametros = new URLSearchParams(window.location.search);
-  var pacienteId = Number(parametros.get('paciente')) || 1;
+  var pacienteId = Number((document.cookie.match(/(?:^|; )fibrosync_paciente=(\d+)/) || [])[1]) || 0; // só nomeia o que fica no navegador; a API usa a sessão
 
   var MESES = window.calendario.MESES;
   var SEMANA = window.calendario.SEMANA;
@@ -46,14 +46,12 @@
     return Number(p[0]) + 'h' + (p[1] === '00' ? '' : p[1]);
   }
 
-  // mantém o ?paciente= nos links
+  // monta o endereço de outra tela (com busca, se houver)
   function endereco(caminho, extras) {
     var url = new URL(caminho, window.location.href);
-    if (parametros.has('paciente')) url.searchParams.set('paciente', parametros.get('paciente'));
     Object.keys(extras || {}).forEach(function (k) { url.searchParams.set(k, extras[k]); });
     return url.pathname + url.search;
   }
-  $$('[data-paciente]').forEach(function (a) { a.href = endereco(a.getAttribute('href')); });
 
   // ---------- dados ----------
   var HOJE = null;       // 'AAAA-MM-DD', do servidor
@@ -91,7 +89,7 @@
   function topo() {
     var botao = $('#registrar-hoje');
     botao.hidden = !!reg(HOJE);
-    botao.href = endereco('../registro-diario/', { volta: 'historico' });
+    botao.href = endereco('../registro/', { volta: 'historico' });
   }
 
   // ---------- linha do mês: dias registrados e dor média (hoje conta na contagem) ----------
@@ -392,7 +390,7 @@
       html = '<div class="dia-cabeca"><h2>' + longo(sel) + '</h2></div>'
         + '<div class="dia-vazio"><p>' + (hoje ? 'Ainda sem registro hoje.' : 'Sem registro neste dia.') + '</p>'
         + (!hoje && editavel(sel)
-          ? '<a class="btn btn-secondary" href="' + endereco('../registro-diario/', { data: sel, volta: 'historico' }) + '">' + icone('registrar') + 'Registrar ' + SEMANA[d.getDay()] + ', ' + d.getDate() + '</a>'
+          ? '<a class="btn btn-secondary" href="' + endereco('../registro/', { data: sel, volta: 'historico' }) + '">' + icone('registrar') + 'Registrar ' + SEMANA[d.getDay()] + ', ' + d.getDate() + '</a>'
             + '<p class="dia-prazo">Dá para registrar até ' + limiteTexto + '.</p>'
           : '') + '</div>';
     } else {
@@ -406,7 +404,7 @@
       html = '<div class="dia-cabeca"><h2>' + longo(sel) + '</h2>'
         + (salvo ? '<p class="nota-2 dia-salvo">Salvo às ' + salvo.getHours() + 'h' + String(salvo.getMinutes()).padStart(2, '0') + '</p>' : '')
         + '<div class="dia-prazo-linha">' + (editavel(sel)
-          ? '<p class="dia-prazo">Editável até ' + limiteTexto + '</p><a class="btn btn-secondary" href="' + endereco('../registro-diario/', { data: sel, volta: 'historico' }) + '">' + icone('editar') + 'Editar</a>'
+          ? '<p class="dia-prazo">Editável até ' + limiteTexto + '</p><a class="btn btn-secondary" href="' + endereco('../registro/', { data: sel, volta: 'historico' }) + '">' + icone('editar') + 'Editar</a>'
           : '<p class="dia-prazo">' + icone('cadeado') + 'Só para leitura: passou de 7 dias</p>') + '</div></div>'
         + '<div class="dia-secao"><p class="dia-rotulo">Dor do dia</p><div class="dor-dia">'
         + '<div class="dor-valor"><b>' + dor + '</b><small>de 10' + (medidas ? '<br>a maior' : '') + '</small></div>'
@@ -458,7 +456,7 @@
   }
 
   // ---------- carregar ----------
-  fetch('/api/historico?pacienteId=' + pacienteId)
+  fetch('/api/historico')
     .then(function (r) {
       if (!r.ok) throw new Error();
       return r.json();

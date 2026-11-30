@@ -15,6 +15,7 @@ fs.copyFileSync(path.join(__dirname, '..', 'src', 'mocks', 'registros.json'), pr
 
 const app = require('../src/app');
 const historicoService = require('../src/services/historico.service');
+const { entrar, comCookie, cookieDa, VIVI } = require('./apoio/sessao');
 
 let server;
 let baseUrl;
@@ -32,7 +33,8 @@ after(() => {
 
 describe('GET /api/historico', () => {
   it('devolve hoje, o primeiro registro e os registros do paciente', async () => {
-    const resposta = await fetch(new URL('/api/historico?pacienteId=1', baseUrl));
+    const pedir = await entrar(baseUrl, VIVI.email, VIVI.senha);
+    const resposta = await pedir('GET', '/api/historico');
     assert.equal(resposta.status, 200);
     const corpo = await resposta.json();
     assert.match(corpo.hoje, /^\d{4}-\d{2}-\d{2}$/);
@@ -42,9 +44,8 @@ describe('GET /api/historico', () => {
     assert.equal(corpo.primeiroRegistro, corpo.registros[0].data);
   });
 
-  it('paciente inválido responde 400 e inexistente responde 404', async () => {
-    assert.equal((await fetch(new URL('/api/historico?pacienteId=abc', baseUrl))).status, 400);
-    assert.equal((await fetch(new URL('/api/historico?pacienteId=9999', baseUrl))).status, 404);
+  it('sem sessão responde 401', async () => {
+    assert.equal((await fetch(new URL('/api/historico', baseUrl))).status, 401);
   });
 
   it('não manda registros depois de hoje, e vem do mais antigo para o mais recente', () => {

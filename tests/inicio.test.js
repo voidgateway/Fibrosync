@@ -16,6 +16,7 @@ fs.copyFileSync(path.join(__dirname, '..', 'src', 'mocks', 'registros.json'), pr
 const app = require('../src/app');
 const inicioService = require('../src/services/inicio.service');
 const padroesService = require('../src/services/padroes.service');
+const { entrar, comCookie, cookieDa, VIVI } = require('./apoio/sessao');
 
 let server;
 let baseUrl;
@@ -112,7 +113,8 @@ describe('padroes.service.achados', () => {
 
 describe('GET /api/inicio', () => {
   it('devolve o Início do paciente', async () => {
-    const resposta = await fetch(new URL('/api/inicio?pacienteId=1', baseUrl));
+    const pedir = await entrar(baseUrl, VIVI.email, VIVI.senha);
+    const resposta = await pedir('GET', '/api/inicio');
     assert.equal(resposta.status, 200);
     const inicio = await resposta.json();
     assert.equal(inicio.paciente.senha, undefined);
@@ -120,9 +122,8 @@ describe('GET /api/inicio', () => {
     assert.equal(inicio.semana[6].data, inicio.hoje);
   });
 
-  it('paciente inexistente responde 404', async () => {
-    const resposta = await fetch(new URL('/api/inicio?pacienteId=999', baseUrl));
-    assert.equal(resposta.status, 404);
+  it('sem sessão responde 401', async () => {
+    assert.equal((await fetch(new URL('/api/inicio', baseUrl))).status, 401);
   });
 
   it('monta a semana, a semana passada, onde mais doeu e as notas a partir dos registros', () => {
@@ -139,12 +140,15 @@ describe('GET /api/inicio', () => {
 
 describe('confirmar o e-mail', () => {
   let link;
+  let daConta; // fetch com a sessão aberta pelo cadastro
 
   it('o cadastro cria a conta sem o e-mail confirmado e escreve o link no terminal', async () => {
     const log = mock.method(console, 'log', () => {});
     const resposta = await post('/api/pacientes', { nome: 'Teste', email: 'confirmar@exemplo.com', senha: 'Senha!123' });
     log.mock.restore();
     assert.equal(resposta.status, 201);
+    daConta = comCookie(baseUrl, cookieDa(resposta));
+    assert.ok(daConta.cookie, 'o cadastro abre a sessão');
     const { paciente } = await resposta.json();
     assert.equal(paciente.emailConfirmado, false);
     const linha = log.mock.calls.map((c) => c.arguments.join(' ')).find((t) => t.includes('confirmar o e-mail'));
@@ -165,7 +169,7 @@ describe('confirmar o e-mail', () => {
 
   it('reenviar manda um link novo (202)', async () => {
     const log = mock.method(console, 'log', () => {});
-    const resposta = await post(`/api/pacientes/${link.searchParams.get('paciente')}/email/link`, {});
+    const resposta = await daConta('POST', '/api/conta/email/link', {});
     log.mock.restore();
     assert.equal(resposta.status, 202);
   });
@@ -180,7 +184,7 @@ describe('confirmar o e-mail', () => {
   });
 
   it('conta já confirmada não recebe link (409)', async () => {
-    const resposta = await post(`/api/pacientes/${link.searchParams.get('paciente')}/email/link`, {});
+    const resposta = await daConta('POST', '/api/conta/email/link', {});
     assert.equal(resposta.status, 409);
   });
 

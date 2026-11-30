@@ -2,16 +2,13 @@ const padroesService = require('../services/padroes.service');
 
 // lê a requisição e monta a resposta
 //
-// TODO(sessão): como as outras rotas, confia no pacienteId que vem da tela.
+// o paciente vem da sessão (req.pacienteId); a rota exige login
 
-// GET /api/padroes?pacienteId=1&periodo=30
-// GET /api/padroes?pacienteId=1&periodo=mes&ano=2026&mes=10
+// GET /api/padroes?periodo=30
+// GET /api/padroes?periodo=mes&ano=2026&mes=10
 // periodo: 7, 30 (padrão) ou 90 dias, ou um mês (mes de 1 a 12)
 function buscar(req, res) {
-  const pacienteId = Number(req.query.pacienteId);
-  if (!Number.isInteger(pacienteId) || pacienteId <= 0) {
-    return res.status(400).json({ error: 'Informe um paciente válido.' });
-  }
+  const { pacienteId } = req;
 
   const tipo = req.query.periodo || '30';
   let periodo;

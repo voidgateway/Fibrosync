@@ -1,4 +1,6 @@
 const pacientesService = require('../services/pacientes.service');
+const sessoesService = require('../services/sessoes.service');
+const { abrirSessao, fecharSessao } = require('../middlewares/sessao.middleware');
 
 // lê a requisição e monta a resposta
 
@@ -7,12 +9,7 @@ function texto(valor) {
 }
 
 // POST /api/pacientes/login  { email, senha }
-//
-// TODO(sessão): o login só confere as credenciais e responde 200; nenhuma
-// sessão é criada, então o servidor não sabe quem está logado depois disso.
-// quando existir sessão: gerar um token aleatório aqui e devolvê-lo em um
-// cookie HttpOnly + SameSite=Lax (+ Secure em produção), e criar a rota
-// POST /api/pacientes/logout que apaga a sessão e o cookie.
+// confere as credenciais e abre a sessão (cookie HttpOnly; sessao.middleware.js)
 function login(req, res) {
   const email = texto(req.body?.email).trim();
   const senha = texto(req.body?.senha);
@@ -27,12 +24,12 @@ function login(req, res) {
     return res.status(401).json({ error: 'E-mail ou senha inválidos.' });
   }
 
+  abrirSessao(res, paciente.id);
   return res.json({ paciente });
 }
 
 // POST /api/pacientes  { nome, email, senha }
-// 201 com o paciente; 409 quando o e-mail já tem conta.
-// TODO(sessão): como no login, a conta é criada sem abrir sessão.
+// 201 com o paciente e a sessão aberta; 409 quando o e-mail já tem conta.
 function cadastrar(req, res) {
   const nome = texto(req.body?.nome).trim();
   const email = texto(req.body?.email).trim();
@@ -49,6 +46,7 @@ function cadastrar(req, res) {
   }
 
   avisarLinkDeEmail(req, paciente);
+  abrirSessao(res, paciente.id);
   return res.status(201).json({ paciente });
 }
 
@@ -56,16 +54,15 @@ function cadastrar(req, res) {
 function avisarLinkDeEmail(req, paciente) {
   const token = pacientesService.criarLinkDeEmail(paciente.id);
   if (!token) return false;
-  const link = `${req.protocol}://${req.get('host')}/dashboard/?paciente=${paciente.id}&confirmar=${token}`;
+  const link = `${req.protocol}://${req.get('host')}/inicio/?confirmar=${token}`;
   console.log(`[e-mail falso] link para confirmar o e-mail ${paciente.email}: ${link}`);
   return true;
 }
 
-// POST /api/pacientes/:id/email/link
+// POST /api/conta/email/link
 // 202 quando o link foi mandado de novo; 409 quando o e-mail já está confirmado.
 function reenviarLinkDeEmail(req, res) {
-  const id = Number(req.params.id);
-  const paciente = Number.isInteger(id) && id > 0 ? pacientesService.buscarPorId(id) : null;
+  const paciente = pacientesService.buscarPorId(req.pacienteId);
 
   if (!paciente) {
     return res.status(404).json({ error: 'Paciente não encontrado.' });
@@ -87,6 +84,7 @@ function confirmarEmail(req, res) {
     return res.status(410).json({ error: 'Este link não vale mais.' });
   }
 
+  abrirSessao(res, paciente.id); // "Salvar e entrar"
   return res.json({ paciente });
 }
 
@@ -103,7 +101,7 @@ function pedirLinkDeSenha(req, res) {
   const token = pacientesService.criarLinkDeSenha(email);
 
   if (token) {
-    const link = `${req.protocol}://${req.get('host')}/trocar_senha/?token=${token}`;
+    const link = `${req.protocol}://${req.get('host')}/senha/?token=${token}`;
     console.log(`[e-mail falso] link para criar senha nova de ${email}: ${link}`);
   }
 
@@ -137,47 +135,32 @@ function trocarSenha(req, res) {
     return res.status(410).json({ error: 'Este link não vale mais.' });
   }
 
+  abrirSessao(res, paciente.id); // "Salvar e entrar"
   return res.json({ paciente });
 }
 
-// GET /api/pacientes/:id
-//
-// TODO(sessão): como /api/registros e /api/inicio, confia no id da URL.
-// quando existir sessão, pegar o paciente da sessão e ignorar o :id.
+// GET /api/conta  -> o paciente da sessão
 function buscar(req, res) {
-  const id = Number(req.params.id);
-
-  if (!Number.isInteger(id) || id <= 0) {
-    return res.status(400).json({ error: 'Informe um paciente válido.' });
-  }
-
-  const paciente = pacientesService.buscarPorId(id);
-
-  if (!paciente) {
-    return res.status(404).json({ error: 'Paciente não encontrado.' });
-  }
-
+  const paciente = pacientesService.buscarPorId(req.pacienteId);
+  if (!paciente) return res.status(404).json({ error: 'Paciente não encontrado.' });
   return res.json({ paciente });
 }
 
-// ---------- Perfil e Configurações ----------
-// TODO(sessão): como as outras rotas, confia no :id da URL.
-function idDaUrl(req, res) {
-  const id = Number(req.params.id);
-  if (!Number.isInteger(id) || id <= 0) {
-    res.status(400).json({ error: 'Informe um paciente válido.' });
-    return null;
-  }
-  return id;
+// POST /api/conta/sair  -> encerra a sessão
+function sair(req, res) {
+  fecharSessao(req, res);
+  return res.status(204).end();
 }
+
+// ---------- Perfil e Configurações (/api/conta, sempre o paciente da sessão) ----------
+const idDaUrl = (req) => req.pacienteId;
 // número ou null (campo opcional vazio)
 const numeroOuNada = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
 
-// PATCH /api/pacientes/:id  { nome, email, nascimento, peso, altura }
+// PATCH /api/conta  { nome, email, nascimento, peso, altura }
 // 200 com o paciente e emailMudou; 409 quando o e-mail novo já tem conta
 function atualizarPerfil(req, res) {
-  const id = idDaUrl(req, res);
-  if (!id) return undefined;
+  const id = idDaUrl(req);
   const corpo = req.body || {};
   const { paciente, emailMudou, erro } = pacientesService.atualizarPerfil(id, {
     nome: texto(corpo.nome).trim(),
@@ -193,11 +176,10 @@ function atualizarPerfil(req, res) {
   return res.json({ paciente, emailMudou });
 }
 
-// POST /api/pacientes/:id/senha  { atual, nova }
+// POST /api/conta/senha  { atual, nova }
 // 204; 403 quando a senha atual não confere; 400 quando a nova não cumpre as regras
 function trocarSenhaComAtual(req, res) {
-  const id = idDaUrl(req, res);
-  if (!id) return undefined;
+  const id = idDaUrl(req);
   const { erro } = pacientesService.trocarSenhaComAtual(id, texto(req.body?.atual), texto(req.body?.nova));
   if (erro === 'paciente') return res.status(404).json({ error: 'Paciente não encontrado.' });
   if (erro === 'atual') return res.status(403).json({ error: 'A senha atual não confere.' });
@@ -205,39 +187,37 @@ function trocarSenhaComAtual(req, res) {
   return res.status(204).end();
 }
 
-// GET /api/pacientes/:id/preferencias
+// GET /api/conta/preferencias
 function buscarPreferencias(req, res) {
-  const id = idDaUrl(req, res);
-  if (!id) return undefined;
+  const id = idDaUrl(req);
   const paciente = pacientesService.buscarPorId(id);
   if (!paciente) return res.status(404).json({ error: 'Paciente não encontrado.' });
   return res.json({ preferencias: pacientesService.preferencias(paciente) });
 }
 
-// PATCH /api/pacientes/:id/preferencias  { lembrete?: { ligado?, hora? }, clima?: { ligado?, cidade? } }
+// PATCH /api/conta/preferencias  { lembrete?: { ligado?, hora? }, clima?: { ligado?, cidade? } }
 function atualizarPreferencias(req, res) {
-  const id = idDaUrl(req, res);
-  if (!id) return undefined;
+  const id = idDaUrl(req);
   const { preferencias, erro } = pacientesService.atualizarPreferencias(id, req.body || {});
   if (erro === 'paciente') return res.status(404).json({ error: 'Paciente não encontrado.' });
   if (erro) return res.status(400).json({ error: erro });
   return res.json({ preferencias });
 }
 
-// DELETE /api/pacientes/:id/registros  -> { apagados }
+// DELETE /api/conta/registros  -> { apagados }
 function apagarRegistros(req, res) {
-  const id = idDaUrl(req, res);
-  if (!id) return undefined;
+  const id = idDaUrl(req);
   const apagados = pacientesService.apagarRegistros(id);
   if (apagados === null) return res.status(404).json({ error: 'Paciente não encontrado.' });
   return res.json({ apagados });
 }
 
-// DELETE /api/pacientes/:id  (a conta e todos os registros)
+// DELETE /api/conta  (a conta e todos os registros; encerra as sessões dela)
 function apagarConta(req, res) {
-  const id = idDaUrl(req, res);
-  if (!id) return undefined;
+  const id = idDaUrl(req);
   if (!pacientesService.apagarConta(id)) return res.status(404).json({ error: 'Paciente não encontrado.' });
+  fecharSessao(req, res);
+  sessoesService.encerrarDoPaciente(id);
   return res.status(204).end();
 }
 
@@ -256,4 +236,5 @@ module.exports = {
   reenviarLinkDeEmail,
   confirmarEmail,
   buscar,
+  sair,
 };

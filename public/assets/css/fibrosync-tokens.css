@@ -1,10 +1,12 @@
 /* CÓPIA GERADA. NÃO EDITE ESTE ARQUIVO À MÃO.
    Origem: redesign/revisao/tokens/fibrosync-tokens.css (pasta local de design).
    Mude a origem e copie de novo. Decisão 2.2 de redesign/transicao-para-o-codigo.md.
-   Páginas no design novo carregam este arquivo e depois base.css, nunca o tokens.css antigo. */
+   Toda página carrega este arquivo e depois base.css. */
 
 /* =====================================================================
-   Tokens do projeto · v1.1 (2026-11-08)
+   Tokens do projeto · v1.4 (2026-11-30)
+   v1.1 cor, texto, espaço (08/11) · v1.2 movimento (19/11) · v1.3 reduzir movimento
+   manual, data-movimento (29/11) · v1.4 troca de tela que desliza, --motion-page-shift (30/11)
    Paleta "Pele e ameixa" · Outfit (títulos/dados) + Urbanist (texto)
    Camadas: primitivos → semânticos (claro / escuro). Componentes usam
    SÓ os semânticos. Valores de contraste em revisao/03-tokens-fibrosync.html
@@ -78,7 +80,7 @@
   --motion-move:    180ms;   /* deslocamento de estado: polegar do toggle, chevron (0 ao reduzir) */
   --motion-base:    240ms;   /* entrada de conteúdo e de camada (diálogo, aviso, painel) */
   --motion-exit:    160ms;   /* saída de camada: mais curta que a entrada */
-  --motion-page:    200ms;   /* troca de página (dissolve do conteúdo) */
+  --motion-page:    200ms;   /* troca de página sem barra lateral (landing, Entrada, Termos): dissolve */
   --motion-spring:  420ms;   /* resposta ao escolher (@keyframes fs-mola) */
   --motion-wait:    400ms;   /* espera antes de mostrar que algo demora */
   --motion-narrative: 800ms; /* peças da landing */
@@ -86,6 +88,7 @@
   --motion-ease:      cubic-bezier(.2, .7, .2, 1); /* chega desacelerando */
   --motion-ease-exit: cubic-bezier(.4, 0, 1, 1);   /* sai acelerando */
   --motion-shift:     4px;   /* conteúdo novo sobe */
+  --motion-page-shift: var(--space-6); /* troca de tela: o conteúdo desliza 32px na direção da barra (v1.4) */
   --motion-scale-in:  .96;   /* camada cresce ao entrar */
   --motion-scale-out: .98;   /* camada encolhe ao sair */
   --motion-spring-scale: .08; /* pico da mola: +8% */
@@ -294,12 +297,26 @@
 @keyframes fs-fundo-entra { from { opacity: 0; } }
 @keyframes fs-fundo-sai   { to   { opacity: 0; } }
 
-/* Troca de página entre documentos: a barra lateral fica, o conteúdo se dissolve.
-   Cada página precisa dar view-transition-name: barra à barra lateral. */
+/* Troca de página entre documentos.
+   Sem barra lateral (landing, Entrada, Termos): a página inteira se dissolve (padrão 6 de 19/11).
+   Com barra (v1.4, 30/11/2026, opção C de revisao/movimento/03-troca-de-tela.html): a barra fica
+   parada e o conteúdo desliza na direção da barra. Ir para um item abaixo: o conteúdo sobe (o antigo
+   sai por cima, o novo vem de baixo); acima: desce. Um depois do outro: o novo começa na metade da saída.
+   A página dá view-transition-name: barra à barra e conteudo ao conteúdo (barra-lateral.css), e o
+   js/troca-de-tela.js marca o sentido no <html> (data-troca="desce" | "sobe" | "mesma"). */
 @view-transition { navigation: auto; }
 ::view-transition-group(root) { animation-duration: var(--motion-page); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--motion-page); animation-timing-function: linear; }
 ::view-transition-group(barra) { animation: none; }
+::view-transition-old(barra), ::view-transition-new(barra) { animation: none; }
+::view-transition-group(conteudo) { animation: none; }
+:root { --troca-direcao: 1; }
+:root[data-troca="sobe"] { --troca-direcao: -1; }
+:root[data-troca="mesma"] { --troca-direcao: 0; }
+@keyframes fs-troca-sai { to { opacity: 0; transform: translateY(calc(var(--troca-direcao) * var(--motion-page-shift) * -1)); } }
+@keyframes fs-troca-entra { from { opacity: 0; transform: translateY(calc(var(--troca-direcao) * var(--motion-page-shift))); } }
+::view-transition-old(conteudo) { animation: fs-troca-sai var(--motion-exit) var(--motion-ease-exit) both; }
+::view-transition-new(conteudo) { animation: fs-troca-entra var(--motion-base) var(--motion-ease) both; animation-delay: calc(var(--motion-exit) * .5); }
 
 /* Reduzir movimento = trocar por fade curto. Deslocar, crescer e girar zeram;
    o que sobra das animações é só opacidade em --motion-instant. O JS lê o mesmo
@@ -315,6 +332,7 @@
     --motion-narrative: 0ms;
     --motion-stagger: 0ms;
     --motion-shift: 0px;
+    --motion-page-shift: 0px;
     --motion-scale-in: 1;
     --motion-scale-out: 1;
     --motion-spring-scale: 0;
@@ -330,6 +348,7 @@
       --motion-narrative: 0ms;
       --motion-stagger: 0ms;
       --motion-shift: 0px;
+      --motion-page-shift: 0px;
       --motion-scale-in: 1;
       --motion-scale-out: 1;
       --motion-spring-scale: 0;

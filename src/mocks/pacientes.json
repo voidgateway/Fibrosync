@@ -19,12 +19,39 @@
     "id": 2,
     "nome": "teste1",
     "email": "teste1@fibrosync.com",
-    "senha": "9AgXytMncK9pE9F@"
+    "senha": "9AgXytMncK9pE9F@",
+    "preferencias": {
+      "lembrete": {
+        "ligado": false,
+        "hora": "20:00"
+      },
+      "clima": {
+        "ligado": true,
+        "cidade": "Floriano"
+      }
+    }
   },
   {
     "id": 3,
     "nome": "Teste",
     "email": "teste@fibrosync.com",
     "senha": "9AgXytMncK9pE9F@"
+  },
+  {
+    "id": 4,
+    "nome": "Josué Alves",
+    "email": "josue@fibrosync.com",
+    "senha": "97RXztWKqrbfrS5@",
+    "emailConfirmado": true,
+    "preferencias": {
+      "lembrete": {
+        "ligado": false,
+        "hora": "20:00"
+      },
+      "clima": {
+        "ligado": true,
+        "cidade": "Floriano"
+      }
+    }
   }
 ]

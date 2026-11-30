@@ -1,4 +1,4 @@
-// Entrada: o que login-paciente/, cadastro/ e trocar_senha/ têm em comum.
+// Entrada: o que entrar/, criar-conta/ e senha/ têm em comum.
 // Precisa de movimento.js, componentes/campo.js e componentes/aviso.js antes dele.
 //   <script src="../../assets/js/entrada.js" defer></script>
 //

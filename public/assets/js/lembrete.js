@@ -8,13 +8,13 @@
 // - um aviso por dia, mesmo com várias abas abertas;
 // - se a pessoa não abrir o aviso por 3 dias, ele para de insistir naquela semana (volta no domingo).
 //
-// A escolha mora na conta (PATCH /api/pacientes/:id/preferencias). Configurações também a guarda
+// A escolha mora na conta (PATCH /api/conta/preferencias). Configurações também a guarda
 // neste navegador ('fibrosync:lembrete:<id>'), para as outras telas não precisarem perguntar ao servidor.
 (function () {
   if (!('Notification' in window)) return;
 
   var parametros = new URLSearchParams(window.location.search);
-  var pacienteId = Number(parametros.get('paciente')) || 1;
+  var pacienteId = Number((document.cookie.match(/(?:^|; )fibrosync_paciente=(\d+)/) || [])[1]) || 0; // só nomeia o que fica no navegador; a API usa a sessão
   var CHAVE = 'fibrosync:lembrete:' + pacienteId;
   var CHAVE_ESTADO = 'fibrosync:lembrete-estado:' + pacienteId; // { avisadoEm, ignorados, pausaAte }
 
@@ -45,7 +45,7 @@
     var hoje = iso(new Date());
     var estado = ler(CHAVE_ESTADO) || { ignorados: 0 };
     if (estado.avisadoEm === hoje || (estado.pausaAte && hoje < estado.pausaAte)) return agendar();
-    fetch('/api/registros/' + hoje + '?pacienteId=' + pacienteId)
+    fetch('/api/registros/' + hoje)
       .then(function (r) { return r.ok ? r.json() : { registro: null }; })
       .then(function (corpo) {
         var atual = ler(CHAVE_ESTADO) || { ignorados: 0 };
@@ -71,7 +71,7 @@
           e.ignorados = 0;
           gravar(CHAVE_ESTADO, e);
           window.focus();
-          window.location.href = '/registro-diario/' + (parametros.has('paciente') ? '?paciente=' + pacienteId : '');
+          window.location.href = '/registro/';
           aviso.close();
         };
       })

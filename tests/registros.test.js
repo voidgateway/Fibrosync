@@ -22,6 +22,7 @@ process.env.REGISTROS_ARQUIVO = path.join(pasta, 'registros.json');
 
 const app = require('../src/app');
 const registrosService = require('../src/services/registros.service');
+const { entrar, comCookie, cookieDa, VIVI } = require('./apoio/sessao');
 
 let server;
 let baseUrl;
@@ -45,16 +46,18 @@ function diasAtras(dias) {
   return registrosService.dataLocal(data);
 }
 
+// a conta 1 dos mocks; a sessão abre na primeira chamada (o servidor já subiu)
+let sessao;
+async function comSessao(metodo, caminho, corpo) {
+  sessao = sessao || await entrar(baseUrl, VIVI.email, VIVI.senha);
+  return sessao(metodo, caminho, corpo);
+}
+
 function salvar(corpo) {
-  return fetch(new URL('/api/registros', baseUrl), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(corpo),
-  });
+  return comSessao('POST', '/api/registros', corpo);
 }
 
 const registro = (extra = {}) => ({
-  pacienteId: 1,
   data: HOJE,
   dor: [{ valor: 4, hora: '09:00' }, { valor: 6, hora: '15:02' }],
   regioes: { lombar: 5, 'joelho-d': 6 },
@@ -131,28 +134,30 @@ describe('POST /api/registros', () => {
     assert.equal(resposta.status, 400);
   });
 
-  it('paciente inexistente responde 404', async () => {
-    const resposta = await salvar(registro({ pacienteId: 999 }));
-    assert.equal(resposta.status, 404);
+  it('sem sessão responde 401', async () => {
+    const resposta = await fetch(new URL('/api/registros', baseUrl), {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(registro()),
+    });
+    assert.equal(resposta.status, 401);
   });
 });
 
 describe('GET /api/registros', () => {
   it('devolve o registro de um dia', async () => {
-    const resposta = await fetch(new URL(`/api/registros/${HOJE}?pacienteId=1`, baseUrl));
+    const resposta = await comSessao('GET', `/api/registros/${HOJE}`);
     assert.equal(resposta.status, 200);
     const { registro: salvo } = await resposta.json();
     assert.equal(salvo.data, HOJE);
   });
 
   it('dia sem registro devolve registro null', async () => {
-    const resposta = await fetch(new URL('/api/registros/2020-01-01?pacienteId=1', baseUrl));
+    const resposta = await comSessao('GET', '/api/registros/2020-01-01');
     assert.equal(resposta.status, 200);
     assert.equal((await resposta.json()).registro, null);
   });
 
   it('lista os registros do período', async () => {
-    const resposta = await fetch(new URL('/api/registros?pacienteId=1&de=2026-11-01&ate=2026-11-09', baseUrl));
+    const resposta = await comSessao('GET', '/api/registros?de=2026-11-01&ate=2026-11-09');
     assert.equal(resposta.status, 200);
     const { registros } = await resposta.json();
     assert.ok(registros.length > 0);
@@ -160,7 +165,7 @@ describe('GET /api/registros', () => {
   });
 
   it('período inválido responde 400', async () => {
-    const resposta = await fetch(new URL('/api/registros?pacienteId=1&de=2026-11-09&ate=2026-11-01', baseUrl));
+    const resposta = await comSessao('GET', '/api/registros?de=2026-11-09&ate=2026-11-01');
     assert.equal(resposta.status, 400);
   });
 });
