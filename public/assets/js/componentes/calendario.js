@@ -3,11 +3,20 @@
 //     hoje: '2026-11-24',
 //     selecionado: '2026-11-20',
 //     compacto: true,                                  // versão menor (seletor do Registro)
+//     grande: true,                                    // versão maior (Histórico)
+//     minimo: '2026-09-08',                            // não navega para antes do mês deste dia
+//     dores: { 'AAAA-MM-DD': dor },                    // dores já conhecidas (no lugar de carregarMes)
 //     carregarMes: function (ano, mes) { return Promise<{ 'AAAA-MM-DD': dor }> },
 //     podeEscolher: function (data) { return true },   // os outros ficam apagados
+//     decorar: function (data) { return { classe, html, rotulo } }, // marcas extras no dia
+//     hojeEscolhe: true,                               // "Hoje" também escolhe o dia de hoje
 //     aoEscolher: function (data) { … },
+//     aoMudarMes: function (ano, mes) { … },
 //   });
-//   cal.focar()   -> põe o foco no dia escolhido
+//   cal.focar()          -> põe o foco no dia escolhido
+//   cal.mostrar(data)    -> escolhe o dia e vai ao mês dele (sem chamar aoEscolher)
+//   cal.redesenhar()     -> desenha de novo (depois de mudar o que decorar() devolve)
+//   cal.mes()            -> { ano, mes } do mês à vista
 //
 // Teclado (protótipo de 11/11/2026): um dia só na ordem de Tab; setas movem o dia, Home/End vão ao
 // começo e ao fim da semana, PageUp/PageDown trocam o mês (Shift = ano). O nome do mês abre meses e
@@ -40,15 +49,17 @@
   function ligar(raiz, opcoes) {
     var id = 'cal' + (++uid);
     var hoje = data(opcoes.hoje);
+    var minimo = opcoes.minimo ? data(opcoes.minimo) : null;
     var escolhido = opcoes.selecionado ? data(opcoes.selecionado) : new Date(hoje);
     var foco = new Date(escolhido);
     var vista = new Date(foco.getFullYear(), foco.getMonth(), 1);
     var anoEscolha = vista.getFullYear();
-    var dores = {}; // 'AAAA-MM-DD' -> dor do dia
+    var dores = Object.assign({}, opcoes.dores); // 'AAAA-MM-DD' -> dor do dia
     var carregados = {};
 
     raiz.classList.add('calendario');
     if (opcoes.compacto) raiz.classList.add('calendario-compacto');
+    if (opcoes.grande) raiz.classList.add('calendario-grande');
     raiz.innerHTML = '<div class="calendario-topo">'
       + '<button type="button" class="btn btn-quiet btn-icone" data-anterior aria-label="Mês anterior">' + icone('chevron-esquerda') + '</button>'
       + '<button type="button" class="btn btn-quiet calendario-mes" data-mes aria-expanded="false" aria-controls="' + id + '-escolha"></button>'
@@ -83,6 +94,7 @@
       $('[data-mes]').innerHTML = MESES[mes] + ' de ' + ano + ' ' + icone('chevron-baixo');
       $('#' + id + '-rotulo').textContent = MESES[mes] + ' de ' + ano;
       $('[data-proximo]').disabled = ano === hoje.getFullYear() && mes === hoje.getMonth();
+      $('[data-anterior]').disabled = !!minimo && ano === minimo.getFullYear() && mes === minimo.getMonth();
 
       var inicio = somar(new Date(ano, mes, 1), -new Date(ano, mes, 1).getDay());
       var ultimo = new Date(ano, mes + 1, 0);
@@ -98,15 +110,18 @@
           var futuro = d > hoje;
           var dor = doMes && !futuro && dores[chave] !== undefined ? dores[chave] : null;
           var escolhivel = !futuro && (!opcoes.podeEscolher || opcoes.podeEscolher(chave));
+          var extra = doMes && opcoes.decorar ? opcoes.decorar(chave) || {} : {};
           var classes = 'calendario-dia' + (doMes ? '' : ' outro-mes') + (futuro ? ' futuro' : '')
-            + (!futuro && !escolhivel ? ' fora' : '') + (dor !== null ? ' com-registro' : '') + (mesmoDia(d, hoje) ? ' hoje' : '');
+            + (!futuro && !escolhivel ? ' fora' : '') + (dor !== null ? ' com-registro' : '') + (mesmoDia(d, hoje) ? ' hoje' : '')
+            + (extra.classe ? ' ' + extra.classe : '');
           var rotulo = SEMANA[d.getDay()] + ', ' + d.getDate() + ' de ' + MESES[d.getMonth()] + (mesmoDia(d, hoje) ? ', hoje' : '')
-            + ', ' + (futuro ? 'ainda não chegou' : dor === null ? 'sem registro' : 'dor ' + dor + ' de 10');
+            + ', ' + (futuro ? 'ainda não chegou' : dor === null ? 'sem registro' : 'dor ' + dor + ' de 10') + (extra.rotulo || '');
           html += '<button type="button" role="gridcell" class="' + classes + '" data-dia="' + chave + '"'
             + ' tabindex="' + (mesmoDia(d, foco) ? 0 : -1) + '" aria-selected="' + mesmoDia(d, escolhido) + '"'
             + ' aria-label="' + rotulo + '"' + (escolhivel ? '' : ' aria-disabled="true"') + '>'
-            + '<span class="calendario-n">' + d.getDate() + '</span>'
-            + (dor !== null ? '<span class="calendario-dor" style="width: calc((100% - var(--space-2) * 2) * ' + (dor / 10) + ')"></span>' : '')
+            + '<span class="calendario-n">' + d.getDate() + '</span>' + (extra.html || '')
+            // a largura desconta o respiro dos dois lados (--calendario-respiro: 8; 12 na versão grande)
+            + (dor !== null ? '<span class="calendario-dor" style="width: calc((100% - var(--calendario-respiro) * 2) * ' + (dor / 10) + ')"></span>' : '')
             + '</button>';
         }
         html += '</div>';
@@ -119,11 +134,25 @@
       carregar();
     }
 
+    // avisa quem usa quando o mês à vista muda (por qualquer caminho)
+    var mesAvisado = '';
+    function avisarMes() {
+      var chave = vista.getFullYear() + '-' + vista.getMonth();
+      if (chave === mesAvisado) return;
+      mesAvisado = chave;
+      if (opcoes.aoMudarMes) opcoes.aoMudarMes(vista.getFullYear(), vista.getMonth());
+    }
+    function verMes(ano, mes, moverFoco) {
+      vista = new Date(ano, mes, 1);
+      desenhar(moverFoco);
+      avisarMes();
+    }
+
     function irPara(d) {
       if (d > hoje) d = new Date(hoje);
+      if (minimo && d < minimo) d = new Date(minimo);
       foco = d;
-      if (d.getMonth() !== vista.getMonth() || d.getFullYear() !== vista.getFullYear()) vista = new Date(d.getFullYear(), d.getMonth(), 1);
-      desenhar(true);
+      verMes(d.getFullYear(), d.getMonth(), true);
     }
 
     $('[data-grade]').addEventListener('click', function (e) {
@@ -153,25 +182,31 @@
     });
 
     $('[data-anterior]').addEventListener('click', function () {
-      vista = new Date(vista.getFullYear(), vista.getMonth() - 1, 1);
-      foco = new Date(vista);
-      desenhar(false);
+      foco = new Date(vista.getFullYear(), vista.getMonth() - 1, 1);
+      verMes(foco.getFullYear(), foco.getMonth(), false);
     });
     $('[data-proximo]').addEventListener('click', function () {
-      vista = new Date(vista.getFullYear(), vista.getMonth() + 1, 1);
-      foco = new Date(vista);
-      desenhar(false);
+      foco = new Date(vista.getFullYear(), vista.getMonth() + 1, 1);
+      verMes(foco.getFullYear(), foco.getMonth(), false);
     });
-    $('[data-hoje]').addEventListener('click', function () { irPara(new Date(hoje)); });
+    $('[data-hoje]').addEventListener('click', function () {
+      if (opcoes.hojeEscolhe) {
+        escolhido = new Date(hoje);
+        if (opcoes.aoEscolher) opcoes.aoEscolher(iso(hoje));
+      }
+      irPara(new Date(hoje));
+    });
 
     // meses e anos
     function meses() {
       $('[data-ano]').textContent = anoEscolha;
       $('[data-ano-proximo]').disabled = anoEscolha >= hoje.getFullYear();
+      $('[data-ano-anterior]').disabled = !!minimo && anoEscolha <= minimo.getFullYear();
       $('[data-meses]').innerHTML = MES3.map(function (s, i) {
         var atual = i === vista.getMonth() && anoEscolha === vista.getFullYear();
         var depois = anoEscolha === hoje.getFullYear() && i > hoje.getMonth();
-        return '<button type="button" data-m="' + i + '" aria-current="' + atual + '"' + (depois ? ' disabled' : '') + ' aria-label="' + MESES[i] + ' de ' + anoEscolha + '">' + s + '</button>';
+        var antes = !!minimo && new Date(anoEscolha, i + 1, 0) < minimo;
+        return '<button type="button" data-m="' + i + '" aria-current="' + atual + '"' + (depois || antes ? ' disabled' : '') + ' aria-label="' + MESES[i] + ' de ' + anoEscolha + '">' + s + '</button>';
       }).join('');
     }
     function abrirEscolha() {
@@ -194,10 +229,10 @@
     $('[data-meses]').addEventListener('click', function (e) {
       var botao = e.target.closest('[data-m]');
       if (!botao || botao.disabled) return;
-      vista = new Date(anoEscolha, Number(botao.dataset.m), 1);
-      foco = new Date(vista);
+      foco = new Date(anoEscolha, Number(botao.dataset.m), 1);
+      if (minimo && foco < minimo) foco = new Date(minimo);
       fecharEscolha();
-      desenhar(true);
+      verMes(anoEscolha, Number(botao.dataset.m), true);
     });
     $('[data-ano-anterior]').addEventListener('click', function () { anoEscolha--; meses(); });
     $('[data-ano-proximo]').addEventListener('click', function () { anoEscolha++; meses(); });
@@ -210,12 +245,21 @@
     });
 
     desenhar(false);
+    mesAvisado = vista.getFullYear() + '-' + vista.getMonth(); // o mês inicial não é mudança
 
     return {
       focar: function () {
         var dia = raiz.querySelector('.calendario-dia[tabindex="0"]');
         if (dia) dia.focus({ preventScroll: true });
       },
+      mostrar: function (texto) {
+        escolhido = data(texto);
+        foco = new Date(escolhido);
+        if (raiz.classList.contains('escolhendo')) fecharEscolha();
+        verMes(foco.getFullYear(), foco.getMonth(), false);
+      },
+      redesenhar: function () { desenhar(false); },
+      mes: function () { return { ano: vista.getFullYear(), mes: vista.getMonth() }; },
     };
   }
 

@@ -21,6 +21,7 @@ router.get('/', (req, res) => {
 //   /login-paciente/        -> public/views/login-paciente/index.html
 //   /dados-complementares/  -> public/views/dados-complementares/index.html
 //   /dashboard/             -> public/views/dashboard/index.html
+//   /historico/             -> public/views/historico/index.html
 //   /alerta/                -> public/views/alerta/index.html (prévia do componente de alertas)
 //   /configuracao/          -> public/views/configuracao/index.html
 //   /termos/                -> public/views/termos/index.html

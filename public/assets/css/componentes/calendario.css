@@ -5,7 +5,7 @@
    Base: redesign/revisao/componentes/calendario/02-prototipo.html.
    HTML montado por js/componentes/calendario.js. */
 
-.calendario { --celula: var(--bg-raised); }
+.calendario { --celula: var(--bg-raised); --calendario-respiro: var(--space-2); }
 [data-theme="dark"] .calendario { --celula: var(--bg-sunken); }
 
 .calendario-topo { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-4); }
@@ -38,7 +38,7 @@
 [data-theme="dark"] .calendario-dia { box-shadow: inset 0 1px 2px rgb(0 0 0 / .35); }
 .calendario-dia:hover:not(:disabled) { border-color: var(--border-strong); color: var(--text-primary); }
 .calendario-dia:focus-visible { z-index: 1; outline: var(--focus-width) solid var(--focus-ring); outline-offset: 1px; }
-.calendario-dor { position: absolute; left: var(--space-2); bottom: var(--space-2); min-width: 6px; height: 6px; border-radius: 3px; background: var(--metric-pain); }
+.calendario-dor { position: absolute; left: var(--calendario-respiro); bottom: var(--calendario-respiro); min-width: 6px; height: 6px; border-radius: 3px; background: var(--metric-pain); }
 .calendario-dia.com-registro { color: var(--text-primary); }
 .calendario-dia.hoje .calendario-n { color: var(--accent); font-weight: var(--weight-strong); }
 .calendario-dia.hoje::after {
@@ -98,3 +98,11 @@
 .calendario-compacto .calendario-dia[aria-selected="true"] { padding: calc(var(--space-1) - .5px) calc(var(--space-2) - .5px); }
 .calendario-compacto .calendario-dor { left: var(--space-1); bottom: var(--space-1); height: 4px; }
 .calendario-compacto .calendario-dia.hoje::after { display: none; } /* "hoje" não cabe: fica a cor no número */
+
+/* versão maior (Histórico, protótipo de 18/11/2026: células de 80, respiro de 12) */
+.calendario-grande { --calendario-respiro: var(--space-3); }
+.calendario-grande .calendario-dia { min-height: calc(var(--space-8) + var(--space-4)); padding: var(--space-2) var(--space-3); }
+.calendario-grande .calendario-dia[aria-selected="true"] {
+  padding: calc(var(--space-2) - (var(--border-width-strong) - var(--border-width-thin))) calc(var(--space-3) - (var(--border-width-strong) - var(--border-width-thin)));
+}
+.calendario-grande .calendario-dia.hoje::after { right: var(--space-3); }

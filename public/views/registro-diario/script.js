@@ -5,10 +5,12 @@
 //   editar; antes disso, só leitura). Sem sessão ainda: ?paciente= escolhe o paciente (padrão 1).
 // - O rascunho é guardado em silêncio no navegador a cada mudança; sair com algo preenchido
 //   abre o aviso de rascunho. Nada expira enquanto a pessoa preenche.
-// - Salvar grava em POST /api/registros e volta ao Início.
+// - Salvar grava em POST /api/registros e volta ao Início. Aberto pelo Histórico (?volta=historico),
+//   volta ao Histórico com o mesmo dia aberto (29/11/2026).
 (function () {
   var parametros = new URLSearchParams(window.location.search);
   var pacienteId = Number(parametros.get('paciente')) || 1;
+  var voltaAoHistorico = parametros.get('volta') === 'historico';
   var DIAS_EDITAVEIS = 7;
 
   var MESES = window.calendario.MESES;
@@ -44,6 +46,8 @@
   function endereco(caminho, extras) {
     var url = new URL(caminho, window.location.href);
     if (parametros.has('paciente')) url.searchParams.set('paciente', parametros.get('paciente'));
+    // trocar de dia aqui dentro não perde para onde voltar
+    if (voltaAoHistorico && caminho === './') url.searchParams.set('volta', 'historico');
     Object.keys(extras || {}).forEach(function (k) { url.searchParams.set(k, extras[k]); });
     return url.pathname + url.search;
   }
@@ -323,9 +327,9 @@
       .then(function () {
         apagarRascunho();
         mudou = false;
-        // o Início novo mostra este aviso ao chegar (o dashboard antigo ainda não mostra)
+        // o Início (ou o Histórico) mostra este aviso ao chegar
         try { sessionStorage.setItem('fibrosync:aviso', editando ? 'Alterações salvas.' : 'Registro salvo.'); } catch (erro) { /* sem armazenamento */ }
-        window.location.href = endereco('../dashboard/');
+        window.location.href = voltaAoHistorico ? endereco('../historico/', { dia: dia }) : endereco('../dashboard/');
       })
       .catch(function (erro) {
         botao.removeAttribute('aria-busy');

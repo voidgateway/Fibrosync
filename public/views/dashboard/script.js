@@ -147,7 +147,7 @@
       + '<div class="grafico-colunas"><span></span>' + dias.map(function (d, i) {
         var sono = d.sono === null ? '' : ', sono ' + virgula(d.sono) + ' h';
         var rotulo = nomes[i] + ': ' + (d.dor === null ? 'sem registro' : 'dor ' + d.dor + sono);
-        return '<a href="' + endereco('../calendario/') + '" data-i="' + i + '" aria-label="' + rotulo + '"></a>';
+        return '<a href="' + endereco('../historico/', { dia: d.data }) + '" data-i="' + i + '" aria-label="' + rotulo + '"></a>';
       }).join('') + '</div>';
 
     // sono, de 0 a 10 h (Início, 2ª checagem)

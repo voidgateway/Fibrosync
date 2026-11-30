@@ -66,5 +66,6 @@
     };
   }
 
-  window.humorLista = { ligar: ligar, HUMORES: HUMORES };
+  // rosto() também serve para mostrar o humor de um dia salvo (Histórico)
+  window.humorLista = { ligar: ligar, rosto: rosto, HUMORES: HUMORES };
 })();
