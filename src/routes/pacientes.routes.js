@@ -9,6 +9,8 @@ router.post('/login', pacientesController.login);
 router.post('/senha/link', pacientesController.pedirLinkDeSenha);
 router.get('/senha/:token', pacientesController.conferirLinkDeSenha);
 router.post('/senha', pacientesController.trocarSenha);
+router.post('/email/confirmar', pacientesController.confirmarEmail);
+router.post('/:id/email/link', pacientesController.reenviarLinkDeEmail);
 router.get('/:id', pacientesController.buscar);
 
 module.exports = router;

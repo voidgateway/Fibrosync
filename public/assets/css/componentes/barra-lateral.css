@@ -71,7 +71,7 @@
 .barra-nav a[aria-disabled="true"]:hover { background: transparent; color: var(--state-disabled-text); }
 .barra-nav .icone { width: 26px; height: 26px; }
 
-.barra .barra-rodape { margin-top: auto; } /* .barra na frente: o ul[role="list"] do base.css zera a margem */
+.barra-rodape { margin-top: auto; }
 .barra-rodape a { color: var(--text-tertiary); }
 
 .com-barra-conteudo { min-width: 0; }

@@ -123,16 +123,19 @@
     nova.type = 'button';
     nova.className = 'btn btn-quiet';
     nova.textContent = 'Nova medida de dor';
-    nova.addEventListener('click', function () {
-      if (S.dor !== null) S.antes.push({ valor: S.dor, hora: S.horaDor || (ehHoje ? horaAgora() : null) });
-      S.dor = null;
-      S.horaDor = null;
-      reguaDor.limpar();
-      mexeu();
-      desenharAntes();
-      $('#dor input').focus();
-    });
+    nova.addEventListener('click', novaMedida);
     caixa.appendChild(nova);
+  }
+
+  // a medida atual vai para "Antes hoje" e a régua fica livre para a próxima
+  function novaMedida() {
+    if (S.dor !== null) S.antes.push({ valor: S.dor, hora: S.horaDor || (ehHoje ? horaAgora() : null) });
+    S.dor = null;
+    S.horaDor = null;
+    reguaDor.limpar();
+    mexeu();
+    desenharAntes();
+    $('#dor input').focus();
   }
 
   // ---------- sono e observação ----------
@@ -521,6 +524,8 @@
       }
       cabecalho(registro && registro.salvoEm);
       desenhar();
+      // "Nova medida de dor" no Início abre o Registro com ?nova=1
+      if (parametros.has('nova') && salvo && !leitura && !rascunho) novaMedida();
     })
     .catch(function () {
       var rascunho = leitura ? null : lerRascunho();

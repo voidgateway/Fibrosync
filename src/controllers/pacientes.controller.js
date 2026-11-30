@@ -48,7 +48,46 @@ function cadastrar(req, res) {
     return res.status(409).json({ error: 'Já existe uma conta com este e-mail.' });
   }
 
+  avisarLinkDeEmail(req, paciente);
   return res.status(201).json({ paciente });
+}
+
+// TODO(e-mail): sem envio de e-mail, o link de confirmar sai no terminal do servidor.
+function avisarLinkDeEmail(req, paciente) {
+  const token = pacientesService.criarLinkDeEmail(paciente.id);
+  if (!token) return false;
+  const link = `${req.protocol}://${req.get('host')}/dashboard/?paciente=${paciente.id}&confirmar=${token}`;
+  console.log(`[e-mail falso] link para confirmar o e-mail ${paciente.email}: ${link}`);
+  return true;
+}
+
+// POST /api/pacientes/:id/email/link
+// 202 quando o link foi mandado de novo; 409 quando o e-mail já está confirmado.
+function reenviarLinkDeEmail(req, res) {
+  const id = Number(req.params.id);
+  const paciente = Number.isInteger(id) && id > 0 ? pacientesService.buscarPorId(id) : null;
+
+  if (!paciente) {
+    return res.status(404).json({ error: 'Paciente não encontrado.' });
+  }
+
+  if (!avisarLinkDeEmail(req, paciente)) {
+    return res.status(409).json({ error: 'Este e-mail já está confirmado.' });
+  }
+
+  return res.status(202).json({ ok: true });
+}
+
+// POST /api/pacientes/email/confirmar  { token }
+// 200 com o paciente; 410 quando o link venceu, já foi usado ou não existe.
+function confirmarEmail(req, res) {
+  const paciente = pacientesService.confirmarEmail(texto(req.body?.token));
+
+  if (!paciente) {
+    return res.status(410).json({ error: 'Este link não vale mais.' });
+  }
+
+  return res.json({ paciente });
 }
 
 // POST /api/pacientes/senha/link  { email }
@@ -103,7 +142,7 @@ function trocarSenha(req, res) {
 
 // GET /api/pacientes/:id
 //
-// TODO(sessão): mesma falha conhecida do /api/dashboard: confia no id da URL.
+// TODO(sessão): como /api/registros e /api/inicio, confia no id da URL.
 // quando existir sessão, pegar o paciente da sessão e ignorar o :id.
 function buscar(req, res) {
   const id = Number(req.params.id);
@@ -121,4 +160,13 @@ function buscar(req, res) {
   return res.json({ paciente });
 }
 
-module.exports = { login, cadastrar, pedirLinkDeSenha, conferirLinkDeSenha, trocarSenha, buscar };
+module.exports = {
+  login,
+  cadastrar,
+  pedirLinkDeSenha,
+  conferirLinkDeSenha,
+  trocarSenha,
+  reenviarLinkDeEmail,
+  confirmarEmail,
+  buscar,
+};

@@ -17,14 +17,15 @@ src/
 ├── services/
 │   ├── pacientes.service.js        # regras de negócio (validar, buscar, criar)
 │   ├── registros.service.js        # registro do dia (validar, regra dos 7 dias, salvar)
-│   └── dashboard.service.js        # resumo do dashboard (médias, picos, insights)
+│   ├── padroes.service.js          # achados: o que andou junto com a dor
+│   └── inicio.service.js           # o Início (hoje, a semana, um achado, onde mais doeu, notas)
 ├── controllers/
 │   ├── pacientes.controller.js     # lê a requisição e monta a resposta
-│   └── dashboard.controller.js
+│   └── …                           # um por rota
 └── routes/
     ├── pacientes.routes.js         # GET/POST /api/pacientes
     ├── registros.routes.js         # GET/POST /api/registros
-    └── dashboard.routes.js         # GET /api/dashboard?pacienteId=1&dias=7
+    └── inicio.routes.js            # GET /api/inicio?pacienteId=1
 
 formato de um registro (registros.json), redesign de 24/11/2026
 
@@ -55,7 +56,10 @@ um registro por dia; só a dor é obrigatória
 
 os registros de antes (dor única, areas, sintomas, disposicao) foram convertidos:
 dor -> uma medida sem hora, areas -> regioes, sintomas.fadiga -> cansaco.
-o dashboard antigo lê o formato novo por uma ponte (paraFormatoAntigo em dashboard.service.js).
+
+formato de um paciente (pacientes.json): { id, nome, email, senha, emailConfirmado }
+emailConfirmado só existe nas contas criadas pelo cadastro (false até confirmar);
+sem o campo, a conta conta como confirmada.
 
 fluxo
 

@@ -2,7 +2,7 @@ const registrosService = require('../services/registros.service');
 
 // lê a requisição e monta a resposta
 //
-// TODO(sessão): como o /api/dashboard, confia no pacienteId que vem da tela.
+// TODO(sessão): confia no pacienteId que vem da tela.
 // quando existir sessão, pegar o paciente da sessão e ignorar o pacienteId.
 
 function idDoPaciente(valor) {

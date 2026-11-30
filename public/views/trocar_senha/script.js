@@ -121,7 +121,8 @@
     entrada.ocupado(botaoSalvar, 'Salvando…', pedido);
     pedido.then(function (r) {
       if (r.status === 200) {
-        window.location.href = INICIO;
+        // TODO(sessão): sem sessão, as telas do app sabem quem é a pessoa pelo ?paciente=
+        window.location.href = INICIO + '?paciente=' + r.corpo.paciente.id;
         return;
       }
       if (r.status === 410) {

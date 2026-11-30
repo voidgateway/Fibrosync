@@ -68,7 +68,8 @@
 
     pedido.then(function (r) {
       if (r.status === 201) {
-        window.location.href = PRIMEIRO_REGISTRO;
+        // TODO(sessão): sem sessão, as telas do app sabem quem é a pessoa pelo ?paciente=
+        window.location.href = PRIMEIRO_REGISTRO + '?paciente=' + r.corpo.paciente.id;
         return;
       }
       if (r.status === 409) {
