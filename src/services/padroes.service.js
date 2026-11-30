@@ -1,4 +1,6 @@
+const pacientesService = require('./pacientes.service');
 const registrosService = require('./registros.service');
+const registrosRepository = require('../repositories/registros.repository');
 
 // Achados: o que andou junto com a dor (redesign, bloco C de 14/11/2026, e protótipo de Padrões).
 // - só com 7 dias registrados no período; cada grupo comparado precisa de pelo menos 3 dias;
@@ -109,4 +111,130 @@ function achados(registros) {
     .map(({ datas, ...achado }) => achado);
 }
 
-module.exports = { MINIMO_DE_DIAS, DIAS_FIRMES, achados };
+// ---------- a tela de Padrões (redesign, 18/11/2026) ----------
+// Período: últimos 7, 30 ou 90 dias (padrão 30) ou um mês escolhido, sempre comparado ao período
+// anterior do mesmo tamanho (no mês, o mês anterior). Hoje entra na contagem mesmo sem registro.
+
+const PERIODOS = [7, 30, 90];
+const REGIOES_EM_PADROES = 4;
+
+function somarDias(data, dias) {
+  const resultado = new Date(`${data}T00:00:00Z`);
+  resultado.setUTCDate(resultado.getUTCDate() + dias);
+  return resultado.toISOString().slice(0, 10);
+}
+const ultimoDoMes = (ano, mes) => new Date(Date.UTC(ano, mes, 0)).toISOString().slice(0, 10); // mes 1-12
+const doMes = (ano, mes) => `${ano}-${String(mes).padStart(2, '0')}-01`;
+const maior = (a, b) => (a > b ? a : b);
+const menor = (a, b) => (a < b ? a : b);
+
+// { tipo: '7' | '30' | '90' } ou { tipo: 'mes', ano, mes }  ->  datas do período e do anterior
+function intervalo(periodo, hoje) {
+  if (periodo.tipo === 'mes') {
+    const anteriorAno = periodo.mes === 1 ? periodo.ano - 1 : periodo.ano;
+    const anteriorMes = periodo.mes === 1 ? 12 : periodo.mes - 1;
+    return {
+      de: doMes(periodo.ano, periodo.mes),
+      ate: menor(ultimoDoMes(periodo.ano, periodo.mes), hoje),
+      anterior: { de: doMes(anteriorAno, anteriorMes), ate: ultimoDoMes(anteriorAno, anteriorMes) },
+    };
+  }
+  const n = Number(periodo.tipo);
+  const de = somarDias(hoje, -(n - 1));
+  return { de, ate: hoje, anterior: { de: somarDias(de, -n), ate: somarDias(de, -1) } };
+}
+
+function mediaOuNada(valores) {
+  return valores.length ? umaCasa(media(valores)) : null;
+}
+
+// os números de "Como foi o período" (null = sem dado)
+function numeros(registros) {
+  if (!registros.length) return null;
+  const dores = registros.map(registrosService.dorDoDia);
+  return {
+    dorMedia: mediaOuNada(dores),
+    diasComDor7: dores.filter((d) => d >= 7).length,
+    sonoMedio: mediaOuNada(registros.map(sono).filter((h) => h !== null)),
+    cansacoMedio: mediaOuNada(registros.map((r) => r.cansaco).filter((c) => c !== null && c !== undefined)),
+  };
+}
+
+// a dor de cada dia, de "de" a "ate" (dia sem registro = null)
+function serie(porData, de, ate) {
+  const dias = [];
+  for (let d = de; d <= ate; d = somarDias(d, 1)) {
+    const r = porData.get(d);
+    dias.push({ data: d, dor: r ? registrosService.dorDoDia(r) : null });
+  }
+  return dias;
+}
+
+// "hoje" é parâmetro para os testes não dependerem da data atual
+function montar(pacienteId, periodo, hoje = new Date()) {
+  const paciente = pacientesService.buscarPorId(pacienteId);
+  if (!paciente) return null;
+
+  const dia = registrosService.dataLocal(hoje);
+  const todos = registrosRepository.listarPorPaciente(pacienteId).filter((r) => r.data <= dia);
+  const comeco = todos.length ? todos[0].data : dia;
+  const porData = new Map(todos.map((r) => [r.data, r]));
+  const entre = (de, ate) => todos.filter((r) => r.data >= de && r.data <= ate);
+
+  const I = intervalo(periodo, dia);
+  // o período começa no primeiro registro, se ele vier depois
+  const inicio = maior(I.de, comeco);
+  const doPeriodo = entre(I.de, I.ate);
+  const doAnterior = entre(I.anterior.de, I.anterior.ate);
+  // a série do anterior anda junto com a deste período (mesmo corte no começo)
+  const corte = Math.round((new Date(`${inicio}T00:00:00Z`) - new Date(`${I.de}T00:00:00Z`)) / 86400000);
+  const atual = inicio <= I.ate ? serie(porData, inicio, I.ate) : [];
+  const anteriorDe = somarDias(I.anterior.de, corte);
+
+  const regioes = {};
+  doPeriodo.forEach((r) => Object.keys(r.regioes || {}).forEach((id) => { regioes[id] = (regioes[id] || 0) + 1; }));
+
+  // meses que dá para escolher: do mês de hoje até o do primeiro registro
+  const meses = [];
+  for (let d = doMes(Number(dia.slice(0, 4)), Number(dia.slice(5, 7))); d >= comeco.slice(0, 8) + '01';) {
+    meses.push({ ano: Number(d.slice(0, 4)), mes: Number(d.slice(5, 7)) });
+    d = somarDias(d, -1).slice(0, 8) + '01';
+  }
+
+  return {
+    hoje: dia,
+    registroDeHoje: porData.has(dia),
+    primeiroRegistro: todos.length ? comeco : null,
+    meses,
+    periodo: {
+      ...periodo,
+      de: I.de,
+      ate: I.ate,
+      inicio,
+      dias: atual.length, // hoje conta, mesmo sem registro
+      registrados: doPeriodo.length,
+    },
+    anterior: {
+      de: I.anterior.de,
+      ate: I.anterior.ate,
+      inicio: maior(I.anterior.de, comeco),
+      registrados: doAnterior.length,
+    },
+    faltam: Math.max(0, MINIMO_DE_DIAS - doPeriodo.length),
+    achados: achados(doPeriodo),
+    numeros: numeros(doPeriodo),
+    numerosAntes: numeros(doAnterior),
+    serie: atual,
+    serieAntes: atual.map((_, i) => {
+      const data = somarDias(anteriorDe, i);
+      const r = data <= I.anterior.ate ? porData.get(data) : null;
+      return { data, dor: r ? registrosService.dorDoDia(r) : null };
+    }),
+    ondeMaisDoeu: Object.entries(regioes)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .slice(0, REGIOES_EM_PADROES)
+      .map(([regiao, n]) => ({ regiao, nome: registrosService.NOMES_DAS_REGIOES[regiao], dias: n })),
+  };
+}
+
+module.exports = { MINIMO_DE_DIAS, DIAS_FIRMES, PERIODOS, achados, montar };

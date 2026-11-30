@@ -161,6 +161,8 @@
 .achado-frase { max-width: 46ch; font: var(--weight-regular) var(--text-body-lg-size)/var(--text-body-lg-line) var(--font-text); }
 .achado-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-4); }
 .achado-polegares { display: flex; align-items: center; gap: var(--space-1); }
+.achado-espaco { flex: 1; }
+.achado-mais { font: var(--weight-strong) var(--text-caption-size)/var(--text-caption-line) var(--font-text); }
 .achado-polegares button {
   appearance: none;
   display: inline-flex;

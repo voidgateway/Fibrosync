@@ -6,11 +6,15 @@
 // - O rascunho é guardado em silêncio no navegador a cada mudança; sair com algo preenchido
 //   abre o aviso de rascunho. Nada expira enquanto a pessoa preenche.
 // - Salvar grava em POST /api/registros e volta ao Início. Aberto pelo Histórico (?volta=historico),
-//   volta ao Histórico com o mesmo dia aberto (29/11/2026).
+//   volta ao Histórico com o mesmo dia aberto; aberto por Padrões (?volta=padroes), volta a Padrões.
 (function () {
   var parametros = new URLSearchParams(window.location.search);
   var pacienteId = Number(parametros.get('paciente')) || 1;
-  var voltaAoHistorico = parametros.get('volta') === 'historico';
+  // aberto pelo Histórico ou por Padrões, volta para lá ao salvar (29/11/2026)
+  var volta = ['historico', 'padroes'].indexOf(parametros.get('volta')) !== -1 ? parametros.get('volta') : null;
+  // Padrões manda o período em que estava, para voltar nele
+  var periodoDePadroes = {};
+  if (volta === 'padroes') ['periodo', 'ano', 'mes'].forEach(function (k) { if (parametros.has(k)) periodoDePadroes[k] = parametros.get(k); });
   var DIAS_EDITAVEIS = 7;
 
   var MESES = window.calendario.MESES;
@@ -47,7 +51,10 @@
     var url = new URL(caminho, window.location.href);
     if (parametros.has('paciente')) url.searchParams.set('paciente', parametros.get('paciente'));
     // trocar de dia aqui dentro não perde para onde voltar
-    if (voltaAoHistorico && caminho === './') url.searchParams.set('volta', 'historico');
+    if (volta && caminho === './') {
+      url.searchParams.set('volta', volta);
+      Object.keys(periodoDePadroes).forEach(function (k) { url.searchParams.set(k, periodoDePadroes[k]); });
+    }
     Object.keys(extras || {}).forEach(function (k) { url.searchParams.set(k, extras[k]); });
     return url.pathname + url.search;
   }
@@ -329,7 +336,8 @@
         mudou = false;
         // o Início (ou o Histórico) mostra este aviso ao chegar
         try { sessionStorage.setItem('fibrosync:aviso', editando ? 'Alterações salvas.' : 'Registro salvo.'); } catch (erro) { /* sem armazenamento */ }
-        window.location.href = voltaAoHistorico ? endereco('../historico/', { dia: dia }) : endereco('../dashboard/');
+        window.location.href = volta === 'historico' ? endereco('../historico/', { dia: dia })
+          : volta === 'padroes' ? endereco('../padroes/', periodoDePadroes) : endereco('../dashboard/');
       })
       .catch(function (erro) {
         botao.removeAttribute('aria-busy');

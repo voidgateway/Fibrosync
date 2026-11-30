@@ -264,7 +264,9 @@
       + '<div class="achado-meta"><span class="nota" id="achado-pergunta">' + (mensagemAchado || (gostei ? 'Anotado.' : 'Fez sentido?')) + '</span>'
       + '<span class="achado-polegares" role="group" aria-labelledby="achado-pergunta">'
       + '<button type="button" aria-pressed="' + gostei + '" aria-label="Fez sentido" title="Fez sentido" data-sim>' + icone('fez-sentido') + '</button>'
-      + '<button type="button" class="com-texto" aria-pressed="false" data-nao>' + icone('nao-fez-sentido') + 'Não fez · mostrar outro</button></span></div>';
+      + '<button type="button" class="com-texto" aria-pressed="false" data-nao>' + icone('nao-fez-sentido') + 'Não fez · mostrar outro</button></span>'
+      + (restantes.length > 1 ? '<span class="achado-espaco"></span><a class="achado-mais" href="' + endereco('../padroes/') + '">Mais ' + (restantes.length - 1) + (restantes.length - 1 === 1 ? ' achado' : ' achados') + ' em Padrões</a>' : '')
+      + '</div>';
     mensagemAchado = '';
 
     caixa.querySelector('[data-sim]').addEventListener('click', function () {
