@@ -16,26 +16,50 @@ src/
 │   └── clima.repository.js
 ├── services/
 │   ├── pacientes.service.js        # regras de negócio (validar, buscar, criar)
-│   └── dashboard.service.js        # resumo do dashboard (médias, picos, insights)
+│   ├── registros.service.js        # registro do dia (validar, regra dos 7 dias, salvar)
+│   ├── padroes.service.js          # achados: o que andou junto com a dor
+│   └── inicio.service.js           # o Início (hoje, a semana, um achado, onde mais doeu, notas)
 ├── controllers/
 │   ├── pacientes.controller.js     # lê a requisição e monta a resposta
-│   └── dashboard.controller.js
+│   └── …                           # um por rota
 └── routes/
     ├── pacientes.routes.js         # GET/POST /api/pacientes
-    └── dashboard.routes.js         # GET /api/dashboard?pacienteId=1&dias=7
+    ├── registros.routes.js         # GET/POST /api/registros
+    └── inicio.routes.js            # GET /api/inicio (o paciente vem da sessão)
 
-formato de um registro (registros.json)
+formato de um registro (registros.json), redesign de 24/11/2026
+
+um registro por dia; só a dor é obrigatória
 
 {
   "id": 1,
   "pacienteId": 1,
   "data": "2026-11-09",                 # AAAA-MM-DD
-  "dor": 6,                             # 0 a 10
-  "disposicao": 5,                      # 0 a 10
-  "areas": [{ "regiao": "Joelhos", "intensidade": 7 }],
-  "sintomas": { "fadiga": 5, "sono": 4, "rigidez": 6, "nevoaMental": 3, "ansiedade": 4 },
-  "observacao": "Dia frio, mais rigidez ao acordar."
+  "dor": [                              # medidas do dia (a dor do dia é a maior)
+    { "valor": 4, "hora": "09:00" },    # valor 0 a 10; hora HH:MM (null nos registros antigos)
+    { "valor": 6, "hora": "15:02" }
+  ],
+  "regioes": { "lombar": 5, "joelho-d": 6 },   # onde dói: id da região -> 0 a 10
+                                        # ids em public/assets/js/componentes/corpo-regioes.js
+  "humor": ["Com cansaço"],             # Bem, Calma, Com cansaço, Com ansiedade, Triste,
+                                        # Com irritação ou "Não sei" (sozinho)
+  "sono": {                             # ou null
+    "horas": 6,                         # 0 a 16, de meia em meia hora
+    "acordou": "mal",                   # bem | mais-ou-menos | mal | null
+    "deitou": null, "levantou": null,   # HH:MM ou null
+    "acordes": null                     # vezes que acordou durante a noite, ou null
+  },
+  "cansaco": 7,                         # 0 (nenhum) a 10 (extremo), ou null
+  "observacao": "Dia frio.",
+  "salvoEm": "2026-11-09T18:02:00.000Z" # null nos registros antigos
 }
+
+os registros de antes (dor única, areas, sintomas, disposicao) foram convertidos:
+dor -> uma medida sem hora, areas -> regioes, sintomas.fadiga -> cansaco.
+
+formato de um paciente (pacientes.json): { id, nome, email, senha, emailConfirmado }
+emailConfirmado só existe nas contas criadas pelo cadastro (false até confirmar);
+sem o campo, a conta conta como confirmada.
 
 fluxo
 
@@ -49,7 +73,7 @@ regras
 
 - as telas nunca leem os .json direto: sempre via fetch('/api/...')
 - só os repositories importam arquivos desta pasta
-- gravações (POST) ficam em memória e somem ao reiniciar o servidor
+- gravações (POST) de pacientes e registros vão para o .json (os testes usam uma cópia)
 - nada de dados reais: nomes, e-mails e senhas devem ser fictícios
 - quando a API real existir, só os repositories mudam; as telas continuam iguais
 

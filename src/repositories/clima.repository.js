@@ -9,7 +9,7 @@ const ARQUIVO_CIDADES = path.join(__dirname, '..', 'mocks', 'clima-cidades.json'
 const clima = JSON.parse(fs.readFileSync(ARQUIVO, 'utf8'));
 const { automatica, cidades } = JSON.parse(fs.readFileSync(ARQUIVO_CIDADES, 'utf8'));
 
-// clima atual (usado pelo dashboard)
+// clima atual
 function buscarAtual() {
   return clima;
 }

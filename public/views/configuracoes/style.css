@@ -1,0 +1,132 @@
+/* Configurações (aprovado em 18/11/2026). Protótipo: redesign/revisao/telas/perfil/02-prototipo.html (tela "config").
+   Wireframe B · índice lateral fixo (Lembrete · Clima · Aparência · Seus dados · Apagar, perigo por último).
+   Toggles só com efeito na hora (lembrete, clima). Relatório em painel na própria página: período
+   (30 · 90 dias · dois meses · Escolher datas) + caixas do que entra + Gerar PDF; CSV ao lado.
+   Apagar registros e Apagar conta, as duas com confirmação digitando "apagar".
+   Gerar PDF (29/11/2026): o relatório é montado aqui e vai para a impressão do navegador ("Salvar como
+   PDF"); o visual do relatório impresso não tem protótipo.
+   Componentes: barra lateral, botões, campo, toggle, aviso. */
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--space-6); }
+[data-movimento="reduzir"] { scroll-behavior: auto; }
+
+.configuracoes { max-width: calc(1080px + var(--space-7) + var(--space-6)); padding: var(--space-7) var(--space-7) var(--space-8) var(--space-6); }
+.configuracoes h1 { margin-bottom: var(--space-6); font: var(--weight-strong) var(--text-h1-size)/var(--text-h1-line) var(--font-display); }
+.nota-2 { font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-secondary); }
+
+.card { padding: var(--space-5) var(--space-6) var(--space-6); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+[data-theme="dark"] .card { box-shadow: inset 0 1px 0 color-mix(in oklab, var(--glass-border), transparent 40%); }
+.card + .card { margin-top: var(--space-4); }
+.secao { scroll-margin-top: var(--space-6); }
+.secao h2 { font: var(--weight-strong) var(--text-h3-size)/var(--text-h3-line) var(--font-display); }
+
+/* índice lateral, fixo na rolagem */
+.config { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-6); align-items: start; } /* 200: medida do protótipo */
+.indice { position: sticky; top: var(--space-6); }
+.indice ul { display: flex; flex-direction: column; gap: var(--space-1); }
+.indice a { display: block; min-height: calc(var(--space-6) + var(--space-2)); padding: var(--space-2) var(--space-4); border-radius: var(--radius-inner); color: var(--text-secondary); line-height: var(--space-5); text-decoration: none; transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease); }
+.indice a:hover { background: var(--bg-sunken); color: var(--text-primary); }
+.indice a[aria-current="true"] { background: var(--accent-subtle); color: var(--accent); font-weight: var(--weight-strong); }
+
+/* linhas das seções (a do toggle vem do componente: .preferencia) */
+.item { display: flex; align-items: center; gap: var(--space-4); min-height: 64px; padding: var(--space-3) 0; border-top: 1px solid var(--border-subtle); } /* 64: medida do protótipo */
+.secao h2 + .item { border-top: 0; }
+.item-texto { flex: 1; min-width: 0; }
+.item > .item-titulo { flex: 1; }
+.item-titulo { display: block; font-weight: var(--weight-strong); }
+.item-descricao { display: block; margin-top: 2px; color: var(--text-secondary); font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); }
+.item-nota { padding-top: var(--space-1); }
+.campo-caixa.curto { width: 140px; } /* medida do protótipo */
+.campo-caixa.medio { width: 260px; } /* medida do protótipo */
+
+/* segmento */
+.segmento { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-control); background: var(--bg-sunken); }
+.segmento button {
+  appearance: none;
+  min-height: calc(var(--space-6) + var(--space-2));
+  padding: 0 var(--space-4);
+  border: var(--border-width-strong) solid transparent;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
+}
+.segmento button:hover { color: var(--text-primary); }
+.segmento button[aria-checked="true"] { border-color: var(--accent); background: var(--bg-surface); color: var(--text-primary); font-weight: var(--weight-strong); }
+[data-theme="dark"] .segmento button[aria-checked="true"] { background: linear-gradient(180deg, color-mix(in oklab, var(--bg-surface), var(--text-primary) 6%), var(--bg-surface)); }
+
+/* relatório */
+.relatorio-painel { padding: var(--space-4) 0 0; }
+.rotulo-grupo { margin: var(--space-4) 0 var(--space-2); color: var(--text-secondary); font: var(--weight-strong) var(--text-caption-size)/1.4 var(--font-text); }
+.datas { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-4); margin-top: var(--space-3); }
+.datas .campo { width: 200px; } /* medida do protótipo */
+.datas-resumo { flex-basis: 100%; color: var(--text-secondary); font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); }
+.datas-resumo.erro { display: flex; gap: var(--space-2); color: var(--status-danger); font-weight: var(--weight-strong); }
+.caixas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2) var(--space-4); }
+.caixa { display: flex; align-items: center; gap: var(--space-3); min-height: calc(var(--space-6) + var(--space-2)); cursor: pointer; }
+.caixa:last-child { grid-column: span 2; }
+.caixa input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.caixa-marca { display: grid; place-items: center; flex: none; width: var(--space-5); height: var(--space-5); border: var(--border-width-strong) solid var(--border-strong); border-radius: 6px; background: var(--bg-raised); color: transparent; transition: background-color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease); } /* raio 6: medida do protótipo */
+[data-theme="dark"] .caixa-marca { border-color: var(--text-tertiary); background: var(--bg-sunken); }
+.caixa-marca svg { width: var(--size-icon-sm); height: var(--size-icon-sm); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.caixa input:checked + .caixa-marca { border-color: var(--accent); background: var(--accent); color: var(--text-on-accent); }
+.caixa input:focus-visible + .caixa-marca { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.acoes-relatorio { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+
+/* apagar: confirmação digitando "apagar" */
+.confirmar {
+  width: min(520px, calc(100% - var(--space-6))); /* 520: medida do protótipo */
+  padding: var(--space-6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-float);
+  color: var(--text-primary);
+}
+.confirmar::backdrop { background: var(--scrim); animation: fs-fundo-entra var(--motion-base) var(--motion-ease) both; }
+.confirmar.fs-camada-sai::backdrop { animation: fs-fundo-sai var(--motion-exit) var(--motion-ease-exit) both; }
+.confirmar h2 { outline: 0; font: var(--weight-strong) var(--text-h2-size)/var(--text-h2-line) var(--font-display); }
+.confirmar > form > p { margin-top: var(--space-3); color: var(--text-secondary); }
+.confirmar-copia { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); background: var(--bg-sunken); }
+.confirmar-copia span { flex: 1 1 200px; color: var(--text-secondary); font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); }
+.confirmar .campo { margin-top: var(--space-5); }
+.confirmar-acoes { display: flex; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-5); }
+/* botão com cara de link (o <a> usa o estilo do base.css) */
+.como-link { appearance: none; padding: 0; border: 0; background: none; color: var(--accent); font: var(--weight-strong) var(--text-caption-size)/var(--text-caption-line) var(--font-text); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; transition: color var(--motion-fast) var(--motion-ease); }
+.como-link:hover { color: var(--accent-hover); }
+
+/* ---------- o relatório impresso ---------- */
+.relatorio { display: none; }
+@media print {
+  @page { margin: 16mm; }
+  body { background: #fff; }
+  body > :not(.relatorio) { display: none !important; }
+  .relatorio { display: block; color: #1a1517; font: 11pt/1.45 var(--font-text); }
+  .relatorio h1 { font: var(--weight-strong) 20pt/1.2 var(--font-display); }
+  .relatorio h2 { margin: 16pt 0 6pt; font: var(--weight-strong) 13pt/1.3 var(--font-display); }
+  .relatorio .rel-sub { margin-top: 4pt; color: #5b4849; }
+  .relatorio .rel-numeros { display: flex; flex-wrap: wrap; gap: 6pt 24pt; }
+  .relatorio .rel-numeros b { display: block; font: var(--weight-regular) 16pt/1.1 var(--font-display); }
+  .relatorio table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  .relatorio th, .relatorio td { padding: 3pt 6pt 3pt 0; border-bottom: .5pt solid #c8b0a1; text-align: left; vertical-align: top; }
+  .relatorio th { color: #5b4849; }
+  .relatorio tr { break-inside: avoid; }
+  .relatorio td:first-child { white-space: nowrap; }
+  .relatorio .rel-rodape { margin-top: 16pt; color: #5b4849; font-size: 9pt; }
+}
+
+@media (max-width: 1100px) {
+  .config { grid-template-columns: minmax(0, 1fr); }
+  .indice { position: static; }
+  .indice ul { flex-direction: row; flex-wrap: wrap; }
+  .caixas { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .configuracoes { padding: var(--space-5) var(--space-4) var(--space-8); }
+  .card { padding: var(--space-5); }
+  .preferencia:hover { margin: 0 calc(var(--space-5) * -1); padding-left: var(--space-5); padding-right: var(--space-5); }
+  .item { flex-wrap: wrap; }
+  .caixas { grid-template-columns: 1fr; }
+  .caixa:last-child { grid-column: auto; }
+}

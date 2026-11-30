@@ -1,0 +1,55 @@
+/* Perfil (aprovado em 18/11/2026). Protótipo: redesign/revisao/telas/perfil/02-prototipo.html (tela "perfil").
+   Wireframe B · leitura com "Editar" por bloco: Salvar e Cancelar só naquele bloco, um bloco editando
+   por vez. Uma linha com dado real sob o título, sem parabéns nem sequência.
+   Blocos: Você (nome, e-mail, senha) e Para a consulta (nascimento, peso, altura; "Tudo opcional").
+   Trocar senha (29/11/2026): formulário no próprio bloco, com a senha atual e a lista de regras da Entrada.
+   Componentes: barra lateral, botões, campo, aviso. */
+
+.perfil { max-width: calc(1080px + var(--space-7) + var(--space-6)); padding: var(--space-7) var(--space-7) var(--space-8) var(--space-6); }
+.perfil h1 { font: var(--weight-strong) var(--text-h1-size)/var(--text-h1-line) var(--font-display); }
+.perfil h1:focus { outline: 0; }
+.perfil-linha { margin-top: var(--space-2); color: var(--text-secondary); font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); }
+.perfil > .bloco:first-of-type { margin-top: var(--space-6); }
+
+.card { max-width: 760px; padding: var(--space-5) var(--space-6) var(--space-6); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); } /* 760: medida do protótipo */
+[data-theme="dark"] .card { box-shadow: inset 0 1px 0 color-mix(in oklab, var(--glass-border), transparent 40%); }
+.card + .card { margin-top: var(--space-4); }
+.bloco-topo { display: flex; align-items: center; gap: var(--space-3); min-height: var(--size-control); }
+.bloco-topo h2 { margin-right: auto; font: var(--weight-strong) var(--text-h3-size)/var(--text-h3-line) var(--font-display); }
+.bloco-sub { margin-top: calc(var(--space-1) * -1); color: var(--text-secondary); font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); }
+
+/* leitura */
+.linhas { margin-top: var(--space-2); }
+.linha { display: grid; grid-template-columns: 200px 1fr auto; gap: var(--space-4); align-items: center; min-height: 56px; border-top: 1px solid var(--border-subtle); } /* 200 e 56: medidas do protótipo */
+.linha:first-child { border-top: 0; }
+.linha-rotulo { color: var(--text-secondary); font: var(--weight-regular) var(--text-caption-size)/1.4 var(--font-text); }
+.linha-valor { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.linha-valor.vazio { color: var(--text-tertiary); }
+[data-theme="dark"] .linha-valor.vazio { color: var(--text-secondary); }
+
+/* edição */
+.campos { display: grid; gap: var(--space-4); margin-top: var(--space-3); }
+.campos.dois { grid-template-columns: 1fr 1fr; }
+.campos.tres { grid-template-columns: 1.3fr 1fr 1fr; }
+.campo-dica.embaixo { margin: var(--space-2) 0 0; }
+.acoes { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-5); }
+
+/* regras da senha nova: o mesmo desenho da Entrada (entrada.css; bolinha 18 e check 12 são medidas do protótipo da Entrada) */
+.regras { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1) var(--space-4); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.regras li { display: flex; align-items: center; gap: var(--space-2); color: var(--text-secondary); font: var(--weight-regular) var(--text-caption-size)/1.5 var(--font-text); }
+.regras i { display: grid; place-items: center; flex: none; width: 18px; height: 18px; border: var(--border-width-strong) solid var(--border-strong); border-radius: 50%; color: transparent; transition: background-color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease); }
+[data-theme="dark"] .regras i { border-color: var(--text-tertiary); }
+.regras svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.regras li.ok { color: var(--text-primary); }
+.regras li.ok i { border-color: var(--status-success); background: var(--status-success); color: var(--bg-surface); }
+
+@media (max-width: 760px) {
+  .perfil { padding: var(--space-5) var(--space-4) var(--space-8); }
+  .card { padding: var(--space-5); }
+  .linha { grid-template-columns: 1fr auto; }
+  .linha-rotulo { grid-column: 1 / -1; padding-top: var(--space-3); }
+  .campos.dois, .campos.tres { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .regras { grid-template-columns: 1fr; }
+}

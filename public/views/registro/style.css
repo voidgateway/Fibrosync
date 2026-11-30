@@ -1,0 +1,219 @@
+/* Registro do dia (aprovado em 14/11/2026). Protótipo: redesign/revisao/telas/registro/02-prototipo.html.
+   Wireframe B · duas colunas: formulário à esquerda (dor → onde dói → humor → sono → cansaço →
+   observação) e o painel "Hoje até agora" fixo à direita, com Salvar e Limpar tudo.
+   Componentes: barra lateral, botões, campo, aviso, régua, humor, corpo, calendário, aviso de rascunho. */
+
+.registro { padding: var(--space-7) var(--space-7) var(--space-8) var(--space-6); max-width: calc(1120px + var(--space-7) + var(--space-6)); }
+
+/* ---------- topo ---------- */
+.registro-topo { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
+.registro-topo h1 { font: var(--weight-strong) var(--text-h1-size)/var(--text-h1-line) var(--font-display); }
+.registro-sub { margin-top: var(--space-1); font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-secondary); }
+
+/* seletor de data: calendário menor num balão sob "Trocar dia" (24/11/2026) */
+.registro-trocar { position: relative; }
+.registro-balao {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 30;
+  width: max-content; /* o calendário compacto tem colunas de --size-control */
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-float);
+  transform-origin: 100% 0; /* cresce a partir do botão */
+}
+[data-theme="dark"] .registro-balao { box-shadow: inset 0 1px 0 color-mix(in oklab, var(--glass-border), transparent 40%), var(--shadow-float); }
+
+.registro-leitura {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+}
+.registro-leitura[hidden] { display: none; }
+
+/* ---------- grade ---------- */
+.registro-grade { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--space-5); align-items: start; }
+.registro-blocos { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+
+.card {
+  padding: var(--space-5) var(--space-6) var(--space-6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-surface);
+  scroll-margin-top: var(--space-6);
+}
+.card-topo { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); width: 100%; min-height: 40px; margin-bottom: var(--space-3); padding: 0; }
+.card-topo h2, .card-recolhido summary > span:first-child { font: var(--weight-strong) var(--text-h3-size)/var(--text-h3-line) var(--font-display); }
+.card-nota { font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-secondary); }
+.registro-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+
+/* medidas anteriores do dia */
+.registro-antes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+.registro-antes[hidden] { display: none; }
+.registro-antes-rotulo { font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-secondary); }
+.registro-medida { display: inline-flex; align-items: center; gap: var(--space-1); font: var(--weight-regular) var(--text-caption-size)/1 var(--font-text); color: var(--text-secondary); }
+.registro-medida b { font-family: var(--font-display); font-weight: var(--weight-strong); color: var(--metric-pain); }
+.registro-apagar {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
+}
+.registro-apagar:hover { background: var(--bg-sunken); color: var(--status-danger); }
+.registro-antes .btn { margin-left: auto; }
+
+/* sono */
+.registro-campos { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-5); }
+.campo-curto .campo-caixa { width: max-content; }
+.campo-curto input[inputmode] { flex: none; width: var(--space-8); font-size: var(--text-body-lg-size); }
+.campo-curto input[type="time"] { flex: none; width: calc(var(--space-7) * 2); }
+.campo-curto .campo-rotulo, .registro-fieldset > .campo-rotulo { font: var(--weight-strong) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-secondary); }
+.registro-fieldset > .campo-rotulo { margin-bottom: var(--space-2); padding: 0; }
+.campo-curto .campo-rotulo + .campo-caixa { margin-top: var(--space-2); }
+
+/* "Como acordou": segmento de três, contorno índigo no escolhido */
+.segmento { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-control); background: var(--bg-sunken); }
+.segmento label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  padding: 0 var(--space-4);
+  border: var(--border-width-strong) solid transparent;
+  border-radius: var(--radius-inner);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
+}
+.segmento input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.segmento label:hover { color: var(--text-primary); }
+.segmento label:has(input:focus-visible) { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.segmento label:has(input:checked) { border-color: var(--metric-sleep); background: var(--bg-surface); color: var(--text-primary); font-weight: var(--weight-strong); }
+.segmento label:has(input:disabled), .segmento input:disabled { cursor: default; }
+/* contraste do escuro (24/11/2026): o trilho ganha contorno, as opções ganham texto mais claro */
+[data-theme="dark"] .segmento { box-shadow: inset 0 0 0 var(--border-width-thin) var(--border-strong); }
+[data-theme="dark"] .segmento label { color: var(--text-primary); }
+/* botão Salvar desabilitado: no escuro, contorno e texto mais fortes para não sumir no card */
+[data-theme="dark"] .registro-painel .btn-primary:disabled { border-color: var(--border-strong); color: var(--text-secondary); }
+
+/* seções recolhidas */
+.registro-mais { margin-top: var(--space-4); }
+.registro-mais summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  margin-left: calc(var(--space-2) * -1);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-inner);
+  color: var(--text-secondary);
+  font: var(--weight-strong) var(--text-caption-size)/1 var(--font-text);
+  list-style: none;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
+}
+.registro-mais summary:hover { background: var(--bg-sunken); color: var(--text-primary); }
+.registro-mais .registro-campos { margin-top: var(--space-3); }
+summary::-webkit-details-marker { display: none; }
+summary .icone { transition: transform var(--motion-move) var(--motion-ease); }
+details[open] > summary .icone { transform: rotate(180deg); }
+
+.card.card-recolhido { padding: 0; }
+.card-recolhido summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-card);
+  list-style: none;
+  cursor: pointer;
+}
+.card-recolhido summary .card-nota { margin-left: var(--space-2); }
+.card-recolhido .campo { padding: 0 var(--space-6) var(--space-6); }
+.card-recolhido .campo-rotulo { font: var(--weight-strong) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-secondary); }
+
+/* ---------- painel ---------- */
+.registro-painel { position: sticky; top: var(--space-6); }
+.registro-painel .card { padding: var(--space-5); }
+.registro-painel h2 { margin-bottom: var(--space-3); font: var(--weight-strong) var(--text-body-size)/1.3 var(--font-text); }
+.registro-status { margin: 0 0 var(--space-5); padding: 0; list-style: none; }
+.registro-status button {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: calc(100% + var(--space-4));
+  min-height: 40px;
+  margin: 0 calc(var(--space-2) * -1);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
+}
+.registro-status button:hover { background: var(--bg-sunken); color: var(--text-primary); }
+.registro-marca { display: grid; place-items: center; width: 20px; height: 20px; flex: none; border: var(--border-width-strong) dashed var(--border-strong); border-radius: 50%; }
+.registro-marca svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.registro-status .feito { color: var(--text-primary); }
+.registro-status .feito .registro-marca { border: 0; background: var(--status-success); color: var(--bg-surface); }
+.registro-status .feito .registro-marca svg { opacity: 1; }
+.registro-painel .btn-primary { width: 100%; }
+.registro-porque { margin-top: var(--space-2); text-align: center; font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-secondary); }
+.registro-limpar { display: block; margin: var(--space-3) auto 0; }
+.registro-porque[hidden], .registro-limpar[hidden] { display: none; }
+
+/* ---------- só leitura ---------- */
+.registro.so-leitura .registro-painel .btn, .registro.so-leitura .registro-porque, .registro.so-leitura .registro-antes .btn, .registro.so-leitura .registro-apagar { display: none; }
+
+@media (max-width: 1100px) {
+  .registro-grade { grid-template-columns: 1fr; }
+  .registro-painel { position: static; }
+}
+@media (max-width: 760px) {
+  .registro { padding: var(--space-5) var(--space-4) var(--space-8); }
+  .registro-topo { flex-wrap: wrap; }
+  .card { padding: var(--space-5); }
+  .card-recolhido summary { padding: var(--space-5); }
+  .card-recolhido .campo { padding: 0 var(--space-5) var(--space-5); }
+  .registro-topo { position: relative; }
+  .registro-trocar { position: static; }
+  .registro-balao { left: 0; right: 0; width: auto; transform-origin: 50% 0; }
+  .registro-balao { padding: var(--space-3); }
+  .registro-balao .calendario-semana, .registro-balao .calendario-grade { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .registro-balao .calendario-topo { gap: var(--space-1); }
+  .registro-balao .calendario-mes { padding: 0 var(--space-2); font-size: var(--text-body-size); }
+  .registro-balao .calendario-hoje { padding: 0 var(--space-3); }
+}
+@media (max-width: 480px) {
+  .campo-curto { flex: 1 1 100%; }
+  .segmento { display: flex; }
+  .segmento label { flex: 1; padding: 0 var(--space-2); white-space: nowrap; }
+}

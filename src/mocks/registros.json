@@ -3,1233 +3,1090 @@
     "id": 1,
     "pacienteId": 1,
     "data": "2026-08-12",
-    "dor": 6,
-    "disposicao": 6,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Lombar",
-        "intensidade": 7
-      },
-      {
-        "regiao": "Coxa esquerda",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Braço inferior direito",
-        "intensidade": 5
+        "valor": 6,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 4,
-      "sono": 7,
-      "rigidez": 6,
-      "nevoaMental": 5,
-      "ansiedade": 4
+    "regioes": {
+      "lombar": 7,
+      "coxa-e": 5,
+      "braco-d": 5
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 4,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 2,
     "pacienteId": 1,
     "data": "2026-08-14",
-    "dor": 7,
-    "disposicao": 6,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 8
-      },
-      {
-        "regiao": "Braço inferior direito",
-        "intensidade": 8
+        "valor": 7,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 7,
-      "sono": 7,
-      "rigidez": 4,
-      "nevoaMental": 5,
-      "ansiedade": 6
+    "regioes": {
+      "braco-e": 8,
+      "braco-d": 8
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 7,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 3,
     "pacienteId": 1,
     "data": "2026-08-16",
-    "dor": 7,
-    "disposicao": 4,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço inferior direito",
-        "intensidade": 7
-      },
-      {
-        "regiao": "Coxa esquerda",
-        "intensidade": 7
+        "valor": 7,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 6,
-      "sono": 7,
-      "rigidez": 7,
-      "nevoaMental": 5,
-      "ansiedade": 7
+    "regioes": {
+      "braco-d": 7,
+      "coxa-e": 7
     },
-    "observacao": "Dormi mal à noite."
+    "humor": [],
+    "sono": null,
+    "cansaco": 6,
+    "observacao": "Dormi mal à noite.",
+    "salvoEm": null
   },
   {
     "id": 4,
     "pacienteId": 1,
     "data": "2026-08-17",
-    "dor": 4,
-    "disposicao": 6,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço inferior direito",
-        "intensidade": 4
+        "valor": 4,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 1,
-      "sono": 2,
-      "rigidez": 5,
-      "nevoaMental": 2,
-      "ansiedade": 3
+    "regioes": {
+      "braco-d": 4
     },
-    "observacao": "Dia frio, mais rigidez ao acordar."
+    "humor": [],
+    "sono": null,
+    "cansaco": 1,
+    "observacao": "Dia frio, mais rigidez ao acordar.",
+    "salvoEm": null
   },
   {
     "id": 5,
     "pacienteId": 1,
     "data": "2026-08-18",
-    "dor": 6,
-    "disposicao": 5,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Joelhos",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 5
+        "valor": 6,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 6,
-      "sono": 7,
-      "rigidez": 4,
-      "nevoaMental": 6,
-      "ansiedade": 4
+    "regioes": {
+      "joelho-d": 5,
+      "joelho-e": 5,
+      "braco-e": 5
     },
-    "observacao": "Dormi mal à noite."
+    "humor": [],
+    "sono": null,
+    "cansaco": 6,
+    "observacao": "Dormi mal à noite.",
+    "salvoEm": null
   },
   {
     "id": 6,
     "pacienteId": 1,
     "data": "2026-08-23",
-    "dor": 7,
-    "disposicao": 4,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 7
-      },
-      {
-        "regiao": "Coxa esquerda",
-        "intensidade": 6
+        "valor": 7,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 7,
-      "sono": 5,
-      "rigidez": 7,
-      "nevoaMental": 4,
-      "ansiedade": 6
+    "regioes": {
+      "braco-e": 7,
+      "coxa-e": 6
     },
-    "observacao": "Dia frio, mais rigidez ao acordar."
+    "humor": [],
+    "sono": null,
+    "cansaco": 7,
+    "observacao": "Dia frio, mais rigidez ao acordar.",
+    "salvoEm": null
   },
   {
     "id": 7,
     "pacienteId": 1,
     "data": "2026-08-24",
-    "dor": 6,
-    "disposicao": 4,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Coxa esquerda",
-        "intensidade": 5
+        "valor": 6,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 7,
-      "sono": 6,
-      "rigidez": 5,
-      "nevoaMental": 3,
-      "ansiedade": 7
+    "regioes": {
+      "braco-e": 5,
+      "coxa-e": 5
     },
-    "observacao": "Dia frio, mais rigidez ao acordar."
+    "humor": [],
+    "sono": null,
+    "cansaco": 7,
+    "observacao": "Dia frio, mais rigidez ao acordar.",
+    "salvoEm": null
   },
   {
     "id": 8,
     "pacienteId": 1,
     "data": "2026-08-25",
-    "dor": 4,
-    "disposicao": 3,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Joelhos",
-        "intensidade": 4
-      },
-      {
-        "regiao": "Lombar",
-        "intensidade": 4
-      },
-      {
-        "regiao": "Pescoço",
-        "intensidade": 4
+        "valor": 4,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 2,
-      "sono": 3,
-      "rigidez": 1,
-      "nevoaMental": 5,
-      "ansiedade": 3
+    "regioes": {
+      "joelho-d": 4,
+      "joelho-e": 4,
+      "lombar": 4,
+      "pescoco": 4
     },
-    "observacao": "Caminhada leve ajudou."
+    "humor": [],
+    "sono": null,
+    "cansaco": 2,
+    "observacao": "Caminhada leve ajudou.",
+    "salvoEm": null
   },
   {
     "id": 9,
     "pacienteId": 1,
     "data": "2026-08-26",
-    "dor": 4,
-    "disposicao": 3,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Coxa esquerda",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Braço inferior direito",
-        "intensidade": 5
+        "valor": 4,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 5,
-      "sono": 4,
-      "rigidez": 4,
-      "nevoaMental": 3,
-      "ansiedade": 3
+    "regioes": {
+      "coxa-e": 5,
+      "braco-d": 5
     },
-    "observacao": "Dia frio, mais rigidez ao acordar."
+    "humor": [],
+    "sono": null,
+    "cansaco": 5,
+    "observacao": "Dia frio, mais rigidez ao acordar.",
+    "salvoEm": null
   },
   {
     "id": 10,
     "pacienteId": 1,
     "data": "2026-08-31",
-    "dor": 6,
-    "disposicao": 4,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 7
-      },
-      {
-        "regiao": "Pescoço",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Braço inferior direito",
-        "intensidade": 6
+        "valor": 6,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 6,
-      "sono": 5,
-      "rigidez": 4,
-      "nevoaMental": 6,
-      "ansiedade": 7
+    "regioes": {
+      "braco-e": 7,
+      "pescoco": 5,
+      "braco-d": 6
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 6,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 11,
     "pacienteId": 1,
     "data": "2026-09-04",
-    "dor": 4,
-    "disposicao": 5,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço inferior direito",
-        "intensidade": 3
+        "valor": 4,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 3,
-      "sono": 1,
-      "rigidez": 4,
-      "nevoaMental": 1,
-      "ansiedade": 5
+    "regioes": {
+      "braco-d": 3
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 3,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 12,
     "pacienteId": 1,
     "data": "2026-09-05",
-    "dor": 4,
-    "disposicao": 5,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 4
+        "valor": 4,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 3,
-      "sono": 4,
-      "rigidez": 4,
-      "nevoaMental": 4,
-      "ansiedade": 3
+    "regioes": {
+      "braco-e": 4
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 3,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 13,
     "pacienteId": 1,
     "data": "2026-09-06",
-    "dor": 7,
-    "disposicao": 6,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço inferior direito",
-        "intensidade": 6
-      },
-      {
-        "regiao": "Pescoço",
-        "intensidade": 7
+        "valor": 7,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 6,
-      "sono": 7,
-      "rigidez": 7,
-      "nevoaMental": 7,
-      "ansiedade": 7
+    "regioes": {
+      "braco-d": 6,
+      "pescoco": 7
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 6,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 14,
     "pacienteId": 1,
     "data": "2026-09-10",
-    "dor": 6,
-    "disposicao": 5,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Joelhos",
-        "intensidade": 6
-      },
-      {
-        "regiao": "Braço inferior direito",
-        "intensidade": 7
-      },
-      {
-        "regiao": "Coxa esquerda",
-        "intensidade": 5
+        "valor": 6,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 3,
-      "sono": 3,
-      "rigidez": 3,
-      "nevoaMental": 4,
-      "ansiedade": 6
+    "regioes": {
+      "joelho-d": 6,
+      "joelho-e": 6,
+      "braco-d": 7,
+      "coxa-e": 5
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 3,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 15,
     "pacienteId": 1,
     "data": "2026-09-12",
-    "dor": 4,
-    "disposicao": 4,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço inferior direito",
-        "intensidade": 5
+        "valor": 4,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 4,
-      "sono": 3,
-      "rigidez": 3,
-      "nevoaMental": 4,
-      "ansiedade": 3
+    "regioes": {
+      "braco-d": 5
     },
-    "observacao": "Caminhada leve ajudou."
+    "humor": [],
+    "sono": null,
+    "cansaco": 4,
+    "observacao": "Caminhada leve ajudou.",
+    "salvoEm": null
   },
   {
     "id": 16,
     "pacienteId": 1,
     "data": "2026-09-13",
-    "dor": 6,
-    "disposicao": 4,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço inferior direito",
-        "intensidade": 5
+        "valor": 6,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 4,
-      "sono": 5,
-      "rigidez": 4,
-      "nevoaMental": 6,
-      "ansiedade": 6
+    "regioes": {
+      "braco-d": 5
     },
-    "observacao": "Dormi mal à noite."
+    "humor": [],
+    "sono": null,
+    "cansaco": 4,
+    "observacao": "Dormi mal à noite.",
+    "salvoEm": null
   },
   {
     "id": 17,
     "pacienteId": 1,
     "data": "2026-09-17",
-    "dor": 4,
-    "disposicao": 5,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Coxa esquerda",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Braço inferior direito",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Ombros",
-        "intensidade": 4
+        "valor": 4,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 4,
-      "sono": 2,
-      "rigidez": 4,
-      "nevoaMental": 4,
-      "ansiedade": 5
+    "regioes": {
+      "coxa-e": 5,
+      "braco-d": 5,
+      "ombro-d": 4,
+      "ombro-e": 4
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 4,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 18,
     "pacienteId": 1,
     "data": "2026-09-19",
-    "dor": 5,
-    "disposicao": 4,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Joelhos",
-        "intensidade": 4
+        "valor": 5,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 3,
-      "sono": 4,
-      "rigidez": 4,
-      "nevoaMental": 3,
-      "ansiedade": 4
+    "regioes": {
+      "joelho-d": 4,
+      "joelho-e": 4
     },
-    "observacao": "Dormi mal à noite."
+    "humor": [],
+    "sono": null,
+    "cansaco": 3,
+    "observacao": "Dormi mal à noite.",
+    "salvoEm": null
   },
   {
     "id": 19,
     "pacienteId": 1,
     "data": "2026-09-21",
-    "dor": 6,
-    "disposicao": 5,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Pescoço",
-        "intensidade": 7
+        "valor": 6,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 6,
-      "sono": 5,
-      "rigidez": 4,
-      "nevoaMental": 3,
-      "ansiedade": 6
+    "regioes": {
+      "pescoco": 7
     },
-    "observacao": "Dia frio, mais rigidez ao acordar."
+    "humor": [],
+    "sono": null,
+    "cansaco": 6,
+    "observacao": "Dia frio, mais rigidez ao acordar.",
+    "salvoEm": null
   },
   {
     "id": 20,
     "pacienteId": 1,
     "data": "2026-09-22",
-    "dor": 5,
-    "disposicao": 5,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Ombros",
-        "intensidade": 6
-      },
-      {
-        "regiao": "Joelhos",
-        "intensidade": 4
+        "valor": 5,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 5,
-      "sono": 6,
-      "rigidez": 2,
-      "nevoaMental": 3,
-      "ansiedade": 5
+    "regioes": {
+      "ombro-d": 6,
+      "ombro-e": 6,
+      "joelho-d": 4,
+      "joelho-e": 4
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 5,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 21,
     "pacienteId": 1,
     "data": "2026-09-23",
-    "dor": 5,
-    "disposicao": 5,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Joelhos",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Braço inferior direito",
-        "intensidade": 4
+        "valor": 5,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 5,
-      "sono": 4,
-      "rigidez": 4,
-      "nevoaMental": 5,
-      "ansiedade": 5
+    "regioes": {
+      "joelho-d": 5,
+      "joelho-e": 5,
+      "braco-d": 4
     },
-    "observacao": "Fiz alongamento pela manhã."
+    "humor": [],
+    "sono": null,
+    "cansaco": 5,
+    "observacao": "Fiz alongamento pela manhã.",
+    "salvoEm": null
   },
   {
     "id": 22,
     "pacienteId": 1,
     "data": "2026-09-24",
-    "dor": 4,
-    "disposicao": 6,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Ombros",
-        "intensidade": 3
+        "valor": 4,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 5,
-      "sono": 3,
-      "rigidez": 2,
-      "nevoaMental": 1,
-      "ansiedade": 2
+    "regioes": {
+      "ombro-d": 3,
+      "ombro-e": 3
     },
-    "observacao": "Dia frio, mais rigidez ao acordar."
+    "humor": [],
+    "sono": null,
+    "cansaco": 5,
+    "observacao": "Dia frio, mais rigidez ao acordar.",
+    "salvoEm": null
   },
   {
     "id": 23,
     "pacienteId": 1,
     "data": "2026-09-25",
-    "dor": 5,
-    "disposicao": 4,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Coxa esquerda",
-        "intensidade": 4
+        "valor": 5,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 2,
-      "sono": 4,
-      "rigidez": 3,
-      "nevoaMental": 5,
-      "ansiedade": 5
+    "regioes": {
+      "coxa-e": 4
     },
-    "observacao": "Fiz alongamento pela manhã."
+    "humor": [],
+    "sono": null,
+    "cansaco": 2,
+    "observacao": "Fiz alongamento pela manhã.",
+    "salvoEm": null
   },
   {
     "id": 24,
     "pacienteId": 1,
     "data": "2026-09-30",
-    "dor": 4,
-    "disposicao": 4,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 4
-      },
-      {
-        "regiao": "Pescoço",
-        "intensidade": 4
-      },
-      {
-        "regiao": "Joelhos",
-        "intensidade": 5
+        "valor": 4,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 2,
-      "sono": 4,
-      "rigidez": 2,
-      "nevoaMental": 4,
-      "ansiedade": 4
+    "regioes": {
+      "braco-e": 4,
+      "pescoco": 4,
+      "joelho-d": 5,
+      "joelho-e": 5
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 2,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 25,
     "pacienteId": 1,
     "data": "2026-10-01",
-    "dor": 4,
-    "disposicao": 4,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Pescoço",
-        "intensidade": 3
-      },
-      {
-        "regiao": "Ombros",
-        "intensidade": 4
-      },
-      {
-        "regiao": "Joelhos",
-        "intensidade": 4
+        "valor": 4,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 3,
-      "sono": 3,
-      "rigidez": 3,
-      "nevoaMental": 2,
-      "ansiedade": 5
+    "regioes": {
+      "pescoco": 3,
+      "ombro-d": 4,
+      "ombro-e": 4,
+      "joelho-d": 4,
+      "joelho-e": 4
     },
-    "observacao": "Semana corrida no trabalho."
+    "humor": [],
+    "sono": null,
+    "cansaco": 3,
+    "observacao": "Semana corrida no trabalho.",
+    "salvoEm": null
   },
   {
     "id": 26,
     "pacienteId": 1,
     "data": "2026-10-03",
-    "dor": 5,
-    "disposicao": 4,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Lombar",
-        "intensidade": 6
-      },
-      {
-        "regiao": "Joelhos",
-        "intensidade": 6
+        "valor": 5,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 6,
-      "sono": 4,
-      "rigidez": 6,
-      "nevoaMental": 3,
-      "ansiedade": 2
+    "regioes": {
+      "braco-e": 5,
+      "lombar": 6,
+      "joelho-d": 6,
+      "joelho-e": 6
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 6,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 27,
     "pacienteId": 1,
     "data": "2026-10-07",
-    "dor": 5,
-    "disposicao": 6,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Lombar",
-        "intensidade": 6
-      },
-      {
-        "regiao": "Braço inferior direito",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Ombros",
-        "intensidade": 6
+        "valor": 5,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 3,
-      "sono": 6,
-      "rigidez": 4,
-      "nevoaMental": 4,
-      "ansiedade": 4
+    "regioes": {
+      "lombar": 6,
+      "braco-d": 5,
+      "ombro-d": 6,
+      "ombro-e": 6
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 3,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 28,
     "pacienteId": 1,
     "data": "2026-10-08",
-    "dor": 6,
-    "disposicao": 4,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Lombar",
-        "intensidade": 7
-      },
-      {
-        "regiao": "Braço inferior direito",
-        "intensidade": 6
-      },
-      {
-        "regiao": "Joelhos",
-        "intensidade": 7
+        "valor": 6,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 4,
-      "sono": 3,
-      "rigidez": 6,
-      "nevoaMental": 7,
-      "ansiedade": 6
+    "regioes": {
+      "lombar": 7,
+      "braco-d": 6,
+      "joelho-d": 7,
+      "joelho-e": 7
     },
-    "observacao": "Caminhada leve ajudou."
+    "humor": [],
+    "sono": null,
+    "cansaco": 4,
+    "observacao": "Caminhada leve ajudou.",
+    "salvoEm": null
   },
   {
     "id": 29,
     "pacienteId": 1,
     "data": "2026-10-12",
-    "dor": 7,
-    "disposicao": 6,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 6
-      },
-      {
-        "regiao": "Braço inferior direito",
-        "intensidade": 7
-      },
-      {
-        "regiao": "Lombar",
-        "intensidade": 8
+        "valor": 7,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 5,
-      "sono": 4,
-      "rigidez": 7,
-      "nevoaMental": 7,
-      "ansiedade": 5
+    "regioes": {
+      "braco-e": 6,
+      "braco-d": 7,
+      "lombar": 8
     },
-    "observacao": "Fiz alongamento pela manhã."
+    "humor": [],
+    "sono": null,
+    "cansaco": 5,
+    "observacao": "Fiz alongamento pela manhã.",
+    "salvoEm": null
   },
   {
     "id": 30,
     "pacienteId": 1,
     "data": "2026-10-13",
-    "dor": 6,
-    "disposicao": 4,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço inferior direito",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Ombros",
-        "intensidade": 5
+        "valor": 6,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 5,
-      "sono": 4,
-      "rigidez": 7,
-      "nevoaMental": 7,
-      "ansiedade": 6
+    "regioes": {
+      "braco-d": 5,
+      "ombro-d": 5,
+      "ombro-e": 5
     },
-    "observacao": "Dia frio, mais rigidez ao acordar."
+    "humor": [],
+    "sono": null,
+    "cansaco": 5,
+    "observacao": "Dia frio, mais rigidez ao acordar.",
+    "salvoEm": null
   },
   {
     "id": 31,
     "pacienteId": 1,
     "data": "2026-10-15",
-    "dor": 7,
-    "disposicao": 4,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Coxa esquerda",
-        "intensidade": 6
+        "valor": 7,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 5,
-      "sono": 5,
-      "rigidez": 4,
-      "nevoaMental": 4,
-      "ansiedade": 5
+    "regioes": {
+      "coxa-e": 6
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 5,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 32,
     "pacienteId": 1,
     "data": "2026-10-19",
-    "dor": 4,
-    "disposicao": 4,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Coxa esquerda",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Lombar",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 5
+        "valor": 4,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 5,
-      "sono": 4,
-      "rigidez": 3,
-      "nevoaMental": 4,
-      "ansiedade": 3
+    "regioes": {
+      "coxa-e": 5,
+      "lombar": 5,
+      "braco-e": 5
     },
-    "observacao": "Fiz alongamento pela manhã."
+    "humor": [],
+    "sono": null,
+    "cansaco": 5,
+    "observacao": "Fiz alongamento pela manhã.",
+    "salvoEm": null
   },
   {
     "id": 33,
     "pacienteId": 1,
     "data": "2026-10-20",
-    "dor": 7,
-    "disposicao": 5,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço inferior direito",
-        "intensidade": 6
+        "valor": 7,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 4,
-      "sono": 7,
-      "rigidez": 7,
-      "nevoaMental": 4,
-      "ansiedade": 6
+    "regioes": {
+      "braco-d": 6
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 4,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 34,
     "pacienteId": 1,
     "data": "2026-10-21",
-    "dor": 4,
-    "disposicao": 5,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Lombar",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Braço inferior direito",
-        "intensidade": 3
-      },
-      {
-        "regiao": "Pescoço",
-        "intensidade": 5
+        "valor": 4,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 3,
-      "sono": 5,
-      "rigidez": 5,
-      "nevoaMental": 3,
-      "ansiedade": 3
+    "regioes": {
+      "lombar": 5,
+      "braco-d": 3,
+      "pescoco": 5
     },
-    "observacao": "Fiz alongamento pela manhã."
+    "humor": [],
+    "sono": null,
+    "cansaco": 3,
+    "observacao": "Fiz alongamento pela manhã.",
+    "salvoEm": null
   },
   {
     "id": 35,
     "pacienteId": 1,
     "data": "2026-10-23",
-    "dor": 7,
-    "disposicao": 5,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Coxa esquerda",
-        "intensidade": 7
-      },
-      {
-        "regiao": "Joelhos",
-        "intensidade": 8
-      },
-      {
-        "regiao": "Lombar",
-        "intensidade": 8
+        "valor": 7,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 7,
-      "sono": 7,
-      "rigidez": 7,
-      "nevoaMental": 7,
-      "ansiedade": 4
+    "regioes": {
+      "coxa-e": 7,
+      "joelho-d": 8,
+      "joelho-e": 8,
+      "lombar": 8
     },
-    "observacao": "Caminhada leve ajudou."
+    "humor": [],
+    "sono": null,
+    "cansaco": 7,
+    "observacao": "Caminhada leve ajudou.",
+    "salvoEm": null
   },
   {
     "id": 36,
     "pacienteId": 1,
     "data": "2026-10-25",
-    "dor": 6,
-    "disposicao": 6,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 7
+        "valor": 6,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 4,
-      "sono": 5,
-      "rigidez": 3,
-      "nevoaMental": 4,
-      "ansiedade": 6
+    "regioes": {
+      "braco-e": 7
     },
-    "observacao": "Dormi mal à noite."
+    "humor": [],
+    "sono": null,
+    "cansaco": 4,
+    "observacao": "Dormi mal à noite.",
+    "salvoEm": null
   },
   {
     "id": 37,
     "pacienteId": 1,
     "data": "2026-10-26",
-    "dor": 6,
-    "disposicao": 4,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 6
-      },
-      {
-        "regiao": "Lombar",
-        "intensidade": 5
+        "valor": 6,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 5,
-      "sono": 4,
-      "rigidez": 3,
-      "nevoaMental": 6,
-      "ansiedade": 5
+    "regioes": {
+      "braco-e": 6,
+      "lombar": 5
     },
-    "observacao": "Dia frio, mais rigidez ao acordar."
+    "humor": [],
+    "sono": null,
+    "cansaco": 5,
+    "observacao": "Dia frio, mais rigidez ao acordar.",
+    "salvoEm": null
   },
   {
     "id": 38,
     "pacienteId": 1,
     "data": "2026-10-27",
-    "dor": 6,
-    "disposicao": 6,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço inferior direito",
-        "intensidade": 7
+        "valor": 6,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 6,
-      "sono": 6,
-      "rigidez": 5,
-      "nevoaMental": 5,
-      "ansiedade": 5
+    "regioes": {
+      "braco-d": 7
     },
-    "observacao": "Dia frio, mais rigidez ao acordar."
+    "humor": [],
+    "sono": null,
+    "cansaco": 6,
+    "observacao": "Dia frio, mais rigidez ao acordar.",
+    "salvoEm": null
   },
   {
     "id": 39,
     "pacienteId": 1,
     "data": "2026-10-28",
-    "dor": 5,
-    "disposicao": 5,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Coxa esquerda",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 6
-      },
-      {
-        "regiao": "Braço inferior direito",
-        "intensidade": 5
+        "valor": 5,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 2,
-      "sono": 4,
-      "rigidez": 2,
-      "nevoaMental": 3,
-      "ansiedade": 5
+    "regioes": {
+      "coxa-e": 5,
+      "braco-e": 6,
+      "braco-d": 5
     },
-    "observacao": "Fiz alongamento pela manhã."
+    "humor": [],
+    "sono": null,
+    "cansaco": 2,
+    "observacao": "Fiz alongamento pela manhã.",
+    "salvoEm": null
   },
   {
     "id": 40,
     "pacienteId": 1,
     "data": "2026-10-29",
-    "dor": 7,
-    "disposicao": 3,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Coxa esquerda",
-        "intensidade": 6
-      },
-      {
-        "regiao": "Lombar",
-        "intensidade": 6
-      },
-      {
-        "regiao": "Pescoço",
-        "intensidade": 7
+        "valor": 7,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 6,
-      "sono": 6,
-      "rigidez": 6,
-      "nevoaMental": 7,
-      "ansiedade": 6
+    "regioes": {
+      "coxa-e": 6,
+      "lombar": 6,
+      "pescoco": 7
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 6,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 41,
     "pacienteId": 1,
     "data": "2026-10-31",
-    "dor": 4,
-    "disposicao": 5,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Lombar",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Braço inferior direito",
-        "intensidade": 4
+        "valor": 4,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 2,
-      "sono": 3,
-      "rigidez": 3,
-      "nevoaMental": 5,
-      "ansiedade": 3
+    "regioes": {
+      "lombar": 5,
+      "braco-d": 4
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 2,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 42,
     "pacienteId": 1,
     "data": "2026-11-01",
-    "dor": 4,
-    "disposicao": 5,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Lombar",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Joelhos",
-        "intensidade": 5
+        "valor": 4,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 2,
-      "sono": 1,
-      "rigidez": 4,
-      "nevoaMental": 1,
-      "ansiedade": 1
+    "regioes": {
+      "braco-e": 5,
+      "lombar": 5,
+      "joelho-d": 5,
+      "joelho-e": 5
     },
-    "observacao": "Caminhada leve ajudou."
+    "humor": [],
+    "sono": null,
+    "cansaco": 2,
+    "observacao": "Caminhada leve ajudou.",
+    "salvoEm": null
   },
   {
     "id": 43,
     "pacienteId": 1,
     "data": "2026-11-03",
-    "dor": 3,
-    "disposicao": 6,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço inferior direito",
-        "intensidade": 3
+        "valor": 3,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 4,
-      "sono": 3,
-      "rigidez": 2,
-      "nevoaMental": 4,
-      "ansiedade": 4
+    "regioes": {
+      "braco-d": 3
     },
-    "observacao": "Dormi mal à noite."
+    "humor": [],
+    "sono": null,
+    "cansaco": 4,
+    "observacao": "Dormi mal à noite.",
+    "salvoEm": null
   },
   {
     "id": 44,
     "pacienteId": 1,
     "data": "2026-11-04",
-    "dor": 4,
-    "disposicao": 7,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço inferior direito",
-        "intensidade": 5
-      },
-      {
-        "regiao": "Joelhos",
-        "intensidade": 4
+        "valor": 4,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 2,
-      "sono": 5,
-      "rigidez": 3,
-      "nevoaMental": 3,
-      "ansiedade": 5
+    "regioes": {
+      "braco-d": 5,
+      "joelho-d": 4,
+      "joelho-e": 4
     },
-    "observacao": "Fiz alongamento pela manhã."
+    "humor": [],
+    "sono": null,
+    "cansaco": 2,
+    "observacao": "Fiz alongamento pela manhã.",
+    "salvoEm": null
   },
   {
     "id": 45,
     "pacienteId": 1,
     "data": "2026-11-05",
-    "dor": 6,
-    "disposicao": 5,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 6
-      },
-      {
-        "regiao": "Braço inferior direito",
-        "intensidade": 7
-      },
-      {
-        "regiao": "Coxa esquerda",
-        "intensidade": 7
+        "valor": 6,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 6,
-      "sono": 4,
-      "rigidez": 5,
-      "nevoaMental": 5,
-      "ansiedade": 6
+    "regioes": {
+      "braco-e": 6,
+      "braco-d": 7,
+      "coxa-e": 7
     },
-    "observacao": "Dormi mal à noite."
+    "humor": [],
+    "sono": null,
+    "cansaco": 6,
+    "observacao": "Dormi mal à noite.",
+    "salvoEm": null
   },
   {
     "id": 46,
     "pacienteId": 1,
     "data": "2026-11-06",
-    "dor": 3,
-    "disposicao": 6,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Pescoço",
-        "intensidade": 4
+        "valor": 3,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 2,
-      "sono": 4,
-      "rigidez": 2,
-      "nevoaMental": 4,
-      "ansiedade": 1
+    "regioes": {
+      "pescoco": 4
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 2,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 47,
     "pacienteId": 1,
     "data": "2026-11-07",
-    "dor": 6,
-    "disposicao": 5,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço inferior direito",
-        "intensidade": 7
-      },
-      {
-        "regiao": "Coxa esquerda",
-        "intensidade": 6
+        "valor": 6,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 6,
-      "sono": 3,
-      "rigidez": 6,
-      "nevoaMental": 6,
-      "ansiedade": 3
+    "regioes": {
+      "braco-d": 7,
+      "coxa-e": 6
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 6,
+    "observacao": "",
+    "salvoEm": null
   },
   {
     "id": 48,
     "pacienteId": 1,
     "data": "2026-11-08",
-    "dor": 3,
-    "disposicao": 6,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Joelhos",
-        "intensidade": 4
-      },
-      {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 4
+        "valor": 3,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 1,
-      "sono": 1,
-      "rigidez": 1,
-      "nevoaMental": 2,
-      "ansiedade": 2
+    "regioes": {
+      "joelho-d": 4,
+      "joelho-e": 4,
+      "braco-e": 4
     },
-    "observacao": "Dia frio, mais rigidez ao acordar."
+    "humor": [],
+    "sono": null,
+    "cansaco": 1,
+    "observacao": "Dia frio, mais rigidez ao acordar.",
+    "salvoEm": null
   },
   {
     "id": 49,
     "pacienteId": 1,
     "data": "2026-11-09",
-    "dor": 3,
-    "disposicao": 6,
-    "areas": [
+    "dor": [
       {
-        "regiao": "Braço superior esquerdo",
-        "intensidade": 3
+        "valor": 3,
+        "hora": null
       }
     ],
-    "sintomas": {
-      "fadiga": 3,
-      "sono": 2,
-      "rigidez": 4,
-      "nevoaMental": 2,
-      "ansiedade": 3
+    "regioes": {
+      "braco-e": 3
     },
-    "observacao": ""
+    "humor": [],
+    "sono": null,
+    "cansaco": 3,
+    "observacao": "",
+    "salvoEm": null
+  },
+  {
+    "id": 50,
+    "pacienteId": 1,
+    "data": "2026-11-24",
+    "dor": [
+      {
+        "valor": 8,
+        "hora": "18:29"
+      }
+    ],
+    "regioes": {},
+    "humor": [],
+    "sono": null,
+    "cansaco": null,
+    "observacao": "",
+    "salvoEm": "2026-11-24T21:29:02.264Z"
+  },
+  {
+    "id": 51,
+    "pacienteId": 2,
+    "data": "2026-11-29",
+    "dor": [
+      {
+        "valor": 8,
+        "hora": "23:59"
+      }
+    ],
+    "regioes": {
+      "costas": 9,
+      "quadril": 8,
+      "mao-d": 3
+    },
+    "humor": [
+      "Com cansaço",
+      "Com ansiedade"
+    ],
+    "sono": {
+      "horas": 10,
+      "acordou": "bem",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 1,
+    "observacao": "Cai da escada",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Majoritariamente nublado",
+      "temperatura": 32,
+      "tipo": "nuvem"
+    },
+    "salvoEm": "2026-11-30T02:59:23.114Z"
+  },
+  {
+    "id": 52,
+    "pacienteId": 2,
+    "data": "2026-11-30",
+    "dor": [
+      {
+        "valor": 1,
+        "hora": "00:03"
+      }
+    ],
+    "regioes": {
+      "pescoco": 3,
+      "cabeca": 1
+    },
+    "humor": [
+      "Com cansaço",
+      "Com ansiedade"
+    ],
+    "sono": {
+      "horas": 9,
+      "acordou": "bem",
+      "deitou": "23:02",
+      "levantou": "10:02",
+      "acordes": 0
+    },
+    "cansaco": 8,
+    "observacao": "Estou bem",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Majoritariamente nublado",
+      "temperatura": 32,
+      "tipo": "nuvem"
+    },
+    "salvoEm": "2026-11-30T03:03:12.089Z"
   }
 ]

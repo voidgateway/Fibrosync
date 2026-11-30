@@ -62,12 +62,21 @@ Páginas disponíveis em `http://localhost:3000`:
 
 | URL | Página |
 |---|---|
-| `/` | Redireciona para `/landing-page/` |
-| `/landing-page/` | Landing page |
-| `/cadastro/` | Cadastro |
-| `/login-paciente/` | Login do paciente |
-| `/dados-complementares/` | Dados complementares |
+| `/` | Landing |
+| `/entrar/` | Entrar |
+| `/criar-conta/` | Criar conta |
+| `/senha/` | Esqueci a senha e senha nova |
+| `/inicio/` | Início (com sessão) |
+| `/registro/` | Registro do dia (com sessão) |
+| `/historico/` | Histórico (com sessão) |
+| `/padroes/` | Padrões (com sessão) |
+| `/perfil/` | Perfil (com sessão) |
+| `/configuracoes/` | Configurações (com sessão) |
+| `/termos/` | Termos de uso |
+| `/privacidade/` | Política de privacidade |
 <!--Adicionar aqui a medida que novas páginas forem implementadas-->
+
+Os endereços antigos (`/landing-page/`, `/dashboard/`, `/registro-diario/`, `/perfil-usuario/`, `/configuracao/`, `/login-paciente/`, `/cadastro/` e `/trocar_senha/`) redirecionam para os novos com `301`. `/sair/` encerra a sessão.
 
 Cada pasta em `public/views/` vira uma página automaticamente. URLs que não existem mostram a página de erro com status `404`.
 
@@ -90,4 +99,4 @@ Antes de abrir um Pull Request, rode `pnpm test` e, para mudanças de interface,
 | `.env not found. Continuing without it.` no terminal | Não existe `.env` | Apenas aviso; o servidor usa os valores padrão |
 | `pnpm` não é reconhecido | pnpm não instalado | Veja [Pré-requisitos](#pré-requisitos) |
 | `ERR_PNPM_OUTDATED_LOCKFILE` no CI | O `package.json` mudou e o `pnpm-lock.yaml` não foi commitado | Rode `pnpm install` e commite o `pnpm-lock.yaml` |
-| Links levam à página 404 | `recuperar-senha.html`, `dashboard.html` (login) e `../home/index.html` (dados complementares) apontam para páginas ainda não criadas | Criar as páginas correspondentes |
+| Toda tela do app volta para Entrar | A sessão fica em memória: reiniciar o servidor (o `pnpm dev` reinicia a cada mudança em `src/`) desloga | Entre de novo (a conta de teste é `vivi@gmail.com` / `Vivi1234`) |

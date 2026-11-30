@@ -38,8 +38,10 @@ Alterações em `public/` (HTML, CSS, JS das páginas) não precisam reiniciar o
 ```text
 public/                          # tudo que o navegador recebe
 ├── assets/                      # recursos compartilhados entre páginas
-│   ├── css/tokens.css           # variáveis do design system
-│   └── img/
+│   ├── css/                     # tokens, base e componentes do design system
+│   ├── js/                      # tema, movimento e componentes
+│   ├── icones/                  # ícones em SVG
+│   └── marca/                   # símbolo, nome e favicon
 └── views/                       # uma pasta por página
     ├── <pagina>/
     │   ├── index.html
@@ -68,8 +70,10 @@ tests/
 
 | Requisição | Resposta |
 |---|---|
-| `/` | Redireciona para `/landing-page/` |
-| `/<pagina>/` | `public/views/<pagina>/index.html` |
+| `/` | A landing (`public/views/landing/`, com os arquivos dela servidos na raiz) |
+| `/<pagina>/` | `public/views/<pagina>/index.html`; as telas do app (`inicio`, `registro`, `historico`, `padroes`, `perfil`, `configuracoes`) só com sessão, senão vão para `/entrar/?volta=…` |
+| Endereços antigos (`/dashboard/`, `/cadastro/`…) | Redirecionam com `301` para os novos ([`pages.routes.js`](../../src/routes/pages.routes.js)) |
+| `/sair/` | Encerra a sessão e vai para `/entrar/` |
 | `/<pagina>/style.css`, `/<pagina>/script.js` | Arquivos da pasta da página |
 | `/assets/...` | `public/assets/...` |
 | `/404/` acessada diretamente | Página de erro com status `404` |
@@ -91,12 +95,14 @@ Modelo mínimo:
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recuperar senha | Fibrosync</title>
-    <link rel="stylesheet" href="../../assets/css/tokens.css">
+    <script src="../../assets/js/tema.js"></script>
+    <link rel="stylesheet" href="../../assets/css/fibrosync-tokens.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <img src="../../assets/img/logo_texto.png" alt="Fibrosync">
-    <a href="../login-paciente/index.html">Voltar para o login</a>
+    <span class="marca-nome" role="img" aria-label="Fibrosync"></span>
+    <a href="../entrar/index.html">Voltar para Entrar</a>
     <script src="script.js"></script>
 </body>
 </html>
@@ -109,36 +115,36 @@ Todos os caminhos dentro das páginas (`href`, `src` e `window.location`) são *
 | De `public/views/<pagina>/index.html` para | Use |
 |---|---|
 | CSS/JS da própria página | `style.css`, `script.js` |
-| Outra página | `../cadastro/index.html` |
-| Imagens e CSS compartilhados | `../../assets/img/logo_texto.png` |
+| Outra página | `../criar-conta/index.html` |
+| CSS, JS e ícones compartilhados | `../../assets/css/base.css`, `../../assets/icones/inicio.svg` |
 
-Assim os caminhos funcionam tanto pelo servidor (`/cadastro/`) quanto abrindo o arquivo pelo Live Server ou direto no navegador.
+Assim os caminhos funcionam tanto pelo servidor (`/criar-conta/`) quanto abrindo o arquivo pelo Live Server ou direto no navegador.
 
 Evite:
 
 ```html
-<link rel="stylesheet" href="/public/views/cadastro/style.css">
-<img src="/public/assets/img/logo_texto.png">
+<link rel="stylesheet" href="/public/views/criar-conta/style.css">
+<script src="/public/assets/js/tema.js"></script>
 ```
 
 Prefira:
 
 ```html
 <link rel="stylesheet" href="style.css">
-<img src="../../assets/img/logo_texto.png">
+<script src="../../assets/js/tema.js"></script>
 ```
 
 Em `script.js`, o caminho de `window.location.href` é relativo à **página** que carregou o script, não ao arquivo `.js`. Como o script fica na mesma pasta da página, as regras da tabela acima valem igualmente:
 
 ```js
-window.location.href = "../dados-complementares/index.html";
+window.location.href = "../inicio/index.html";
 ```
 
 ## 6. Página de erro (404)
 
 A pasta `public/views/404/` contém a página mostrada quando uma URL não existe. Ela tem duas diferenças em relação às outras páginas:
 
-- **Usa `<base href="/">`.** A página pode aparecer em qualquer URL (ex.: `/a/b/c`), então os caminhos relativos dela partem sempre da raiz do site: `assets/css/tokens.css`, `404/style.css`, `landing-page/`.
+- **Usa `<base href="/">`.** A página pode aparecer em qualquer URL (ex.: `/a/b/c`), então os caminhos relativos dela partem sempre da raiz do site: `assets/css/fibrosync-tokens.css`, `404/style.css` e `./` (a landing).
 - **Não é uma página navegável.** Acessar `/404/` diretamente responde com status `404`, e não `200`. Isso é feito em [`pages.routes.js`](../../src/routes/pages.routes.js). Não crie links para ela.
 
 ## 7. Adicionando rotas de API

@@ -1,0 +1,41 @@
+/* Aviso de rascunho (aprovado em 14/11/2026). Aparece quando a pessoa sai do registro com algo
+   preenchido. Descartar rascunho (perigo discreto) à esquerda; Continuar preenchendo e Guardar rascunho à direita.
+   Base: redesign/revisao/componentes/aviso-rascunho/02-prototipo.html. Textos de 24/11/2026: "Voltar" virou
+   "Continuar preenchendo" e "Descartar" virou "Descartar rascunho", com a consequência no texto.
+   Movimento (19/11): entra crescendo e sai encolhendo (.fs-camada-*); o véu entra e sai em fade.
+
+   <dialog class="rascunho" aria-labelledby="…-t" aria-describedby="…-d">
+     <h2 id="…-t">Sair do registro de hoje?</h2>
+     <p id="…-d">O que você preencheu pode ficar guardado como rascunho, para continuar depois. Descartar apaga o que não foi salvo.</p>
+     <ul class="rascunho-itens" aria-label="Preenchido"><li>Dor 6</li>…</ul>
+     <div class="rascunho-acoes"><button class="btn btn-danger">Descartar rascunho</button><span></span>
+       <button class="btn btn-quiet">Continuar preenchendo</button><button class="btn btn-primary" autofocus>Guardar rascunho</button></div>
+   </dialog> */
+
+.rascunho {
+  /* 440 no protótipo; 480 desde os rótulos mais longos de 24/11 (as duas ações de ficar cabem numa linha) */
+  width: min(calc(var(--space-7) * 10), calc(100% - var(--space-6)));
+  padding: var(--space-6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-float);
+  color: var(--text-primary);
+}
+.rascunho::backdrop { background: var(--scrim); animation: fs-fundo-entra var(--motion-base) var(--motion-ease) both; }
+.rascunho.fs-camada-sai::backdrop { animation: fs-fundo-sai var(--motion-exit) var(--motion-ease-exit) both; }
+.rascunho h2 { font: var(--weight-strong) var(--text-h3-size)/var(--text-h3-line) var(--font-display); }
+.rascunho p { margin-top: var(--space-2); color: var(--text-secondary); }
+.rascunho-itens { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+.rascunho-itens li {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--bg-sunken);
+  color: var(--text-secondary);
+  font: var(--weight-regular) var(--text-caption-size)/1 var(--font-text);
+}
+/* ficar (Continuar preenchendo, Guardar rascunho) à direita; Descartar rascunho embaixo, à esquerda */
+.rascunho-acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: var(--space-2); margin-top: var(--space-6); }
+.rascunho-acoes > span { display: none; }
+.rascunho-acoes .btn-danger { order: 1; margin-right: auto; }
+

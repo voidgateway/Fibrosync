@@ -1,0 +1,213 @@
+/* Padrões (aprovado em 18/11/2026). Protótipo: redesign/revisao/telas/padroes/02-prototipo.html.
+   Wireframe A · achados primeiro: "O que piora minha dor?" e "O que andou junto com dias melhores"
+   na coluna larga; à direita, fixos na rolagem, "Como foi o período" (números + gráfico, o anterior
+   em cinza) e "Onde mais doeu". Período: 7 · 30 · 90 dias · Escolher mês. 👍/👎 em cada achado,
+   como no Início (o mesmo armazenamento). O achado de chuva fica para a etapa 6 (sem clima por dia).
+   Componentes: barra lateral, botões, aviso. Acabamento leve só no escuro. */
+
+.padroes { max-width: calc(1120px + var(--space-7) + var(--space-6)); padding: var(--space-7) var(--space-7) var(--space-8) var(--space-6); }
+.padroes h1 { margin-right: auto; font: var(--weight-strong) var(--text-h1-size)/var(--text-h1-line) var(--font-display); }
+
+.card { padding: var(--space-5) var(--space-6) var(--space-6); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+[data-theme="dark"] .card { box-shadow: inset 0 1px 0 color-mix(in oklab, var(--glass-border), transparent 40%); }
+.card h3 { font: var(--weight-strong) var(--text-h3-size)/var(--text-h3-line) var(--font-display); }
+.card-topo { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: var(--space-4); }
+.nota { font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-tertiary); }
+.nota-2 { font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-secondary); }
+[data-theme="dark"] .nota { color: var(--text-secondary); }
+.vazio { color: var(--text-secondary); }
+
+.padroes-topo { display: flex; align-items: center; gap: var(--space-4); }
+.padroes-linha { margin: var(--space-2) 0 var(--space-6); }
+.padroes-colunas { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: var(--space-4); align-items: start; } /* 380: medida do protótipo */
+.pilha { display: flex; flex-direction: column; gap: var(--space-4); }
+/* a coluna da direita começa na linha do primeiro achado (abaixo do título da seção) e fica fixa na rolagem */
+.padroes-lado { position: sticky; top: var(--space-6); margin-top: calc(var(--text-h2-size) * var(--text-h2-line) + var(--space-3)); }
+
+.secao + .secao { margin-top: var(--space-7); }
+.secao-topo { display: flex; align-items: center; gap: var(--space-2); min-height: calc(var(--text-h2-size) * var(--text-h2-line)); margin-bottom: var(--space-3); }
+.secao-topo h2 { font: var(--weight-strong) var(--text-h2-size)/var(--text-h2-line) var(--font-display); }
+.secao-topo .escala { margin-left: auto; }
+.padroes-aviso { margin-top: var(--space-5); }
+
+/* ---------- segmento do período, com "Escolher mês" ---------- */
+.segmento { position: relative; display: inline-flex; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-control); background: var(--bg-sunken); }
+.segmento > button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: calc(var(--space-6) + var(--space-2));
+  padding: 0 var(--space-4);
+  border: var(--border-width-strong) solid transparent;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
+}
+.segmento > button:hover { color: var(--text-primary); }
+.segmento > button[aria-checked="true"] { border-color: var(--accent); background: var(--bg-surface); color: var(--text-primary); font-weight: var(--weight-strong); }
+[data-theme="dark"] .segmento > button[aria-checked="true"] { background: linear-gradient(180deg, color-mix(in oklab, var(--bg-surface), var(--text-primary) 6%), var(--bg-surface)); }
+.segmento > button .icone { width: var(--size-icon-sm); height: var(--size-icon-sm); }
+.menu-meses {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: 20;
+  min-width: 220px; /* medida do protótipo */
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-float);
+}
+.menu-meses button { appearance: none; display: flex; justify-content: space-between; gap: var(--space-3); width: 100%; padding: var(--space-2) var(--space-3); border: 0; border-radius: var(--radius-inner); background: transparent; text-align: left; cursor: pointer; }
+.menu-meses button:hover, .menu-meses button[aria-checked="true"] { background: var(--bg-sunken); }
+.menu-meses button[aria-checked="true"] { font-weight: var(--weight-strong); }
+
+/* ---------- achado ---------- */
+.achado-frase { max-width: 52ch; font: var(--weight-regular) var(--text-body-lg-size)/var(--text-body-lg-line) var(--font-text); }
+.comparacao { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2) var(--space-4); align-items: center; margin-top: var(--space-4); }
+.comparacao .rotulo { grid-column: 1 / -1; margin-bottom: calc(var(--space-1) * -1); color: var(--text-secondary); font: var(--weight-regular) var(--text-caption-size)/1.35 var(--font-text); }
+.comparacao .trilho { position: relative; height: 14px; } /* 14: medida do protótipo */
+.comparacao .trilho i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 0 var(--space-1) var(--space-1) 0; background: var(--metric-pain); }
+.comparacao .trilho.outros i { background: var(--metric-pain-subtle); box-shadow: inset 0 0 0 var(--border-width-strong) var(--metric-pain); }
+/* escuro: o contorno sozinho some no card; um pouco de tom da métrica no fundo devolve a forma */
+[data-theme="dark"] .comparacao .trilho.outros i { background: color-mix(in oklab, var(--metric-pain-subtle), var(--metric-pain) 25%); }
+.comparacao .valor { min-width: 2.6em; color: var(--metric-pain); font: var(--weight-strong) var(--text-body-size)/1 var(--font-display); font-variant-numeric: tabular-nums; text-align: right; }
+.comparacao .valor.outros { color: var(--text-primary); font-weight: var(--weight-regular); }
+.achado-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-4); }
+.polegares { display: flex; align-items: center; gap: var(--space-1); }
+.polegares button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: calc(var(--space-6) + var(--space-2));
+  height: calc(var(--space-6) + var(--space-2));
+  padding: 0 var(--space-3);
+  border: var(--border-width-thin) solid var(--border-subtle);
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text-secondary);
+  font: var(--weight-strong) var(--text-caption-size)/1 var(--font-text);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
+}
+.polegares button:first-child { width: calc(var(--space-6) + var(--space-2)); padding: 0; }
+.polegares button:hover { background: var(--bg-sunken); color: var(--text-primary); }
+.polegares button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-subtle); color: var(--accent); }
+/* o achado dispensado sai (encolhe um pouco e some) antes de ir para "dispensados" */
+.achado.saindo { opacity: 0; transform: translateY(calc(var(--motion-shift) * -1)); transition: opacity var(--motion-exit) var(--motion-ease-exit), transform var(--motion-exit) var(--motion-ease-exit); }
+
+/* poucos dados: ícone ao lado do título, com o balão abrindo embaixo (não cobre a linha do período) */
+.info { position: relative; display: inline-grid; flex: none; }
+.info > button {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: help;
+  transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
+}
+.info > button:hover, .info > button[aria-expanded="true"] { background: var(--bg-sunken); color: var(--text-primary); }
+.balao-dica {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 50%;
+  z-index: 6;
+  width: max-content;
+  max-width: 260px; /* medida do protótipo */
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-inner);
+  background: var(--text-primary);
+  color: var(--bg-surface);
+  box-shadow: var(--shadow-float);
+  font: var(--weight-regular) var(--text-caption-size)/1.4 var(--font-text);
+  translate: -50% 0;
+  transform-origin: 50% 0; /* cresce do lado que aponta para o ícone */
+}
+
+/* com menos de 7 dias: o que falta, o progresso e um exemplo apagado */
+.progresso { display: flex; gap: 6px; margin-top: var(--space-4); } /* 6: medida do protótipo */
+.progresso i { width: 28px; height: var(--space-2); border-radius: var(--space-1); background: var(--bg-sunken); } /* 28: medida do protótipo */
+.progresso i.feito { background: var(--accent); }
+.exemplo { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-5); }
+.exemplo .card { border-style: dashed; background: transparent; opacity: .5; pointer-events: none; } /* .5: medida do protótipo */
+
+/* achados dispensados: recolhidos no fim, dá para trazer de volta */
+.secao-dispensados { margin-top: var(--space-5); }
+.dispensados-botao { appearance: none; display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-2) 0; border: 0; background: none; color: var(--text-secondary); font: var(--weight-strong) var(--text-body-size)/1.4 var(--font-text); cursor: pointer; transition: color var(--motion-fast) var(--motion-ease); }
+.dispensados-botao:hover { color: var(--text-primary); }
+.dispensados-botao .icone { transition: transform var(--motion-move) var(--motion-ease); }
+.dispensados-botao[aria-expanded="true"] .icone { transform: rotate(180deg); }
+.dispensados { margin-top: var(--space-3); }
+.dispensados .achado { border-style: dashed; border-color: var(--border-strong); background: transparent; }
+[data-theme="dark"] .dispensados .achado { border-color: var(--text-tertiary); }
+.dispensados .achado-frase { color: var(--text-secondary); font-size: var(--text-body-size); line-height: var(--text-body-line); }
+
+/* ---------- como foi o período ---------- */
+.numeros { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4) var(--space-5); }
+.numero-rotulo { color: var(--text-secondary); font: var(--weight-strong) var(--text-caption-size)/1.4 var(--font-text); }
+.numero-valor { margin-top: 2px; font: var(--weight-regular) var(--text-h2-size)/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.numero-valor small { margin-left: 2px; color: var(--text-tertiary); font: var(--weight-regular) var(--text-caption-size)/1 var(--font-text); }
+[data-theme="dark"] .numero-valor small { color: var(--text-secondary); }
+.numero-antes { margin-top: 2px; color: var(--text-tertiary); font: var(--weight-regular) var(--text-caption-size)/1.4 var(--font-text); }
+[data-theme="dark"] .numero-antes { color: var(--text-secondary); }
+.numeros.fraco .numero-valor { color: var(--text-secondary); }
+
+.grafico { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--border-subtle); }
+.grafico svg { display: block; width: 100%; margin-top: var(--space-2); overflow: visible; }
+.grafico .grade line { stroke: var(--border-subtle); }
+.grafico .grade .base { stroke: var(--border-strong); }
+.grafico .eixo { font: var(--weight-regular) 12px/1 var(--font-text); fill: var(--text-tertiary); } /* 12: medida do protótipo */
+[data-theme="dark"] .grafico .eixo { fill: var(--text-secondary); }
+.grafico .antes { fill: none; stroke: var(--text-tertiary); stroke-width: 1.5; stroke-linejoin: round; opacity: .75; } /* .75: medida do protótipo */
+.grafico .atual { fill: none; stroke: var(--metric-pain); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.grafico .ponto { fill: var(--metric-pain); }
+/* sem registro: tracejado ligando o último dia com dado ao próximo (Padrões, 18/11/2026) */
+.grafico .vao { stroke: var(--metric-pain); stroke-width: 1.5; stroke-dasharray: 3 4; stroke-linecap: round; opacity: .55; }
+.grafico .vao.antes-vao { stroke: var(--border-strong); stroke-width: 1.25; opacity: .8; }
+[data-theme="dark"] .grafico .vao.antes-vao { stroke: var(--text-secondary); }
+/* escuro: a linha do período anterior em secundário e inteira (Padrões, 2ª checagem no código) */
+[data-theme="dark"] .grafico .antes { stroke: var(--text-secondary); opacity: 1; }
+[data-theme="dark"] .legenda i.antes { border-top-color: var(--text-secondary); opacity: 1; }
+.legenda { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-3); }
+.legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.legenda i { width: var(--space-4); height: 0; border-top: 2px solid var(--metric-pain); }
+.legenda i.antes { border-top: var(--border-width-strong) solid var(--text-tertiary); opacity: .75; }
+.legenda i.vao { width: 18px; height: 2px; border-top: 0; background: repeating-linear-gradient(90deg, var(--metric-pain) 0 3px, transparent 3px 7px); opacity: .7; }
+
+/* ---------- onde mais doeu ---------- */
+.onde { display: flex; align-items: flex-start; gap: var(--space-4); }
+.onde-vistas { display: flex; gap: var(--space-1); }
+.onde svg { display: block; width: 58px; height: 122px; overflow: visible; } /* medida do protótipo */
+.onde .corpo-contorno { fill: none; stroke: var(--border-strong); stroke-width: 3; stroke-linejoin: round; }
+[data-theme="dark"] .onde .corpo-contorno { stroke: var(--text-tertiary); }
+.onde .corpo-fundo { fill: var(--bg-raised); }
+.onde .regiao { fill: transparent; }
+.onde .regiao.marcada { fill: var(--metric-pain); fill-opacity: var(--intensidade); }
+.onde ol { flex: 1; margin: 0; padding: 0; list-style: none; }
+.onde li { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--border-subtle); }
+.onde li:last-child { border-bottom: 0; }
+.onde li span:last-child { color: var(--text-secondary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@media (max-width: 1180px) {
+  .padroes-colunas { grid-template-columns: minmax(0, 1fr); }
+  .padroes-lado { position: static; margin-top: var(--space-6); }
+  .padroes-topo { flex-wrap: wrap; }
+}
+@media (max-width: 760px) {
+  .padroes { padding: var(--space-5) var(--space-4) var(--space-8); }
+  .card { padding: var(--space-5); }
+  .segmento { flex-wrap: wrap; }
+}

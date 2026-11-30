@@ -1,0 +1,95 @@
+/* Régua de intensidade (aprovada em 09/11/2026). Onze segmentos de 0 a 10, preenchidos até o valor.
+   Dor em terracota, cansaço em lagoa: a intensidade muda o preenchimento, nunca a cor. Começa vazia.
+   Base: redesign/revisao/componentes/regua/02-prototipo.html; no Registro, o título é o do card.
+   Comportamento em js/componentes/regua.js (clicar, arrastar, setas presas nas pontas, Home/End, Limpar).
+
+   <fieldset class="regua regua-dor" aria-describedby="dor-pontas">
+     <legend class="regua-titulo"><h2>Dor agora</h2></legend>
+     <span class="regua-leitura" aria-live="polite"></span>
+     <div class="regua-segs">
+       <label class="regua-seg"><input type="radio" name="dor" value="0" aria-label="0">0</label> … até 10
+     </div>
+     <div class="regua-pontas" id="dor-pontas"><span>Sem dor</span><span>Pior possível</span></div>
+   </fieldset>
+   Variações: .regua-cansaco (lagoa) · .regua-grande (blocos de 56) · .regua-pequena (40, dentro do mapa do corpo). */
+
+.regua {
+  --m: var(--metric-pain);
+  --m-subtle: var(--metric-pain-subtle);
+  --m-fill: var(--metric-pain-fill);
+  /* claro: célula vazia lisa e clara; escuro: afundada (poço) */
+  --vazio: var(--bg-raised);
+  --poco: transparent;
+  --luz: color-mix(in oklab, var(--m-fill), var(--bg-raised) 30%);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.regua-cansaco { --m: var(--metric-energy); --m-subtle: var(--metric-energy-subtle); --m-fill: var(--metric-energy-fill); }
+[data-theme="dark"] .regua { --vazio: var(--bg-sunken); --poco: rgb(0 0 0 / .35); --luz: color-mix(in oklab, var(--m-fill), var(--text-primary) 14%); }
+
+/* título à esquerda, leitura à direita, na mesma linha de 40 */
+.regua-titulo { float: left; display: flex; align-items: center; min-height: 40px; margin: 0 0 var(--space-3); padding: 0; }
+.regua-titulo h2 { font: var(--weight-strong) var(--text-h3-size)/var(--text-h3-line) var(--font-display); }
+.regua-leitura { float: right; display: flex; align-items: center; gap: var(--space-3); min-height: 40px; }
+.regua-vazia { font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-secondary); }
+.regua-valor {
+  display: inline-block;
+  font: var(--weight-regular) var(--text-data-l-size)/var(--text-data-line) var(--font-display);
+  letter-spacing: var(--text-data-track);
+  font-variant-numeric: tabular-nums;
+  color: var(--m);
+}
+.regua-valor small { margin-left: var(--space-1); font: var(--weight-regular) var(--text-caption-size)/1 var(--font-text); letter-spacing: 0; color: var(--text-tertiary); }
+.regua-limpar {
+  appearance: none;
+  min-height: 32px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text-secondary);
+  font: var(--weight-strong) var(--text-caption-size)/1 var(--font-text);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
+}
+.regua-limpar:hover { background: var(--bg-sunken); color: var(--text-primary); }
+
+.regua-segs { clear: both; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: var(--space-1); touch-action: none; }
+.regua-seg {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: var(--size-control);
+  border: var(--border-width-strong) solid var(--border-subtle);
+  border-radius: var(--radius-inner);
+  background: var(--vazio);
+  box-shadow: inset 0 1px 2px var(--poco);
+  color: var(--text-secondary);
+  font: var(--weight-regular) var(--text-body-size)/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
+}
+.regua-seg:first-child { border-top-left-radius: var(--radius-control); border-bottom-left-radius: var(--radius-control); }
+.regua-seg:last-child { border-top-right-radius: var(--radius-control); border-bottom-right-radius: var(--radius-control); }
+.regua-seg input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.regua-seg:not(.cheio):not(:has(input:checked)):hover { border-color: var(--border-strong); color: var(--text-primary); }
+.regua-seg.cheio:hover { border-color: var(--m); }
+.regua-seg:has(input:focus-visible) { z-index: 1; outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.regua-seg.cheio { background: var(--m-subtle); border-color: transparent; box-shadow: none; color: var(--text-primary); }
+.regua-seg:has(input:checked) { background: var(--m-fill); border-color: var(--m); box-shadow: none; color: var(--text-on-metric); font-weight: var(--weight-strong); }
+/* escuro: luz de cima no escolhido; contraste reforçado nas células vazias (Registro, 2ª checagem) */
+[data-theme="dark"] .regua-seg:has(input:checked) { background: linear-gradient(180deg, var(--luz) 0%, var(--m-fill) 75%); box-shadow: inset 0 1px 0 var(--glass-border); }
+[data-theme="dark"] .regua-seg:not(.cheio):not(:has(input:checked)) { border-color: var(--border-strong); }
+
+.regua-pontas { display: flex; justify-content: space-between; margin-top: var(--space-2); font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-secondary); }
+
+.regua-grande .regua-seg { min-height: 56px; font-size: var(--text-body-lg-size); }
+.regua-pequena .regua-seg { min-height: 40px; font-size: var(--text-caption-size); }
+
+/* só leitura: os números continuam legíveis, nada responde */
+.regua:disabled .regua-seg, .regua:disabled .regua-seg input { cursor: default; }
+.regua:disabled .regua-seg:not(.cheio):not(:has(input:checked)):hover { border-color: var(--border-subtle); color: var(--text-secondary); }

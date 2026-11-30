@@ -24,7 +24,8 @@ function buscarPorId(id) {
 
 function criar({ nome, email, senha }) {
   const id = pacientes.reduce((maior, paciente) => Math.max(maior, paciente.id), 0) + 1;
-  const paciente = { id, nome, email, senha };
+  // conta nova começa sem o e-mail confirmado; as contas antigas do mock não têm o campo (= confirmadas)
+  const paciente = { id, nome, email, senha, emailConfirmado: false };
   pacientes.push(paciente);
   gravar();
   return paciente;
@@ -38,4 +39,29 @@ function atualizarSenha(id, senha) {
   return paciente;
 }
 
-module.exports = { buscarPorEmail, buscarPorId, criar, atualizarSenha };
+function confirmarEmail(id) {
+  const paciente = buscarPorId(id);
+  if (!paciente) return null;
+  paciente.emailConfirmado = true;
+  gravar();
+  return paciente;
+}
+
+// muda só os campos que vierem (perfil, e-mail, preferências)
+function atualizar(id, campos) {
+  const paciente = buscarPorId(id);
+  if (!paciente) return null;
+  Object.assign(paciente, campos);
+  gravar();
+  return paciente;
+}
+
+function apagar(id) {
+  const i = pacientes.findIndex((paciente) => paciente.id === id);
+  if (i === -1) return false;
+  pacientes.splice(i, 1);
+  gravar();
+  return true;
+}
+
+module.exports = { buscarPorEmail, buscarPorId, criar, atualizarSenha, confirmarEmail, atualizar, apagar };

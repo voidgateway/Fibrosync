@@ -1,4 +1,4 @@
-// Entrada: o que login-paciente/, cadastro/ e trocar_senha/ têm em comum.
+// Entrada: o que entrar/, criar-conta/ e senha/ têm em comum.
 // Precisa de movimento.js, componentes/campo.js e componentes/aviso.js antes dele.
 //   <script src="../../assets/js/entrada.js" defer></script>
 //
@@ -147,6 +147,16 @@
     var botao = evento.target.closest('[data-social]');
     if (botao) aviso.mostrar(MSG.social(botao.dataset.social));
   });
+
+  // aviso que outra tela deixou ao mandar para cá (ex.: "Conta apagada.", de Configurações)
+  (function () {
+    var msg = null;
+    try {
+      msg = sessionStorage.getItem('fibrosync:aviso');
+      sessionStorage.removeItem('fibrosync:aviso');
+    } catch (e) { msg = null; }
+    if (msg) aviso.mostrar(msg);
+  })();
 
   window.entrada = {
     MSG: MSG,

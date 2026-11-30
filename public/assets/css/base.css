@@ -1,11 +1,12 @@
 /* Base das páginas no design novo.
    Ordem no <head>: fibrosync-tokens.css → base.css → componentes → style.css da página.
-   Só usa tokens. Não carregue junto com o tokens.css antigo (há nomes iguais com valores diferentes). */
+   Só usa tokens. */
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; }
 h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
-ul[role="list"], ol[role="list"] { margin: 0; padding: 0; list-style: none; }
+/* :where = especificidade zero: a margem que cada componente der à própria lista vence este reset */
+:where(ul[role="list"], ol[role="list"]) { margin: 0; padding: 0; list-style: none; }
 img, svg, video { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
 [hidden] { display: none !important; }

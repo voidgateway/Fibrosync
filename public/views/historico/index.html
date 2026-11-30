@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reveja os dias passados: o mês com a dor de cada dia, o que foi registrado e a busca nas anotações.">
+<title>Histórico</title>
+<script src="../../assets/js/tema.js"></script>
+<script src="../../assets/js/sessao.js"></script>
+<script src="../../assets/js/troca-de-tela.js"></script>
+<link rel="icon" href="../../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Urbanist:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/fibrosync-tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/componentes/barra-lateral.css">
+<link rel="stylesheet" href="../../assets/css/componentes/botoes.css">
+<link rel="stylesheet" href="../../assets/css/componentes/calendario.css">
+<link rel="stylesheet" href="../../assets/css/componentes/aviso.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../assets/js/movimento.js" defer></script>
+<script src="../../assets/js/lembrete.js" defer></script>
+<script src="../../assets/js/componentes/aviso.js" defer></script>
+<script src="../../assets/js/componentes/calendario.js" defer></script>
+<script src="../../assets/js/componentes/humor.js" defer></script>
+<script src="../../assets/js/componentes/corpo-regioes.js" defer></script>
+<script src="script.js" defer blocking="render"></script>
+<!-- pré-carrega a próxima tela ao passar o mouse num link (Chrome e Edge); "Sair" fica de fora -->
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":"a[href]"},{"not":{"selector_matches":"a[href*='sair']"}},{"not":{"selector_matches":"[target]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<div class="com-barra">
+  <aside class="barra">
+    <a class="barra-marca" href="../inicio/" aria-label="Fibrosync, Início">
+      <span class="marca-simbolo" aria-hidden="true"></span><span class="marca-nome" aria-hidden="true"></span>
+    </a>
+    <nav aria-label="Principal"><ul class="barra-nav" role="list">
+      <li><a href="../inicio/"><span class="icone" style="--icone: url(../../assets/icones/inicio.svg)" aria-hidden="true"></span>Início</a></li>
+      <li><a href="../historico/" aria-current="page"><span class="icone" style="--icone: url(../../assets/icones/historico.svg)" aria-hidden="true"></span>Histórico</a></li>
+      <li><a href="../padroes/"><span class="icone" style="--icone: url(../../assets/icones/padroes.svg)" aria-hidden="true"></span>Padrões</a></li>
+      <li><a href="../perfil/"><span class="icone" style="--icone: url(../../assets/icones/perfil.svg)" aria-hidden="true"></span>Perfil</a></li>
+      <li><a href="../configuracoes/"><span class="icone" style="--icone: url(../../assets/icones/configuracoes.svg)" aria-hidden="true"></span>Configurações</a></li>
+    </ul></nav>
+    <ul class="barra-nav barra-rodape" role="list">
+      <li><a href="../sair/"><span class="icone" style="--icone: url(../../assets/icones/sair.svg)" aria-hidden="true"></span>Sair</a></li>
+    </ul>
+  </aside>
+
+  <main class="com-barra-conteudo historico">
+    <div class="historico-topo">
+      <h1>Histórico</h1>
+      <div class="busca" role="search">
+        <label class="busca-caixa">
+          <span class="icone" style="--icone: url(../../assets/icones/buscar.svg)" aria-hidden="true"></span>
+          <span class="visualmente-oculto">Buscar nas anotações</span>
+          <input id="busca" type="text" autocomplete="off" placeholder="Buscar nas anotações" role="combobox" aria-expanded="false" aria-controls="sugestoes" aria-autocomplete="list">
+          <button type="button" class="busca-limpar" id="busca-limpar" aria-label="Limpar busca" hidden><span class="icone" style="--icone: url(../../assets/icones/fechar.svg)" aria-hidden="true"></span></button>
+        </label>
+        <ul class="busca-sugestoes" id="sugestoes" role="listbox" aria-label="Dias com essa palavra" hidden></ul>
+      </div>
+      <a class="btn btn-primary" id="registrar-hoje" href="../registro/" hidden><span class="icone" style="--icone: url(../../assets/icones/registrar.svg)" aria-hidden="true"></span>Registrar hoje</a>
+    </div>
+
+    <div class="historico-colunas">
+      <section class="card mes" id="mes" aria-label="Mês">
+        <div class="mes-topo">
+          <div class="segmento" role="radiogroup" aria-label="Ver como">
+            <button type="button" role="radio" aria-checked="true" data-ver="calendario">Calendário</button>
+            <button type="button" role="radio" aria-checked="false" data-ver="tabela">Tabela</button>
+          </div>
+          <p class="nota-2 mes-linha" id="linha"></p>
+        </div>
+        <div id="calendario"></div>
+        <div class="mes-tabela" id="tabela" hidden></div>
+        <div class="legenda" id="legenda" aria-hidden="true">
+          <span><i class="legenda-dor"></i>dor do dia (a maior registrada)</span>
+          <span><i class="legenda-vazio"></i>sem registro</span>
+          <span><i class="legenda-futuro"></i>ainda não chegou</span>
+        </div>
+      </section>
+
+      <section class="card dia" id="dia" aria-live="polite" aria-label="Dia escolhido"></section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

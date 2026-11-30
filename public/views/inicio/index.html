@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Como está hoje e a semana: a dor do dia, o sono e o que andou junto com a dor.">
+<title>Início</title>
+<script src="../../assets/js/tema.js"></script>
+<script src="../../assets/js/sessao.js"></script>
+<script src="../../assets/js/troca-de-tela.js"></script>
+<link rel="icon" href="../../assets/marca/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=Urbanist:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/css/fibrosync-tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/componentes/barra-lateral.css">
+<link rel="stylesheet" href="../../assets/css/componentes/botoes.css">
+<link rel="stylesheet" href="../../assets/css/componentes/aviso.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../assets/js/movimento.js" defer></script>
+<script src="../../assets/js/lembrete.js" defer></script>
+<script src="../../assets/js/componentes/aviso.js" defer></script>
+<script src="../../assets/js/componentes/corpo-regioes.js" defer></script>
+<script src="script.js" defer blocking="render"></script>
+<!-- pré-carrega a próxima tela ao passar o mouse num link (Chrome e Edge); "Sair" fica de fora -->
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"selector_matches":"a[href]"},{"not":{"selector_matches":"a[href*='sair']"}},{"not":{"selector_matches":"[target]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<div class="com-barra">
+  <aside class="barra">
+    <a class="barra-marca" href="../inicio/" aria-label="Fibrosync, Início">
+      <span class="marca-simbolo" aria-hidden="true"></span><span class="marca-nome" aria-hidden="true"></span>
+    </a>
+    <nav aria-label="Principal"><ul class="barra-nav" role="list">
+      <li><a href="../inicio/" aria-current="page"><span class="icone" style="--icone: url(../../assets/icones/inicio.svg)" aria-hidden="true"></span>Início</a></li>
+      <li><a href="../historico/"><span class="icone" style="--icone: url(../../assets/icones/historico.svg)" aria-hidden="true"></span>Histórico</a></li>
+      <li><a href="../padroes/"><span class="icone" style="--icone: url(../../assets/icones/padroes.svg)" aria-hidden="true"></span>Padrões</a></li>
+      <li><a href="../perfil/"><span class="icone" style="--icone: url(../../assets/icones/perfil.svg)" aria-hidden="true"></span>Perfil</a></li>
+      <li><a href="../configuracoes/"><span class="icone" style="--icone: url(../../assets/icones/configuracoes.svg)" aria-hidden="true"></span>Configurações</a></li>
+    </ul></nav>
+    <ul class="barra-nav barra-rodape" role="list">
+      <li><a href="../sair/"><span class="icone" style="--icone: url(../../assets/icones/sair.svg)" aria-hidden="true"></span>Sair</a></li>
+    </ul>
+  </aside>
+
+  <main class="com-barra-conteudo inicio">
+    <h1 id="titulo">Início</h1>
+
+    <div class="inicio-email" id="email" role="status" hidden>
+      <span class="icone" style="--icone: url(../../assets/icones/email.svg)" aria-hidden="true"></span>
+      <p><b>Confirme o seu e-mail.</b> <span id="email-texto"></span></p>
+      <button type="button" class="btn btn-quiet" id="email-reenviar">Reenviar e-mail</button>
+      <button type="button" class="inicio-fechar" id="email-fechar" aria-label="Fechar aviso"><span class="icone" style="--icone: url(../../assets/icones/fechar.svg)" aria-hidden="true"></span></button>
+    </div>
+
+    <section class="card inicio-hoje" id="hoje" aria-live="polite"></section>
+
+    <section class="card" aria-labelledby="semana-t">
+      <div class="semana-topo">
+        <div><h2 id="semana-t">Esta semana</h2><p class="nota-2" id="semana-comparacao"></p></div>
+        <span class="nota-2 semana-dias" id="semana-dias"></span>
+        <button type="button" class="como-link" id="ver-tabela" aria-expanded="false" aria-controls="tabela">Ver em tabela</button>
+        <a href="../historico/" class="semana-historico">Ver histórico</a>
+      </div>
+      <div class="grafico-bloco">
+        <p class="grafico-legenda"><span class="amostra amostra-dor" aria-hidden="true"></span><b>Dor do dia</b><span class="nota">a maior registrada, de 0 a 10</span><span class="legenda-vazio"><i aria-hidden="true"></i>sem registro</span></p>
+        <div class="grafico" id="grafico-dor"></div>
+      </div>
+      <div class="grafico-bloco">
+        <p class="grafico-legenda"><span class="amostra amostra-sono" aria-hidden="true"></span><b>Sono</b><span class="nota">horas dormidas</span></p>
+        <div class="grafico" id="grafico-sono"></div>
+      </div>
+      <div class="grafico-dias" id="dias" aria-hidden="true"></div>
+      <div id="tabela" hidden></div>
+    </section>
+
+    <div class="inicio-par">
+      <section class="card" id="achado" aria-labelledby="achado-t" hidden></section>
+      <section class="card" id="onde" aria-labelledby="onde-t" hidden>
+        <div class="card-topo"><h2 id="onde-t">Onde mais doeu</h2><span class="nota">nos últimos 7 dias</span></div>
+        <div class="onde" id="onde-corpo"></div>
+      </section>
+    </div>
+
+    <div class="inicio-par">
+      <section class="card" id="notas" aria-labelledby="notas-t">
+        <div class="card-topo"><h2 id="notas-t">O que você anotou</h2></div>
+        <div id="notas-lista"></div>
+      </section>
+      <section class="card sugestao" id="sugestao" aria-labelledby="sugestao-t" aria-live="polite" hidden></section>
+    </div>
+  </main>
+</div>
+</body>
+</html>

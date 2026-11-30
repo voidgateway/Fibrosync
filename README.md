@@ -69,7 +69,9 @@ D Fibrosync/
 │   │   └── F template.md                  # modelo para novos ADRs
 │   ├── D design/
 │   │   ├── D assets/
-│   │   │   └── P fibrosync.png            # logo usada na documentação
+│   │   │   ├── P legado.png               # logo antiga
+│   │   │   ├── P logo.png                 # símbolo usado na documentação
+│   │   │   └── P nome.png                 # nome usado na documentação
 │   │   └── F overview.md                  # referências de design e identidade visual
 │   ├── D development/
 │   │   └── F setup.md                     # configuração do ambiente de desenvolvimento
@@ -86,35 +88,28 @@ D Fibrosync/
 │   └── F README.md                        # índice da documentação
 ├── D public/                              # arquivos estáticos servidos ao navegador
 │   ├── D assets/                          # recursos estáticos compartilhados
-│   │   ├── D css/
-│   │   │   └── F tokens.css              # variáveis de estilo compartilhadas
-│   │   └── D img/                         # imagens usadas nas páginas
-│   │       ├── P ap.png
-│   │       ├── P face.png
-│   │       ├── P g.png
-│   │       ├── P ilustracao-dor.png
-│   │       ├── P logo_icone.png
-│   │       ├── P logo_texto.png
-│   │       └── P logo-removebg-preview.png
+│   │   ├── D css/                         # fibrosync-tokens.css, base.css, entrada.css
+│   │   │   └── D componentes/             # um CSS por componente
+│   │   ├── D icones/                      # ícones em SVG
+│   │   ├── D js/                          # tema.js, movimento.js, lembrete.js, entrada.js
+│   │   │   └── D componentes/             # um JS por componente interativo
+│   │   └── D marca/                       # símbolo, nome e favicon
 │   └── D views/                           # uma pasta por tela (cada pasta vira uma URL)
 │       ├── D 404/                         # página de erro para URLs inexistentes
 │       │   ├── F index.html
 │       │   └── F style.css
-│       ├── D cadastro/
-│       │   ├── F index.html
-│       │   ├── F script.js
-│       │   └── F style.css
-│       ├── D dados-complementares/
-│       │   ├── F index.html
-│       │   ├── F script.js
-│       │   └── F style.css
-│       ├── D landing-page/
-│       │   ├── F index.html
-│       │   └── F style.css
-│       └── D login-paciente/
-│           ├── F index.html
-│           ├── F script.js
-│           └── F style.css
+│       ├── D configuracoes/               # cada tela: index.html, style.css e script.js
+│       ├── D criar-conta/
+│       ├── D entrar/
+│       ├── D historico/
+│       ├── D inicio/
+│       ├── D landing/                     # abre em /
+│       ├── D padroes/
+│       ├── D perfil/
+│       ├── D privacidade/
+│       ├── D registro/
+│       ├── D senha/                       # esqueci a senha e senha nova
+│       └── D termos/
 ├── D src/                                 # servidor Node.js + Express
 │   ├── D config/
 │   │   ├── F env.js                       # variáveis de ambiente

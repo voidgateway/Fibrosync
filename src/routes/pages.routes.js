@@ -1,6 +1,10 @@
+const fs = require('node:fs');
+const path = require('node:path');
 const express = require('express');
+const dadosIniciaisService = require('../services/dados-iniciais.service');
 const { VIEWS_DIR } = require('../config/paths');
 const notFound = require('../middlewares/not-found.middleware');
+const { fecharSessao } = require('../middlewares/sessao.middleware');
 
 const router = express.Router();
 
@@ -9,33 +13,74 @@ const router = express.Router();
 // Só o HTML é bloqueado: o /404/style.css continua sendo servido.
 router.get(['/404', '/404/index.html'], notFound);
 
-// A landing page usa caminhos relativos (style.css, ../cadastro/...),
-// então ela precisa ser aberta dentro da própria pasta.
-router.get('/', (req, res) => {
-  res.redirect('/landing-page/');
+// ---------- endereços antigos (até 29/11/2026) -> novos, com 301 ----------
+// a busca (?…) vai junto; style.css e script.js antigos não precisam (as páginas novas não os pedem)
+const ANTIGOS = {
+  'landing-page': '',
+  dashboard: 'inicio',
+  'registro-diario': 'registro',
+  'perfil-usuario': 'perfil',
+  configuracao: 'configuracoes',
+  'login-paciente': 'entrar',
+  cadastro: 'criar-conta',
+  trocar_senha: 'senha',
+  landing: '', // a pasta da landing não é um endereço: ela abre em /
+};
+Object.keys(ANTIGOS).forEach((antigo) => {
+  router.get([`/${antigo}`, `/${antigo}/`, `/${antigo}/index.html`], (req, res) => {
+    const busca = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
+    res.redirect(301, `/${ANTIGOS[antigo] ? `${ANTIGOS[antigo]}/` : ''}${busca}`);
+  });
 });
 
+// ---------- sessão nas páginas ----------
+// as telas do app exigem login; sem ele, vão para Entrar e voltam depois (?volta=)
+const DO_APP = ['inicio', 'registro', 'historico', 'padroes', 'perfil', 'configuracoes'];
+router.get(DO_APP.flatMap((p) => [`/${p}/`, `/${p}/index.html`]), (req, res, next) => {
+  if (!req.pacienteId) return res.redirect(302, `/entrar/?volta=${encodeURIComponent(req.originalUrl)}`);
+  // não guardar a página: depois de Sair, o voltar do navegador não mostra os dados
+  res.setHeader('Cache-Control', 'no-store');
+  // a tela já vai com os dados dentro (dados-iniciais.service.js): nasce cheia, sem esperar a API
+  const pagina = req.path.split('/')[1];
+  return fs.readFile(path.join(VIEWS_DIR, pagina, 'index.html'), 'utf8', (erro, html) => {
+    if (erro) return next(erro);
+    const dados = dadosIniciaisService.montar(pagina, req.pacienteId, req.query);
+    // "<" escapado: nenhum texto do usuário fecha o <script> nem abre comentário
+    const json = JSON.stringify(dados).replace(/</g, '\\u003c');
+    const bloco = `<script type="application/json" id="dados-iniciais">${json}</script>\n`;
+    return res.type('html').send(html.replace('</head>', `${bloco}</head>`));
+  });
+});
+// quem já entrou não precisa de Entrar nem de Criar conta
+router.get(['/entrar/', '/entrar/index.html', '/criar-conta/', '/criar-conta/index.html'], (req, res, next) => {
+  if (req.pacienteId) return res.redirect(302, '/inicio/');
+  return next();
+});
+// Sair: encerra a sessão e vai para Entrar (um link comum, funciona sem JS)
+router.get(['/sair', '/sair/'], (req, res) => {
+  fecharSessao(req, res);
+  res.redirect(302, '/entrar/');
+});
+
+// ---------- a landing abre em / ----------
+// Ela usa caminhos relativos (style.css, ../criar-conta/, ../../assets/…). Servida em /, eles
+// viram /style.css, /criar-conta/ e /assets/…; por isso os arquivos da pasta dela são servidos na raiz.
+router.use(express.static(path.join(VIEWS_DIR, 'landing')));
+
 // Cada pasta em public/views vira uma página:
-//   /landing-page/          -> public/views/landing-page/index.html
-//   /cadastro/              -> public/views/cadastro/index.html
-//   /login-paciente/        -> public/views/login-paciente/index.html
-//   /dados-complementares/  -> public/views/dados-complementares/index.html
-//   /dashboard/             -> public/views/dashboard/index.html
-//   /alerta/                -> public/views/alerta/index.html (prévia do componente de alertas)
-//   /configuracao/          -> public/views/configuracao/index.html
-//   /termos/                -> public/views/termos/index.html
-//   /privacidade/           -> public/views/privacidade/index.html
+//   /                -> public/views/landing/index.html
+//   /entrar/         -> public/views/entrar/index.html
+//   /criar-conta/    -> public/views/criar-conta/index.html
+//   /senha/          -> public/views/senha/index.html (esqueci a senha, veja o e-mail, senha nova)
+//   /inicio/         -> public/views/inicio/index.html
+//   /registro/       -> public/views/registro/index.html
+//   /historico/      -> public/views/historico/index.html
+//   /padroes/        -> public/views/padroes/index.html
+//   /perfil/         -> public/views/perfil/index.html
+//   /configuracoes/  -> public/views/configuracoes/index.html
+//   /termos/         -> public/views/termos/index.html
+//   /privacidade/    -> public/views/privacidade/index.html
 // Os style.css e script.js de cada pasta são servidos junto.
-//
-// TODO(sessão): todas as páginas são públicas, inclusive o /dashboard/.
-// por isso, depois de clicar em "Sair", o botão voltar do navegador mostra o
-// dashboard de novo (e digitar /dashboard/ direto também funciona).
-// quando existir sessão, antes do express.static:
-//   router.get(['/dashboard/', '/dashboard/index.html'], exigirSessao, ...)
-//   - sem sessão válida: redirecionar para /login-paciente/;
-//   - com sessão: responder com Cache-Control: no-store, para o navegador não
-//     guardar a página (nem no cache de voltar/avançar).
-// o tests/smoke.test.js vai precisar fazer login antes de abrir páginas protegidas.
 router.use(express.static(VIEWS_DIR));
 
 module.exports = router;

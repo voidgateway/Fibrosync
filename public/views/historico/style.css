@@ -1,0 +1,229 @@
+/* Histórico (aprovado em 18/11/2026). Protótipo: redesign/revisao/telas/historico/02-prototipo.html.
+   Wireframe A · o mês na frente: calendário grande à esquerda, o dia escolhido num painel à direita.
+   Linha do mês, "Ver em tabela" (segmento Calendário | Tabela), busca nas anotações (acende os dias
+   e sugere), ação pelo estado do dia. Clima do dia com o clima ligado (Configurações, 29/11/2026).
+   Componentes: barra lateral, botões, calendário (versão grande), aviso.
+   Acabamento leve só no escuro: luz de cima no dia escolhido (no componente), no segmento ativo e
+   um fio de luz no topo dos cards; claro chapado. */
+
+.historico { max-width: calc(1120px + var(--space-7) + var(--space-6)); padding: var(--space-7) var(--space-7) var(--space-8) var(--space-6); }
+.historico h1 { margin-right: auto; font: var(--weight-strong) var(--text-h1-size)/var(--text-h1-line) var(--font-display); }
+
+.card { padding: var(--space-5) var(--space-6) var(--space-6); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--bg-surface); }
+[data-theme="dark"] .card { box-shadow: inset 0 1px 0 color-mix(in oklab, var(--glass-border), transparent 40%); }
+.nota { font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-tertiary); }
+.nota-2 { font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-secondary); }
+[data-theme="dark"] .nota { color: var(--text-secondary); }
+
+.historico-topo { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-5); }
+.historico-colunas { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: var(--space-4); align-items: start; } /* painel do dia de 400: medida do protótipo */
+
+/* ---------- busca nas anotações ---------- */
+.busca { position: relative; width: 340px; } /* medida do protótipo */
+.busca-caixa {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-control);
+  padding: 0 var(--space-2) 0 var(--space-3);
+  border: var(--border-width-thin) solid var(--border-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg-raised);
+  color: var(--text-tertiary);
+}
+[data-theme="dark"] .busca-caixa { border-color: var(--text-tertiary); background: var(--bg-sunken); }
+.busca-caixa:focus-within { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.busca-caixa input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text-primary); font: var(--weight-regular) var(--text-body-size)/1 var(--font-text); }
+.busca-caixa input::placeholder { color: var(--text-tertiary); }
+.busca-limpar {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: calc(var(--space-6) + var(--space-1));
+  height: calc(var(--space-6) + var(--space-1));
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease);
+}
+.busca-limpar:hover { background: var(--bg-sunken); color: var(--text-primary); }
+.busca-sugestoes {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--bg-raised);
+  box-shadow: var(--shadow-float);
+  max-height: min(60vh, calc(var(--space-8) * 6)); /* mostra todos os achados; rola se passar */
+  overflow-y: auto;
+}
+.busca-sugestoes [role="option"] { display: grid; grid-template-columns: calc(var(--space-8) + var(--space-3)) 1fr; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-inner); cursor: pointer; }
+.busca-sugestoes [role="option"][aria-selected="true"], .busca-sugestoes [role="option"]:hover { background: var(--bg-sunken); }
+.busca-sugestoes time { font: var(--weight-strong) var(--text-caption-size)/var(--text-body-line) var(--font-text); color: var(--text-secondary); }
+.busca-sugestoes span { font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); }
+.busca-sugestoes .nenhuma { padding: var(--space-2) var(--space-3); }
+mark { padding: 0 2px; border-radius: 3px; background: var(--accent-subtle); color: inherit; box-shadow: inset 0 calc(var(--border-width-strong) * -1) 0 var(--accent); } /* 2 e 3 px: medidas do protótipo */
+
+/* ---------- cabeçalho do mês ---------- */
+.mes-topo { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); }
+.mes-linha { margin-left: auto; }
+.segmento { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-control); background: var(--bg-sunken); }
+.segmento button {
+  appearance: none;
+  min-height: calc(var(--space-6) + var(--space-2));
+  padding: 0 var(--space-4);
+  border: var(--border-width-strong) solid transparent;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
+}
+.segmento button:hover { color: var(--text-primary); }
+.segmento button[aria-checked="true"] { border-color: var(--accent); background: var(--bg-surface); color: var(--text-primary); font-weight: var(--weight-strong); }
+[data-theme="dark"] .segmento button[aria-checked="true"] { background: linear-gradient(180deg, color-mix(in oklab, var(--bg-surface), var(--text-primary) 6%), var(--bg-surface)); }
+.mes .calendario-topo { margin-bottom: var(--space-3); }
+
+/* faixa da busca: quantos dias, onde, e andar entre eles */
+.achados { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border-radius: var(--radius-control); background: var(--accent-subtle); }
+.achados p { margin-right: auto; font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); }
+.achados b { font-weight: var(--weight-strong); }
+.achados .btn { min-height: calc(var(--space-6) + var(--space-2)); }
+.achados .btn-icone { width: calc(var(--space-6) + var(--space-2)); padding: 0; }
+.achados .btn-icone > .icone { margin: 0; }
+
+/* marcas nos dias: "ainda não" (hoje sem registro) e a anotação achada pela busca */
+.calendario-dia .dia-pendente { position: absolute; left: var(--space-3); bottom: var(--space-2); font: var(--weight-regular) var(--text-caption-size)/1 var(--font-text); color: var(--text-tertiary); }
+[data-theme="dark"] .calendario-dia .dia-pendente { color: var(--text-secondary); }
+.calendario-dia .dia-marca { position: absolute; top: var(--space-2); right: var(--space-3); width: 18px; height: 18px; color: var(--accent); } /* 18: medida do protótipo */
+.calendario-dia.hoje .dia-marca { top: auto; bottom: var(--space-3); }
+.calendario-dia { transition: border-color var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease), opacity var(--motion-base) var(--motion-ease); }
+/* escuro (protótipo): borda das células um pouco mais visível e o tracejado do futuro mais forte */
+[data-theme="dark"] .calendario-grande .calendario-dia { border-color: color-mix(in oklab, var(--border-subtle), var(--text-tertiary) 30%); }
+[data-theme="dark"] .calendario-grande .calendario-dia.futuro { border-color: var(--border-strong); }
+[data-theme="dark"] .calendario-grande .calendario-dia[aria-selected="true"] { border-color: var(--accent); }
+.calendario.buscando .calendario-dia:not(.achado):not(.futuro):not(.fora):not(.outro-mes):not([aria-selected="true"]) { opacity: .32; } /* medida do protótipo */
+
+/* no modo tabela, o mês continua navegável; a grade e a legenda saem */
+.mes.vendo-tabela .calendario-semana, .mes.vendo-tabela .calendario-grade, .mes.vendo-tabela .legenda { display: none; }
+.mes:has(.calendario.escolhendo) .mes-tabela, .mes:has(.calendario.escolhendo) .legenda { display: none; }
+
+.legenda { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); margin-top: var(--space-4); font: var(--weight-regular) var(--text-caption-size)/1 var(--font-text); color: var(--text-tertiary); }
+[data-theme="dark"] .legenda { color: var(--text-secondary); }
+.legenda i { display: inline-block; margin-right: var(--space-2); vertical-align: middle; }
+.legenda-dor { width: 28px; height: 6px; border-radius: 3px; background: var(--metric-pain); } /* a mesma barra do dia */
+.legenda-vazio, .legenda-futuro { width: var(--space-4); height: var(--space-4); border-radius: var(--space-1); }
+.legenda-vazio { border: 1px solid var(--border-subtle); background: var(--bg-raised); }
+[data-theme="dark"] .legenda-vazio { background: var(--bg-sunken); }
+.legenda-futuro { border: 1px dashed var(--border-strong); }
+
+/* ---------- tabela ---------- */
+.mes-tabela { margin-top: var(--space-1); }
+.tabela { width: 100%; border-collapse: collapse; font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); }
+.tabela th, .tabela td { padding: var(--space-3); border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+.tabela thead th { padding-top: 0; color: var(--text-secondary); font-weight: var(--weight-strong); }
+.tabela tbody th { font-weight: inherit; }
+.tabela td.numero { font: var(--weight-regular) var(--text-body-size)/1.1 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabela td.numero.dor { color: var(--metric-pain); font-weight: var(--weight-strong); }
+.tabela-dia { appearance: none; padding: 0; border: 0; border-radius: var(--space-1); background: none; color: var(--text-primary); font: var(--weight-strong) var(--text-caption-size)/var(--text-caption-line) var(--font-text); text-align: left; white-space: nowrap; cursor: pointer; }
+.tabela tbody tr:hover > * { background: color-mix(in oklab, var(--bg-sunken), transparent 50%); }
+.tabela tr.escolhido > * { background: var(--accent-subtle); }
+.tabela tr.escolhido > :first-child { box-shadow: inset 3px 0 0 var(--accent); } /* 3: medida do protótipo */
+.tabela tr.vazio td { color: var(--text-tertiary); }
+[data-theme="dark"] .tabela tr.vazio td { color: var(--text-secondary); }
+.tabela tr.apagado > * { opacity: .4; } /* medida do protótipo */
+.tabela .tabela-obs { max-width: 30ch; color: var(--text-secondary); }
+
+/* ---------- o dia escolhido ---------- */
+.dia { position: sticky; top: var(--space-6); }
+.dia h2 { font: var(--weight-strong) var(--text-h3-size)/var(--text-h3-line) var(--font-display); }
+.dia-cabeca .dia-salvo { margin-top: var(--space-1); }
+.dia-prazo-linha { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-4); }
+.dia-prazo-linha:has(.btn) { min-height: var(--size-control); margin-top: var(--space-3); }
+.dia-prazo { display: flex; align-items: center; gap: var(--space-1); color: var(--text-secondary); }
+.dia-cabeca + .dia-secao { margin-top: var(--space-5); }
+.dia-secao { padding: var(--space-4) 0; border-top: 1px solid var(--border-subtle); }
+.dia-secao:last-child { padding-bottom: 0; }
+.dia-rotulo { margin-bottom: var(--space-2); color: var(--text-secondary); font: var(--weight-strong) var(--text-caption-size)/var(--text-caption-line) var(--font-text); }
+
+/* dor do dia: número grande e, com mais de uma medida, uma barrinha por medida
+   (o mesmo símbolo das barras da semana no Início; Histórico, 18/11/2026) */
+.dor-dia { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-5); }
+.dor-valor { display: flex; align-items: baseline; gap: var(--space-2); }
+.dor-valor b { color: var(--metric-pain); font: var(--weight-regular) var(--text-data-l-size)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.dor-valor small { color: var(--text-tertiary); font: var(--weight-regular) var(--text-caption-size)/1.3 var(--font-text); }
+[data-theme="dark"] .dor-valor small { color: var(--text-secondary); }
+.medidas { display: flex; align-items: flex-end; gap: var(--space-3); }
+.medida { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); }
+.medida b { color: var(--text-primary); font: var(--weight-strong) 13px/1 var(--font-display); } /* 13: medida do protótipo */
+.medida i { width: 28px; border: var(--border-width-strong) solid var(--metric-pain); border-bottom: 0; border-radius: var(--space-1) var(--space-1) 0 0; background: var(--metric-pain-subtle); } /* 28: medida do protótipo */
+.medida.maior i { background: var(--metric-pain); }
+.medida.maior b { color: var(--metric-pain); }
+.medida span { width: calc(var(--space-6) + var(--space-2)); padding-top: var(--space-1); border-top: 1px solid var(--border-strong); color: var(--text-tertiary); font: var(--weight-regular) 12px/1 var(--font-text); text-align: center; } /* 12: medida do protótipo */
+[data-theme="dark"] .medida span { color: var(--text-secondary); }
+
+/* onde doeu: frente e costas pequenas + a lista */
+.onde { display: flex; align-items: flex-start; gap: var(--space-4); }
+.onde-vistas { display: flex; gap: var(--space-1); }
+.onde svg { display: block; width: 58px; height: 122px; overflow: visible; } /* medida do protótipo */
+.onde .corpo-contorno { fill: none; stroke: var(--border-strong); stroke-width: 3; stroke-linejoin: round; }
+[data-theme="dark"] .onde .corpo-contorno { stroke: var(--text-tertiary); }
+.onde .corpo-fundo { fill: var(--bg-raised); }
+.onde .regiao { fill: transparent; }
+.onde .regiao.marcada { fill: var(--metric-pain); fill-opacity: var(--intensidade); }
+.onde ol { flex: 1; margin: 0; padding: 0; list-style: none; }
+.onde li { display: flex; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--border-subtle); }
+.onde li:last-child { border-bottom: 0; }
+.onde li b { color: var(--metric-pain); font: var(--weight-strong) var(--text-body-size)/1.4 var(--font-display); font-variant-numeric: tabular-nums; }
+
+/* humor: os rostos do componente, em pílulas */
+.humores { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.humores li { display: inline-flex; align-items: center; gap: var(--space-2); padding: 6px var(--space-3) 6px var(--space-2); border-radius: var(--radius-pill); background: var(--metric-mood-subtle); font: var(--weight-regular) var(--text-caption-size)/1 var(--font-text); } /* 6: medida do protótipo */
+.humores svg { width: 22px; height: 22px; fill: none; stroke: var(--metric-mood); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } /* medidas do protótipo */
+.humores svg .ponto { stroke-width: 2.3; }
+
+/* sono, cansaço e clima */
+.trio { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: var(--space-4); }
+.trio-valor { font: var(--weight-regular) var(--text-h3-size)/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
+.trio-valor small { margin-left: 2px; color: var(--text-tertiary); font: var(--weight-regular) var(--text-caption-size)/1 var(--font-text); }
+[data-theme="dark"] .trio-valor small { color: var(--text-secondary); }
+.trio-clima { display: flex; align-items: center; gap: var(--space-2); }
+.trio-clima .icone { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--text-secondary); }
+.trio-sub { margin-top: 2px; color: var(--text-secondary); font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); }
+
+.dia-vazio { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); margin-top: var(--space-5); }
+.dia-vazio > p:first-child { color: var(--text-secondary); }
+
+@media (max-width: 1180px) {
+  .historico-colunas { grid-template-columns: minmax(0, 1fr); }
+  .dia { position: static; }
+  .busca { width: 280px; } /* medida do protótipo */
+}
+@media (max-width: 760px) {
+  .historico { padding: var(--space-5) var(--space-4) var(--space-8); }
+  .card { padding: var(--space-5); }
+  .historico-topo { flex-wrap: wrap; }
+  .busca { order: 3; width: 100%; }
+  .mes-topo { flex-wrap: wrap; }
+  .mes-linha { margin-left: 0; }
+  .calendario-grande { --calendario-respiro: var(--space-2); }
+  .calendario-grande .calendario-dia { min-height: calc(var(--space-7) + var(--space-2)); padding: var(--space-1) var(--space-2); }
+  .calendario-grande .calendario-dia[aria-selected="true"] { padding: calc(var(--space-1) - .5px) calc(var(--space-2) - .5px); }
+  /* "‹ novembro de 2026 › Hoje" não cabe em 390 (nem no protótipo): o nome do mês fica sozinho na
+     primeira linha e as setas e o Hoje vão para a de baixo */
+  .mes .calendario-topo { flex-wrap: wrap; }
+  .mes .calendario-mes { order: -1; flex-basis: 100%; justify-content: flex-start; }
+  /* célula de ~41: "hoje" e "ainda não" não cabem; fica a cor no número, como na versão compacta,
+     e o painel do dia diz "Ainda sem registro hoje." */
+  .calendario-grande .calendario-dia.hoje::after, .calendario-dia .dia-pendente { display: none; }
+  /* as 6 colunas da tabela não cabem em 390: ela rola dentro do card, a página não */
+  .mes-tabela { overflow-x: auto; }
+}

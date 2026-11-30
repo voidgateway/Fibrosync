@@ -5,11 +5,11 @@
 
    <div class="com-barra">
      <aside class="barra">
-       <a class="barra-marca" href="../dashboard/" aria-label="Fibrosync, Início">
+       <a class="barra-marca" href="../inicio/" aria-label="Fibrosync, Início">
          <span class="marca-simbolo" aria-hidden="true"></span><span class="marca-nome" aria-hidden="true"></span>
        </a>
        <nav aria-label="Principal"><ul class="barra-nav" role="list">
-         <li><a href="../dashboard/" aria-current="page"><span class="icone" style="--icone:url(…/inicio.svg)" aria-hidden="true"></span>Início</a></li>
+         <li><a href="../inicio/" aria-current="page"><span class="icone" style="--icone:url(…/inicio.svg)" aria-hidden="true"></span>Início</a></li>
          …
        </ul></nav>
        <ul class="barra-nav barra-rodape" role="list"><li><a href="…">…Sair</a></li></ul>
@@ -66,12 +66,15 @@
 .barra-nav a:hover { background: var(--bg-sunken); color: var(--text-primary); }
 .barra-nav a[aria-current="page"] { background: var(--accent-subtle); color: var(--accent); font-weight: var(--weight-strong); }
 .barra-nav a:focus-visible { outline-offset: calc(var(--focus-width) * -1); }
+/* destino que ainda não existe no código (Padrões, até a pasta padroes/ nascer): <a aria-disabled="true"> sem href */
+.barra-nav a[aria-disabled="true"] { color: var(--state-disabled-text); cursor: default; }
+.barra-nav a[aria-disabled="true"]:hover { background: transparent; color: var(--state-disabled-text); }
 .barra-nav .icone { width: 26px; height: 26px; }
 
 .barra-rodape { margin-top: auto; }
 .barra-rodape a { color: var(--text-tertiary); }
 
-.com-barra-conteudo { min-width: 0; }
+.com-barra-conteudo { min-width: 0; view-transition-name: conteudo; } /* desliza na troca de tela (tokens, v1.4) */
 
 /* Celular: o protótipo aprovado esconde a barra e não define outra navegação.
    Navegação para celular é item OPCIONAL e não bloqueia a migração (19/11/2026). */

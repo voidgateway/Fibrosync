@@ -1,7 +1,7 @@
 <!-- esqueleto de arquivo, ainda tem que definir com o a prof como será a entrega de dados -->
 # Arquitetura
 
-O Fibrosync é um site em HTML, CSS e JavaScript puro servido por um servidor Node.js com Express. a camada de dados (API, persistência e integrações) ainda está **A definir**.
+O Fibrosync é um site em HTML, CSS e JavaScript puro servido por um servidor Node.js com Express. As páginas buscam e gravam dados por uma API JSON no mesmo servidor. Por enquanto, a persistência são arquivos JSON em `src/mocks/` (ver [Fluxo de dados](#fluxo-de-dados)).
 
 ## Fontes relacionadas
 
@@ -16,9 +16,9 @@ O Fibrosync é um site em HTML, CSS e JavaScript puro servido por um servidor No
 
 | Ator | Papel |
 |---|---|
-| Paciente | Usuário final: cadastra-se, faz login e acompanha a própria condição |
+| Paciente | Usuário final: cria a conta, entra e acompanha a própria condição |
 | Médico | A definir |
-| Sistemas externos | A definir (ex.: serviço de clima) |
+| Sistemas externos | Clima e envio de e-mail, ainda simulados (ver [Integrações externas](#integrações-externas)) |
 
 ## Visão geral
 
@@ -27,18 +27,19 @@ flowchart LR
     nav["Navegador"] --> app["Express<br/>src/app.js"]
     app --> assets["/assets/<br/>public/assets"]
     app --> rotas["Rotas<br/>src/routes"]
-    rotas --> api["/api/...<br/>(a definir)"]
+    rotas --> api["/api/...<br/>src/controllers"]
+    api --> servicos["Regras<br/>src/services"]
+    servicos --> repos["Dados<br/>src/repositories"]
+    repos --> mocks[("JSON<br/>src/mocks")]
     rotas --> paginas["Páginas<br/>public/views"]
     rotas --> nf["404<br/>public/views/404"]
 ```
 
-<!-- Atualizar o diagrama quando os componentes e integrações forem definidos. -->
-
 Ordem em que o servidor tenta atender uma requisição:
 
 1. `/assets/...` → arquivos compartilhados em `public/assets`;
-2. rotas de API (`/api/...`), quando existirem;
-3. páginas: `/` redireciona para `/landing-page/`, e `/<pagina>/` entrega `public/views/<pagina>/`;
+2. rotas de API (`/api/...`);
+3. páginas: `/` entrega a landing, `/<pagina>/` entrega `public/views/<pagina>/` (as telas do app só com sessão; os endereços antigos redirecionam com `301`);
 4. nada encontrado → página 404 (HTML) ou erro JSON (API);
 5. qualquer exceção → tratador de erros, que responde `500`.
 
@@ -47,7 +48,7 @@ Ordem em que o servidor tenta atender uma requisição:
 | Componente | Responsabilidade | Dependências |
 |---|---|---|
 | `public/views/<pagina>/` | Uma tela: `index.html`, `style.css` e `script.js` | `public/assets` |
-| `public/assets/` | Imagens e `tokens.css` (design system) compartilhados | — |
+| `public/assets/` | Design system compartilhado: tokens, base, componentes, ícones e marca ([Design](../design/overview.md)) | — |
 | `src/server.js` | Inicia o servidor na porta configurada | `app.js`, `config/env.js` |
 | `src/app.js` | Configura o Express: assets, rotas, 404 e erros | Express |
 | `src/routes/index.js` | Junta os routers (API e páginas) | `pages.routes.js` |
@@ -55,19 +56,73 @@ Ordem em que o servidor tenta atender uma requisição:
 | `src/middlewares/` | Resposta 404 e tratamento de erros | `config/` |
 | `src/config/` | Variáveis de ambiente e caminhos das pastas | — |
 
-Camadas previstas para a API, criadas conforme a necessidade: `controllers/`, `services/` e `repositories/` (ver [Fluxo de desenvolvimento](../workflows/desenvolvimento.md#7-adicionando-rotas-de-api)).
+A API tem três camadas: `controllers/` lê a requisição e monta a resposta, `services/` guarda as regras e `repositories/` é o único lugar que lê e grava os dados (ver [Fluxo de desenvolvimento](../workflows/desenvolvimento.md#7-adicionando-rotas-de-api)).
 
 ## Fluxo de dados
 
-<!-- Registrar apenas os fluxos relevantes para compreender a arquitetura. -->
+Nas telas do app, o servidor já põe no HTML as respostas das buscas que a página faz ao abrir ([`dados-iniciais.service.js`](../../src/services/dados-iniciais.service.js)), e o `sessao.js` da página responde essas buscas na hora: a tela nasce cheia. As outras buscas (trocar o período, salvar) usam `fetch` numa rota de `/api/`. O servidor responde em JSON. As regras ficam no servidor, nos `services`: os 7 dias para editar, os achados de Padrões, o clima do dia e a validação dos dados.
 
-Ainda não há troca de dados com o servidor: os formulários de cadastro e login apenas navegam para a próxima página. O formato de envio e armazenamento será registrado aqui quando a API for definida.
+```mermaid
+sequenceDiagram
+    participant P as Página (public/views)
+    participant C as Controller
+    participant S as Service
+    participant R as Repository
+    participant J as src/mocks/*.json
+    P->>C: fetch /api/... (JSON)
+    C->>S: dados validados da requisição
+    S->>R: buscar ou salvar
+    R->>J: lê ao subir o servidor, grava a cada mudança
+    S-->>C: resultado ou erro
+    C-->>P: JSON com status (200, 201, 204, 400, 403, 404, 409)
+```
+
+**Onde ficam os dados**
+
+| Dado | Onde | Observação |
+|---|---|---|
+| Pacientes (conta, perfil, preferências de lembrete e clima) | `src/mocks/pacientes.json` | A senha nunca sai do servidor |
+| Registros do dia | `src/mocks/registros.json` | Um por dia; o formato está em `src/mocks/estrutura.txt` |
+| Clima das cidades | `src/mocks/clima.json` e `clima-cidades.json` | Só leitura |
+| Tema, reduzir movimento, rascunho do registro, 👍/👎 dos achados, sugestão da vez no Início, cópia do lembrete | `localStorage` do navegador | Vale só para o aparelho; a tela funciona sem ele |
+
+Os arquivos JSON são lidos uma vez, quando o servidor sobe, e gravados de volta a cada mudança. Os testes usam cópias temporárias (`PACIENTES_ARQUIVO` e `REGISTROS_ARQUIVO`). Para trocar por um banco de dados, só os `repositories` mudam.
+
+**Rotas da API**
+
+| Rota | Usada por | O que faz |
+|---|---|---|
+| `POST /api/pacientes` | Cadastro | Cria a conta (409 se o e-mail já existe) |
+| `POST /api/pacientes/login` | Entrar | Confere e-mail e senha |
+| `POST /api/pacientes/senha/link` · `GET /api/pacientes/senha/:token` · `POST /api/pacientes/senha` | Trocar senha | Senha nova por link |
+| `POST /api/pacientes/email/confirmar` · `POST /api/conta/email/link` | Início | Confirmar o e-mail e reenviar o link |
+| `GET` · `PATCH` · `DELETE /api/conta` | Perfil, Configurações | Ler e editar o perfil; apagar a conta e os registros |
+| `POST /api/conta/sair` | — | Encerrar a sessão (as telas usam o link `/sair/`) |
+| `POST /api/conta/senha` | Perfil | Trocar a senha informando a atual |
+| `GET` · `PATCH /api/conta/preferencias` | Configurações | Lembrete e clima |
+| `DELETE /api/conta/registros` | Configurações | Apagar todos os registros (a conta fica) |
+| `GET /api/registros?de&ate` · `GET /api/registros/:data` · `POST /api/registros` | Registro do dia | Ler e salvar o registro do dia |
+| `GET /api/inicio` | Início | Hoje, a semana, um achado, onde mais doeu e as anotações |
+| `GET /api/historico` | Histórico, Perfil, Configurações | Todos os registros até hoje |
+| `GET /api/padroes?periodo` | Padrões | Achados, números do período e do anterior, gráfico e onde mais doeu |
+| `GET /api/clima/cidades` | Configurações | Sugestões de cidade para o clima |
+| `GET /api/clima` · `GET /api/clima/automatica` | Nenhuma tela no momento | Clima atual e clima da cidade "automática" (sobraram do check-in antigo) |
+
+**Limites atuais**
+
+- **Sessão só em memória.** Entrar, criar a conta ou salvar uma senha nova abre uma sessão: um token aleatório num cookie `HttpOnly` (`fibrosync_sessao`), e o paciente fica guardado no servidor ([`sessoes.service.js`](../../src/services/sessoes.service.js)). As rotas de `/api/conta`, registros, Início, Histórico e Padrões usam o paciente da sessão e respondem `401` sem ela; as telas do app mandam para `/entrar/?volta=…`. Um segundo cookie, legível (`fibrosync_paciente`), leva só o id para a página nomear o que guarda no navegador; ele não dá acesso a nada. As sessões duram 30 dias sem uso, mas reiniciar o servidor desloga todo mundo.
+- **Sem e-mail.** Os links de senha nova e de confirmar o e-mail são escritos no terminal do servidor e ficam só na memória: reiniciar o servidor invalida os links.
+- **Clima simulado.** O clima vem dos mocks, e só as cidades da lista têm clima.
+- **Lembrete só com o app aberto.** É uma notificação do navegador, sem servidor de push.
 
 ## Integrações externas
 
 | Integração | Finalidade | Referência |
 |---|---|---|
-| Google Fonts | Fontes Outfit e Inter, ícones Material Symbols | Carregadas diretamente pelas páginas |
+| Google Fonts | Fontes Outfit e Urbanist | Carregadas diretamente pelas páginas |
+| Clima | Clima do dia no registro (com o clima ligado) | Simulado em `src/mocks/clima*.json` ([`clima.repository.js`](../../src/repositories/clima.repository.js)) |
+| E-mail | Links de senha nova e de confirmar o e-mail | Simulado: o link sai no terminal do servidor |
+| Notificações do navegador | Lembrete diário | [`lembrete.js`](../../public/assets/js/lembrete.js), só com o app aberto |
 
 ## Restrições e requisitos arquiteturais
 
