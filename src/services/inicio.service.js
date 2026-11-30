@@ -73,7 +73,7 @@ function montar(pacienteId, hoje = new Date()) {
     achados: {
       diasNoPeriodo: doPeriodo.length,
       faltam: Math.max(0, padroesService.MINIMO_DE_DIAS - doPeriodo.length),
-      lista: padroesService.achados(doPeriodo),
+      lista: padroesService.achados(doPeriodo, { clima: pacientesService.preferencias(paciente).clima.ligado }),
     },
     ondeMaisDoeu: ondeMaisDoeu(estaSemana),
     notas: todos

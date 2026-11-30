@@ -303,9 +303,11 @@
 
 /* Reduzir movimento = trocar por fade curto. Deslocar, crescer e girar zeram;
    o que sobra das animações é só opacidade em --motion-instant. O JS lê o mesmo
-   matchMedia (ver movimento.js no 02-sistema.md). */
-@media (prefers-reduced-motion: reduce) {
-  :root {
+   critério (ver movimento.js no 02-sistema.md).
+   A escolha de Configurações › Aparência (v1.3, 2026-11-29): o tema.js põe
+   data-movimento="reduzir" ou "normal" no <html>, já resolvido com o sistema.
+   Sem JS (sem o atributo), vale a preferência do sistema. */
+:root[data-movimento="reduzir"] {
     --motion-base: var(--motion-instant);
     --motion-exit: var(--motion-instant);
     --motion-page: var(--motion-instant);
@@ -317,6 +319,21 @@
     --motion-scale-out: 1;
     --motion-spring-scale: 0;
     --motion-spring-tilt: 0deg;
+}
+:root[data-movimento="reduzir"] .fs-mola { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-movimento]) {
+      --motion-base: var(--motion-instant);
+      --motion-exit: var(--motion-instant);
+      --motion-page: var(--motion-instant);
+      --motion-move: 0ms;
+      --motion-narrative: 0ms;
+      --motion-stagger: 0ms;
+      --motion-shift: 0px;
+      --motion-scale-in: 1;
+      --motion-scale-out: 1;
+      --motion-spring-scale: 0;
+      --motion-spring-tilt: 0deg;
   }
-  .fs-mola { animation: none; }
+  :root:not([data-movimento]) .fs-mola { animation: none; }
 }

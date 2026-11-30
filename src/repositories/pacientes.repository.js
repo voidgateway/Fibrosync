@@ -47,4 +47,21 @@ function confirmarEmail(id) {
   return paciente;
 }
 
-module.exports = { buscarPorEmail, buscarPorId, criar, atualizarSenha, confirmarEmail };
+// muda só os campos que vierem (perfil, e-mail, preferências)
+function atualizar(id, campos) {
+  const paciente = buscarPorId(id);
+  if (!paciente) return null;
+  Object.assign(paciente, campos);
+  gravar();
+  return paciente;
+}
+
+function apagar(id) {
+  const i = pacientes.findIndex((paciente) => paciente.id === id);
+  if (i === -1) return false;
+  pacientes.splice(i, 1);
+  gravar();
+  return true;
+}
+
+module.exports = { buscarPorEmail, buscarPorId, criar, atualizarSenha, confirmarEmail, atualizar, apagar };

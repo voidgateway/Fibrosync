@@ -227,8 +227,11 @@ a.voltar:hover { color: var(--text-primary); }
   ::view-transition-group(entrada-painel) { border-radius: var(--radius-card) var(--radius-card) 0 0; }
 }
 /* reduzir movimento: nada muda de tamanho nem de lugar; sobra só o fade curto do formulário */
+[data-movimento="reduzir"]::view-transition-group(entrada-card),
+[data-movimento="reduzir"]::view-transition-group(entrada-painel),
+[data-movimento="reduzir"]::view-transition-group(entrada-form) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(entrada-card),
-  ::view-transition-group(entrada-painel),
-  ::view-transition-group(entrada-form) { animation: none; }
+  :root:not([data-movimento])::view-transition-group(entrada-card),
+  :root:not([data-movimento])::view-transition-group(entrada-painel),
+  :root:not([data-movimento])::view-transition-group(entrada-form) { animation: none; }
 }

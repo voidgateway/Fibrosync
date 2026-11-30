@@ -157,7 +157,9 @@ body { overflow-x: clip; }
   .cal .d i { left: 5px; bottom: 5px; }
   .card { padding: var(--space-4) var(--space-4) var(--space-5); }
 }
+[data-movimento="reduzir"] *, [data-movimento="reduzir"] *::before, [data-movimento="reduzir"] *::after { transition: none !important; animation: none !important; }
+[data-movimento="reduzir"] { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
-  html { scroll-behavior: auto; }
+  :root:not([data-movimento]) *, :root:not([data-movimento]) *::before, :root:not([data-movimento]) *::after { transition: none !important; animation: none !important; }
+  :root:not([data-movimento]) { scroll-behavior: auto; }
 }

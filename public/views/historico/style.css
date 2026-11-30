@@ -1,7 +1,7 @@
 /* Histórico (aprovado em 18/11/2026). Protótipo: redesign/revisao/telas/historico/02-prototipo.html.
    Wireframe A · o mês na frente: calendário grande à esquerda, o dia escolhido num painel à direita.
    Linha do mês, "Ver em tabela" (segmento Calendário | Tabela), busca nas anotações (acende os dias
-   e sugere), ação pelo estado do dia. Clima do dia fica para a etapa 6 (29/11/2026).
+   e sugere), ação pelo estado do dia. Clima do dia com o clima ligado (Configurações, 29/11/2026).
    Componentes: barra lateral, botões, calendário (versão grande), aviso.
    Acabamento leve só no escuro: luz de cima no dia escolhido (no componente), no segmento ativo e
    um fio de luz no topo dos cards; claro chapado. */
@@ -190,11 +190,13 @@ mark { padding: 0 2px; border-radius: 3px; background: var(--accent-subtle); col
 .humores svg { width: 22px; height: 22px; fill: none; stroke: var(--metric-mood); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } /* medidas do protótipo */
 .humores svg .ponto { stroke-width: 2.3; }
 
-/* sono e cansaço (o clima entra aqui na etapa 6) */
+/* sono, cansaço e clima */
 .trio { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: var(--space-4); }
 .trio-valor { font: var(--weight-regular) var(--text-h3-size)/1.1 var(--font-display); font-variant-numeric: tabular-nums; }
 .trio-valor small { margin-left: 2px; color: var(--text-tertiary); font: var(--weight-regular) var(--text-caption-size)/1 var(--font-text); }
 [data-theme="dark"] .trio-valor small { color: var(--text-secondary); }
+.trio-clima { display: flex; align-items: center; gap: var(--space-2); }
+.trio-clima .icone { width: var(--size-icon-lg); height: var(--size-icon-lg); color: var(--text-secondary); }
 .trio-sub { margin-top: 2px; color: var(--text-secondary); font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); }
 
 .dia-vazio { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); margin-top: var(--space-5); }

@@ -69,6 +69,7 @@
 .humor:has(input:disabled), .humor:has(input:disabled) input { cursor: default; }
 .humor:has(input:disabled):not(:has(input:checked)):hover { border-color: transparent; color: var(--text-secondary); }
 
+[data-movimento="reduzir"] .humor-marca path { transition: none; }
 @media (prefers-reduced-motion: reduce) {
-  .humor-marca path { transition: none; }
+  :root:not([data-movimento]) .humor-marca path { transition: none; }
 }

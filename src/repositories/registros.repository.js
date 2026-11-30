@@ -42,4 +42,14 @@ function salvar(dados) {
   return { registro, criado: true };
 }
 
-module.exports = { listarPorPaciente, buscarPorData, salvar };
+// apaga todos os registros do paciente; devolve quantos eram
+function apagarPorPaciente(pacienteId) {
+  const antes = registros.length;
+  for (let i = registros.length - 1; i >= 0; i--) {
+    if (registros[i].pacienteId === pacienteId) registros.splice(i, 1);
+  }
+  gravar();
+  return antes - registros.length;
+}
+
+module.exports = { listarPorPaciente, buscarPorData, salvar, apagarPorPaciente };

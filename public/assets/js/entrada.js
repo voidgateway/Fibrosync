@@ -148,6 +148,16 @@
     if (botao) aviso.mostrar(MSG.social(botao.dataset.social));
   });
 
+  // aviso que outra tela deixou ao mandar para cá (ex.: "Conta apagada.", de Configurações)
+  (function () {
+    var msg = null;
+    try {
+      msg = sessionStorage.getItem('fibrosync:aviso');
+      sessionStorage.removeItem('fibrosync:aviso');
+    } catch (e) { msg = null; }
+    if (msg) aviso.mostrar(msg);
+  })();
+
   window.entrada = {
     MSG: MSG,
     erro: erro,

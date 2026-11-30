@@ -12,5 +12,11 @@ router.post('/senha', pacientesController.trocarSenha);
 router.post('/email/confirmar', pacientesController.confirmarEmail);
 router.post('/:id/email/link', pacientesController.reenviarLinkDeEmail);
 router.get('/:id', pacientesController.buscar);
+router.patch('/:id', pacientesController.atualizarPerfil);
+router.delete('/:id', pacientesController.apagarConta);
+router.post('/:id/senha', pacientesController.trocarSenhaComAtual);
+router.get('/:id/preferencias', pacientesController.buscarPreferencias);
+router.patch('/:id/preferencias', pacientesController.atualizarPreferencias);
+router.delete('/:id/registros', pacientesController.apagarRegistros);
 
 module.exports = router;

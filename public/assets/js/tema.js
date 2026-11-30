@@ -13,6 +13,11 @@
 // Uso em Configurações › Aparência:
 //   window.tema.atual()          // 'claro' | 'escuro' | 'sistema'
 //   window.tema.escolher('escuro')
+//
+// Reduzir movimento (29/11/2026): o <html> recebe data-movimento="reduzir" ou "normal", já
+// resolvido com o sistema. Os tokens, o movimento.js e as páginas leem esse atributo.
+//   window.tema.movimento()            // 'reduzir' | 'normal' | 'sistema'
+//   window.tema.escolherMovimento('reduzir')
 (function () {
   var CHAVE = 'tema';
   var VALORES = { claro: 'light', escuro: 'dark' };
@@ -60,10 +65,51 @@
     }
   });
 
+  // ---------- reduzir movimento ----------
+  var CHAVE_MOVIMENTO = 'movimento';
+  var sistemaReduz = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function lerMovimento() {
+    try {
+      var valor = localStorage.getItem(CHAVE_MOVIMENTO);
+      return valor === 'reduzir' || valor === 'normal' ? valor : 'sistema';
+    } catch (erro) {
+      return 'sistema';
+    }
+  }
+  var movimentoAtual = lerMovimento();
+  function aplicarMovimento(escolha) {
+    var reduz = escolha === 'reduzir' || (escolha === 'sistema' && sistemaReduz.matches);
+    document.documentElement.setAttribute('data-movimento', reduz ? 'reduzir' : 'normal');
+  }
+  function escolherMovimento(escolha) {
+    movimentoAtual = escolha === 'reduzir' || escolha === 'normal' ? escolha : 'sistema';
+    try {
+      if (movimentoAtual === 'sistema') localStorage.removeItem(CHAVE_MOVIMENTO);
+      else localStorage.setItem(CHAVE_MOVIMENTO, movimentoAtual);
+    } catch (erro) {
+      // sem armazenamento: vale só nesta página
+    }
+    aplicarMovimento(movimentoAtual);
+  }
+  aplicarMovimento(movimentoAtual);
+  sistemaReduz.addEventListener('change', function () {
+    if (movimentoAtual === 'sistema') aplicarMovimento('sistema');
+  });
+  window.addEventListener('storage', function (evento) {
+    if (evento.key === CHAVE_MOVIMENTO) {
+      movimentoAtual = lerMovimento();
+      aplicarMovimento(movimentoAtual);
+    }
+  });
+
   window.tema = {
     atual: function () {
       return escolhaAtual;
     },
     escolher: escolher,
+    movimento: function () {
+      return movimentoAtual;
+    },
+    escolherMovimento: escolherMovimento,
   };
 })();

@@ -59,6 +59,8 @@
   var HOJE = null;       // 'AAAA-MM-DD', do servidor
   var COMECO = null;     // primeiro registro (sem registros: hoje)
   var EDITAVEIS = 7;
+  var CLIMA_LIGADO = false; // Configurações › Clima
+  var CLIMA = { sol: 'sol', nuvem: 'nublado', chuva: 'chuva' };
   var registros = {};    // 'AAAA-MM-DD' -> registro
 
   var reg = function (dia) { return registros[dia] || null; };
@@ -365,7 +367,7 @@
       + '<ol>' + lista.map(function (x) { return '<li><span>' + R.nomes[x[0]] + '</span><b>' + x[1] + '</b></li>'; }).join('') + '</ol></div>';
   }
 
-  // sono, cansaço (e o clima, na etapa 6) em 3 colunas; o que existe vem primeiro
+  // sono, cansaço e clima (com o clima ligado) em 3 colunas; o que existe vem primeiro
   function trio(blocos) {
     var cheios = blocos.filter(Boolean);
     if (!cheios.length) return '';
@@ -419,6 +421,7 @@
         + trio([
           horas !== null || acordou ? '<div><p class="dia-rotulo">Sono</p>' + (horas !== null ? '<p class="trio-valor">' + virgula(horas) + '<small>h</small></p>' : '') + (acordou ? '<p class="trio-sub">acordou ' + acordou + '</p>' : '') + '</div>' : '',
           temCansaco ? '<div><p class="dia-rotulo">Cansaço</p><p class="trio-valor">' + r.cansaco + '<small>de 10</small></p></div>' : '',
+          CLIMA_LIGADO && r.clima ? '<div><p class="dia-rotulo">Clima</p><p class="trio-clima">' + icone(r.clima.tipo) + '<span class="trio-valor">' + r.clima.temperatura + '°</span></p><p class="trio-sub">' + CLIMA[r.clima.tipo] + '</p></div>' : '',
         ])
         + (r.observacao ? '<div class="dia-secao"><p class="dia-rotulo">Observação</p><p>' + realce(r.observacao) + '</p></div>' : '');
     }
@@ -463,6 +466,7 @@
     .then(function (dados) {
       HOJE = dados.hoje;
       EDITAVEIS = dados.diasEditaveis;
+      CLIMA_LIGADO = dados.climaLigado;
       COMECO = dados.primeiroRegistro || HOJE;
       dados.registros.forEach(function (r) { registros[r.data] = r; });
       sel = diaInicial();

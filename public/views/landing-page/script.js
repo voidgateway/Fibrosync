@@ -5,7 +5,9 @@
 (function () {
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
-  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // a escolha de Configurações (data-movimento) vence o sistema
+  var escolhaMovimento = document.documentElement.getAttribute('data-movimento');
+  var calmo = escolhaMovimento ? escolhaMovimento === 'reduzir' : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var REGUA_FINAL = 6;
   var regua = $$('#rg i');

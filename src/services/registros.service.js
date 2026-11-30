@@ -1,5 +1,6 @@
 const pacientesService = require('./pacientes.service');
 const registrosRepository = require('../repositories/registros.repository');
+const climaRepository = require('../repositories/clima.repository');
 
 // regras do registro do dia (redesign, bloco B de 14/11/2026):
 // - um registro por dia, editável; só a dor é obrigatória;
@@ -94,6 +95,25 @@ function ordenarMedidas(dor) {
   return [...dor].sort((a, b) => (a.hora || '').localeCompare(b.hora || ''));
 }
 
+// ---------- clima do dia (Configurações › Clima, 29/11/2026) ----------
+// Com o clima ligado, o registro de HOJE guarda o clima da cidade escolhida na hora de salvar.
+// Dia anterior não ganha clima (o de agora não serve para ele); editar mantém o que já havia.
+// tipo: 'sol' | 'nuvem' | 'chuva' (o ícone do Histórico e o achado de chuva em Padrões)
+function tipoDoClima(condicao) {
+  if (/chuva|garoa|temporal|tempestade/i.test(condicao)) return 'chuva';
+  if (/nublad|nuve/i.test(condicao)) return 'nuvem';
+  return 'sol';
+}
+
+function climaDoDia(pacienteId, data, hoje) {
+  const existente = registrosRepository.buscarPorData(pacienteId, data);
+  if (data !== dataLocal(hoje)) return existente ? existente.clima || null : null;
+  const { clima } = pacientesService.preferencias(pacientesService.buscarPorId(pacienteId));
+  const daCidade = clima.ligado && clima.cidade ? climaRepository.buscarPorCidade(clima.cidade) : null;
+  if (!daCidade) return existente ? existente.clima || null : null;
+  return { cidade: daCidade.cidade, condicao: daCidade.condicao, temperatura: daCidade.temperatura, tipo: tipoDoClima(daCidade.condicao) };
+}
+
 // ---------- casos de uso ----------
 // a dor do dia é a maior medida
 function dorDoDia(registro) {
@@ -130,6 +150,7 @@ function salvar(corpo, hoje = new Date()) {
     sono: corpo.sono,
     cansaco: corpo.cansaco,
     observacao: corpo.observacao.trim(),
+    clima: climaDoDia(corpo.pacienteId, corpo.data, hoje),
     salvoEm: hoje.toISOString(),
   });
 }
@@ -139,6 +160,7 @@ module.exports = {
   NOMES_DAS_REGIOES,
   dataLocal,
   dataValida,
+  tipoDoClima,
   situacaoDoDia,
   dorDoDia,
   listar,

@@ -3,7 +3,17 @@
     "id": 1,
     "nome": "Vivi Teste",
     "email": "vivi@gmail.com",
-    "senha": "Vivi1234"
+    "senha": "Vivi1234",
+    "preferencias": {
+      "lembrete": {
+        "ligado": false,
+        "hora": "20:00"
+      },
+      "clima": {
+        "ligado": true,
+        "cidade": "Floriano"
+      }
+    }
   },
   {
     "id": 2,

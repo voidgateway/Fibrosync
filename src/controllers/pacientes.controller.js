@@ -160,7 +160,94 @@ function buscar(req, res) {
   return res.json({ paciente });
 }
 
+// ---------- Perfil e Configurações ----------
+// TODO(sessão): como as outras rotas, confia no :id da URL.
+function idDaUrl(req, res) {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    res.status(400).json({ error: 'Informe um paciente válido.' });
+    return null;
+  }
+  return id;
+}
+// número ou null (campo opcional vazio)
+const numeroOuNada = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
+
+// PATCH /api/pacientes/:id  { nome, email, nascimento, peso, altura }
+// 200 com o paciente e emailMudou; 409 quando o e-mail novo já tem conta
+function atualizarPerfil(req, res) {
+  const id = idDaUrl(req, res);
+  if (!id) return undefined;
+  const corpo = req.body || {};
+  const { paciente, emailMudou, erro } = pacientesService.atualizarPerfil(id, {
+    nome: texto(corpo.nome).trim(),
+    email: texto(corpo.email).trim(),
+    nascimento: texto(corpo.nascimento).trim() || null,
+    peso: numeroOuNada(corpo.peso),
+    altura: numeroOuNada(corpo.altura),
+  });
+  if (erro === 'paciente') return res.status(404).json({ error: 'Paciente não encontrado.' });
+  if (erro === 'existe') return res.status(409).json({ error: 'Já existe uma conta com este e-mail.' });
+  if (erro) return res.status(400).json({ error: erro });
+  if (emailMudou) avisarLinkDeEmail(req, paciente);
+  return res.json({ paciente, emailMudou });
+}
+
+// POST /api/pacientes/:id/senha  { atual, nova }
+// 204; 403 quando a senha atual não confere; 400 quando a nova não cumpre as regras
+function trocarSenhaComAtual(req, res) {
+  const id = idDaUrl(req, res);
+  if (!id) return undefined;
+  const { erro } = pacientesService.trocarSenhaComAtual(id, texto(req.body?.atual), texto(req.body?.nova));
+  if (erro === 'paciente') return res.status(404).json({ error: 'Paciente não encontrado.' });
+  if (erro === 'atual') return res.status(403).json({ error: 'A senha atual não confere.' });
+  if (erro === 'regras') return res.status(400).json({ error: 'A senha nova não cumpre as regras.' });
+  return res.status(204).end();
+}
+
+// GET /api/pacientes/:id/preferencias
+function buscarPreferencias(req, res) {
+  const id = idDaUrl(req, res);
+  if (!id) return undefined;
+  const paciente = pacientesService.buscarPorId(id);
+  if (!paciente) return res.status(404).json({ error: 'Paciente não encontrado.' });
+  return res.json({ preferencias: pacientesService.preferencias(paciente) });
+}
+
+// PATCH /api/pacientes/:id/preferencias  { lembrete?: { ligado?, hora? }, clima?: { ligado?, cidade? } }
+function atualizarPreferencias(req, res) {
+  const id = idDaUrl(req, res);
+  if (!id) return undefined;
+  const { preferencias, erro } = pacientesService.atualizarPreferencias(id, req.body || {});
+  if (erro === 'paciente') return res.status(404).json({ error: 'Paciente não encontrado.' });
+  if (erro) return res.status(400).json({ error: erro });
+  return res.json({ preferencias });
+}
+
+// DELETE /api/pacientes/:id/registros  -> { apagados }
+function apagarRegistros(req, res) {
+  const id = idDaUrl(req, res);
+  if (!id) return undefined;
+  const apagados = pacientesService.apagarRegistros(id);
+  if (apagados === null) return res.status(404).json({ error: 'Paciente não encontrado.' });
+  return res.json({ apagados });
+}
+
+// DELETE /api/pacientes/:id  (a conta e todos os registros)
+function apagarConta(req, res) {
+  const id = idDaUrl(req, res);
+  if (!id) return undefined;
+  if (!pacientesService.apagarConta(id)) return res.status(404).json({ error: 'Paciente não encontrado.' });
+  return res.status(204).end();
+}
+
 module.exports = {
+  atualizarPerfil,
+  trocarSenhaComAtual,
+  buscarPreferencias,
+  atualizarPreferencias,
+  apagarRegistros,
+  apagarConta,
   login,
   cadastrar,
   pedirLinkDeSenha,

@@ -7,8 +7,10 @@
 (function () {
   var consulta = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  // a escolha de Configurações (data-movimento, posto pelo tema.js) vence o sistema
   function reduzido() {
-    return consulta.matches;
+    var escolha = document.documentElement.getAttribute('data-movimento');
+    return escolha ? escolha === 'reduzir' : consulta.matches;
   }
 
   // lê um token de tempo ('--motion-base' → 240) ou de curva

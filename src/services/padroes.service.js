@@ -9,7 +9,8 @@ const registrosRepository = require('../repositories/registros.repository');
 // - abaixo de 14 dias a frase é mais leve ("pode ser que…");
 // - achados parecidos (mesmo lado e 70% ou mais dos mesmos dias) viram um só, o mais forte;
 // - sempre "andou junto", nunca "causou".
-// O clima ainda não entra: não há clima por dia nos registros.
+// O achado de chuva só entra com o clima ligado (Configurações › Clima) e usa o clima guardado
+// em cada registro; dia sem clima fica fora dos dois grupos.
 
 const MINIMO_DE_DIAS = 7;
 const DIAS_FIRMES = 14;
@@ -40,6 +41,12 @@ const CANDIDATOS = [
     leve: 'Pode ser que a dor seja maior nos dias em que você marca o humor “Com cansaço”.',
   },
   {
+    id: 'chuva', lado: 'piora', condicao: 'de chuva', clima: true,
+    cond: (r) => (r.clima ? r.clima.tipo === 'chuva' : null),
+    frase: 'Nos dias de chuva, a dor foi maior.',
+    leve: 'Pode ser que a dor seja maior nos dias de chuva.',
+  },
+  {
     id: 'sono-bom', lado: 'melhora', condicao: 'depois de noites de 7 h ou mais',
     cond: (r) => (sono(r) === null ? null : sono(r) >= 7),
     frase: 'Nos dias depois de noites de 7 h ou mais, a dor foi menor.',
@@ -65,11 +72,12 @@ function media(valores) {
 const umaCasa = (v) => Math.round(v * 10) / 10;
 
 // registros = os dias registrados do período. Devolve os achados, do mais forte ao mais fraco.
-function achados(registros) {
+// opcoes.clima: true quando o clima está ligado (senão o achado de chuva não entra)
+function achados(registros, opcoes = {}) {
   if (registros.length < MINIMO_DE_DIAS) return [];
   const poucos = registros.length < DIAS_FIRMES;
 
-  const lista = CANDIDATOS.map((c) => {
+  const lista = CANDIDATOS.filter((c) => !c.clima || opcoes.clima).map((c) => {
     const com = registros.filter((r) => c.cond(r) === true);
     const sem = registros.filter((r) => c.cond(r) === false);
     if (com.length < MINIMO_POR_GRUPO || sem.length < MINIMO_POR_GRUPO) return null;
@@ -221,7 +229,7 @@ function montar(pacienteId, periodo, hoje = new Date()) {
       registrados: doAnterior.length,
     },
     faltam: Math.max(0, MINIMO_DE_DIAS - doPeriodo.length),
-    achados: achados(doPeriodo),
+    achados: achados(doPeriodo, { clima: pacientesService.preferencias(paciente).clima.ligado }),
     numeros: numeros(doPeriodo),
     numerosAntes: numeros(doAnterior),
     serie: atual,

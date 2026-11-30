@@ -32,7 +32,7 @@
     var url = new URL(caminho, window.location.href);
     if (parametros.has('paciente')) url.searchParams.set('paciente', parametros.get('paciente'));
     Object.keys(extras || {}).forEach(function (k) { url.searchParams.set(k, extras[k]); });
-    return url.pathname + url.search;
+    return url.pathname + url.search + url.hash;
   }
   document.querySelectorAll('[data-paciente]').forEach(function (a) { a.href = endereco(a.getAttribute('href')); });
 
@@ -358,8 +358,8 @@
 
   // ---------- sugestões aos poucos: uma por vez, a partir do 3º registro ----------
   var SUGESTOES = [
-    { t: 'Quer um lembrete por dia?', d: 'Um aviso curto no horário que você escolher. Dá para desligar quando quiser.', b: 'Escolher horário', ir: '../configuracao/' },
-    { t: 'Ligar o clima no histórico?', d: 'Usa só a sua cidade, sem localização exata, para mostrar o tempo ao lado de cada dia.', b: 'Escolher cidade', ir: '../configuracao/' },
+    { t: 'Quer um lembrete por dia?', d: 'Um aviso curto no horário que você escolher. Dá para desligar quando quiser.', b: 'Escolher horário', ir: '../configuracao/#lembrete' },
+    { t: 'Ligar o clima no histórico?', d: 'Usa só a sua cidade, sem localização exata, para mostrar o tempo ao lado de cada dia.', b: 'Escolher cidade', ir: '../configuracao/#clima' },
     { t: 'Peso e altura no perfil?', d: 'Ficam só no perfil, para ter à mão na consulta. São opcionais.', b: 'Preencher no perfil', ir: '../perfil-usuario/' },
   ];
   var CHAVE_SUGESTAO = 'fibrosync:sugestao:' + pacienteId;

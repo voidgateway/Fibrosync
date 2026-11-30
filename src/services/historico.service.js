@@ -17,6 +17,8 @@ function montar(pacienteId, hoje = new Date()) {
   return {
     hoje: dia,
     diasEditaveis: registrosService.DIAS_EDITAVEIS,
+    // o bloco Clima do dia só aparece com o clima ligado (como no protótipo)
+    climaLigado: pacientesService.preferencias(paciente).clima.ligado,
     primeiroRegistro: registros.length ? registros[0].data : null,
     registros,
   };
