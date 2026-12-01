@@ -1088,5 +1088,3044 @@
       "tipo": "nuvem"
     },
     "salvoEm": "2026-11-30T03:03:12.089Z"
+  },
+  {
+    "id": 53,
+    "pacienteId": 5,
+    "data": "2026-09-01",
+    "dor": [
+      {
+        "valor": 0,
+        "hora": "08:03"
+      },
+      {
+        "valor": 2,
+        "hora": "15:23"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 1
+    },
+    "humor": [
+      "Calma"
+    ],
+    "sono": {
+      "horas": 7.5,
+      "acordou": "bem",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 1,
+    "observacao": "",
+    "salvoEm": "2026-09-01T18:30:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Parcialmente nublado",
+      "temperatura": 34,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 54,
+    "pacienteId": 5,
+    "data": "2026-09-02",
+    "dor": [
+      {
+        "valor": 3,
+        "hora": "07:40"
+      },
+      {
+        "valor": 1,
+        "hora": "13:32"
+      }
+    ],
+    "regioes": {
+      "lombar": 2,
+      "pescoco": 3,
+      "quadril": 1
+    },
+    "humor": [
+      "Calma"
+    ],
+    "sono": {
+      "horas": 7.5,
+      "acordou": "bem",
+      "deitou": "23:28",
+      "levantou": "07:05",
+      "acordes": 2
+    },
+    "cansaco": 1,
+    "observacao": "",
+    "salvoEm": "2026-09-02T16:40:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 36,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 55,
+    "pacienteId": 5,
+    "data": "2026-09-03",
+    "dor": [
+      {
+        "valor": 5,
+        "hora": "07:18"
+      }
+    ],
+    "regioes": {
+      "lombar": 4,
+      "costas": 3,
+      "joelho-d": 3
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": null,
+    "cansaco": 5,
+    "observacao": "",
+    "salvoEm": "2026-09-03T10:24:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 36,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 56,
+    "pacienteId": 5,
+    "data": "2026-09-04",
+    "dor": [
+      {
+        "valor": 5,
+        "hora": "08:45"
+      }
+    ],
+    "regioes": {
+      "costas": 4,
+      "ombro-d": 4,
+      "pe-d": 2
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 5,
+      "acordou": "mal",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": null,
+    "observacao": "",
+    "salvoEm": "2026-09-04T11:52:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 36,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 57,
+    "pacienteId": 5,
+    "data": "2026-09-07",
+    "dor": [
+      {
+        "valor": 1,
+        "hora": "07:38"
+      },
+      {
+        "valor": 0,
+        "hora": "15:57"
+      }
+    ],
+    "regioes": {
+      "pescoco": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 8,
+      "acordou": "mais-ou-menos",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 0,
+    "observacao": "Consegui arrumar a casa sem dor forte.",
+    "salvoEm": "2026-09-07T19:01:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Majoritariamente nublado",
+      "temperatura": 31,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 58,
+    "pacienteId": 5,
+    "data": "2026-09-08",
+    "dor": [
+      {
+        "valor": 4,
+        "hora": "07:34"
+      },
+      {
+        "valor": 2,
+        "hora": "16:26"
+      },
+      {
+        "valor": 3,
+        "hora": "22:55"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 3,
+      "ombro-e": 2,
+      "quadril": 3
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 5,
+      "acordou": "mal",
+      "deitou": "01:40",
+      "levantou": "06:55",
+      "acordes": 3
+    },
+    "cansaco": 5,
+    "observacao": "Consegui arrumar a casa sem dor forte.",
+    "salvoEm": "2026-09-09T02:04:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 36,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 59,
+    "pacienteId": 5,
+    "data": "2026-09-09",
+    "dor": [
+      {
+        "valor": 3,
+        "hora": "08:57"
+      }
+    ],
+    "regioes": {
+      "pescoco": 2
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 7,
+      "acordou": "mais-ou-menos",
+      "deitou": "22:43",
+      "levantou": "06:23",
+      "acordes": 0
+    },
+    "cansaco": 1,
+    "observacao": "",
+    "salvoEm": "2026-09-09T12:03:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 36,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 60,
+    "pacienteId": 5,
+    "data": "2026-09-10",
+    "dor": [
+      {
+        "valor": 3,
+        "hora": "09:44"
+      },
+      {
+        "valor": 2,
+        "hora": "14:07"
+      }
+    ],
+    "regioes": {
+      "lombar": 2,
+      "quadril": 1
+    },
+    "humor": [
+      "Calma"
+    ],
+    "sono": {
+      "horas": 6,
+      "acordou": "bem",
+      "deitou": "00:29",
+      "levantou": "07:03",
+      "acordes": 2
+    },
+    "cansaco": 4,
+    "observacao": "Consegui arrumar a casa sem dor forte.",
+    "salvoEm": "2026-09-10T17:13:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 36,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 61,
+    "pacienteId": 5,
+    "data": "2026-09-11",
+    "dor": [
+      {
+        "valor": 6,
+        "hora": "07:02"
+      }
+    ],
+    "regioes": {
+      "pescoco": 5
+    },
+    "humor": [
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 5,
+      "acordou": "mal",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 5,
+    "observacao": "",
+    "salvoEm": "2026-09-11T10:07:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Temporal",
+      "temperatura": 24,
+      "tipo": "chuva"
+    }
+  },
+  {
+    "id": 62,
+    "pacienteId": 5,
+    "data": "2026-09-12",
+    "dor": [
+      {
+        "valor": 0,
+        "hora": "09:14"
+      },
+      {
+        "valor": 1,
+        "hora": "13:56"
+      },
+      {
+        "valor": 0,
+        "hora": "22:38"
+      }
+    ],
+    "regioes": {
+      "pescoco": 1,
+      "ombro-d": 1,
+      "mao-d": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 8,
+      "acordou": "mais-ou-menos",
+      "deitou": "21:51",
+      "levantou": "06:21",
+      "acordes": 1
+    },
+    "cansaco": 0,
+    "observacao": "Dia tranquilo.",
+    "salvoEm": "2026-09-13T01:46:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Majoritariamente nublado",
+      "temperatura": 31,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 63,
+    "pacienteId": 5,
+    "data": "2026-09-13",
+    "dor": [
+      {
+        "valor": 2,
+        "hora": "08:53"
+      },
+      {
+        "valor": 4,
+        "hora": "15:47"
+      }
+    ],
+    "regioes": {
+      "ombro-e": 3
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 6,
+      "acordou": "mais-ou-menos",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 3,
+    "observacao": "Saí com a minha irmã.",
+    "salvoEm": "2026-09-13T18:51:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 35,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 64,
+    "pacienteId": 5,
+    "data": "2026-09-14",
+    "dor": [
+      {
+        "valor": 4,
+        "hora": "09:07"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 4,
+      "pescoco": 4,
+      "mao-e": 3
+    },
+    "humor": [
+      "Calma"
+    ],
+    "sono": {
+      "horas": 6.5,
+      "acordou": "mal",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 3,
+    "observacao": "",
+    "salvoEm": "2026-09-14T12:15:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 36,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 65,
+    "pacienteId": 5,
+    "data": "2026-09-15",
+    "dor": [
+      {
+        "valor": 5,
+        "hora": "09:49"
+      }
+    ],
+    "regioes": {
+      "lombar": 3,
+      "costas": 5,
+      "joelho-d": 4
+    },
+    "humor": [
+      "Com ansiedade"
+    ],
+    "sono": {
+      "horas": 4.5,
+      "acordou": "mal",
+      "deitou": "02:39",
+      "levantou": "07:16",
+      "acordes": 3
+    },
+    "cansaco": 4,
+    "observacao": "Cansada, mas deu pra levar.",
+    "salvoEm": "2026-09-15T12:53:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 36,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 66,
+    "pacienteId": 5,
+    "data": "2026-09-16",
+    "dor": [
+      {
+        "valor": 2,
+        "hora": "07:40"
+      },
+      {
+        "valor": 5,
+        "hora": "15:51"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 4,
+      "costas": 3,
+      "joelho-d": 4
+    },
+    "humor": [
+      "Calma"
+    ],
+    "sono": {
+      "horas": 6,
+      "acordou": "bem",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 5,
+    "observacao": "Dia corrido no trabalho.",
+    "salvoEm": "2026-09-16T18:56:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 36,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 67,
+    "pacienteId": 5,
+    "data": "2026-09-17",
+    "dor": [
+      {
+        "valor": 3,
+        "hora": "08:34"
+      },
+      {
+        "valor": 0,
+        "hora": "16:07"
+      },
+      {
+        "valor": 2,
+        "hora": "21:17"
+      }
+    ],
+    "regioes": {
+      "pescoco": 2
+    },
+    "humor": [
+      "Calma",
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 6,
+      "acordou": "mais-ou-menos",
+      "deitou": "00:57",
+      "levantou": "07:30",
+      "acordes": 0
+    },
+    "cansaco": 2,
+    "observacao": "",
+    "salvoEm": "2026-09-18T00:26:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Parcialmente nublado",
+      "temperatura": 33,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 68,
+    "pacienteId": 5,
+    "data": "2026-09-18",
+    "dor": [
+      {
+        "valor": 2,
+        "hora": "07:12"
+      }
+    ],
+    "regioes": {
+      "costas": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 7,
+      "acordou": "bem",
+      "deitou": "23:27",
+      "levantou": "06:36",
+      "acordes": 1
+    },
+    "cansaco": 1,
+    "observacao": "Consegui arrumar a casa sem dor forte.",
+    "salvoEm": "2026-09-18T10:15:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 37,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 69,
+    "pacienteId": 5,
+    "data": "2026-09-19",
+    "dor": [
+      {
+        "valor": 4,
+        "hora": "08:14"
+      }
+    ],
+    "regioes": {
+      "lombar": 2,
+      "costas": 3
+    },
+    "humor": [
+      "Não sei"
+    ],
+    "sono": {
+      "horas": 5.5,
+      "acordou": "mal",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 3,
+    "observacao": "Saí com a minha irmã.",
+    "salvoEm": "2026-09-19T11:16:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Majoritariamente nublado",
+      "temperatura": 31,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 70,
+    "pacienteId": 5,
+    "data": "2026-09-20",
+    "dor": [
+      {
+        "valor": 6,
+        "hora": "07:32"
+      },
+      {
+        "valor": 3,
+        "hora": "14:12"
+      }
+    ],
+    "regioes": {
+      "pescoco": 6,
+      "ombro-d": 4
+    },
+    "humor": [
+      "Com ansiedade"
+    ],
+    "sono": {
+      "horas": 6.5,
+      "acordou": "mal",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 5,
+    "observacao": "",
+    "salvoEm": "2026-09-20T17:21:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Parcialmente nublado",
+      "temperatura": 32,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 71,
+    "pacienteId": 5,
+    "data": "2026-09-21",
+    "dor": [
+      {
+        "valor": 6,
+        "hora": "08:26"
+      },
+      {
+        "valor": 4,
+        "hora": "13:51"
+      }
+    ],
+    "regioes": {
+      "lombar": 4
+    },
+    "humor": [
+      "Calma"
+    ],
+    "sono": {
+      "horas": 5,
+      "acordou": "mais-ou-menos",
+      "deitou": "00:55",
+      "levantou": "06:08",
+      "acordes": 2
+    },
+    "cansaco": 5,
+    "observacao": "",
+    "salvoEm": "2026-09-21T16:53:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 35,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 72,
+    "pacienteId": 5,
+    "data": "2026-09-22",
+    "dor": [
+      {
+        "valor": 7,
+        "hora": "09:12"
+      }
+    ],
+    "regioes": {
+      "costas": 7,
+      "lombar": 6,
+      "coxa-d": 5,
+      "pe-e": 6
+    },
+    "humor": [
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 4,
+      "acordou": "mais-ou-menos",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 8,
+    "observacao": "",
+    "salvoEm": "2026-09-22T12:15:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 35,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 73,
+    "pacienteId": 5,
+    "data": "2026-09-24",
+    "dor": [
+      {
+        "valor": 6,
+        "hora": "07:21"
+      },
+      {
+        "valor": 8,
+        "hora": "15:03"
+      }
+    ],
+    "regioes": {
+      "lombar": 7,
+      "costas": 8,
+      "mao-d": 7,
+      "braco-e": 5,
+      "pe-e": 6
+    },
+    "humor": [
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 4,
+      "acordou": "mal",
+      "deitou": "01:50",
+      "levantou": "06:06",
+      "acordes": 5
+    },
+    "cansaco": 7,
+    "observacao": "Não consegui ir ao trabalho.",
+    "salvoEm": "2026-09-24T18:12:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 34,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 74,
+    "pacienteId": 5,
+    "data": "2026-09-25",
+    "dor": [
+      {
+        "valor": 2,
+        "hora": "08:48"
+      }
+    ],
+    "regioes": {
+      "pescoco": 1,
+      "mao-d": 1
+    },
+    "humor": [
+      "Calma"
+    ],
+    "sono": {
+      "horas": 6.5,
+      "acordou": "bem",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 3,
+    "observacao": "Caminhada leve de 20 minutos.",
+    "salvoEm": "2026-09-25T11:51:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 35,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 75,
+    "pacienteId": 5,
+    "data": "2026-09-26",
+    "dor": [
+      {
+        "valor": 1,
+        "hora": "07:56"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 1,
+      "lombar": 1
+    },
+    "humor": [
+      "Calma"
+    ],
+    "sono": {
+      "horas": 8.5,
+      "acordou": "bem",
+      "deitou": "22:08",
+      "levantou": "07:00",
+      "acordes": 2
+    },
+    "cansaco": 0,
+    "observacao": "Saí com a minha irmã.",
+    "salvoEm": "2026-09-26T11:02:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Parcialmente nublado",
+      "temperatura": 34,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 76,
+    "pacienteId": 5,
+    "data": "2026-09-27",
+    "dor": [
+      {
+        "valor": 2,
+        "hora": "08:55"
+      },
+      {
+        "valor": 3,
+        "hora": "16:55"
+      }
+    ],
+    "regioes": {
+      "costas": 1,
+      "braco-e": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 5.5,
+      "acordou": "mais-ou-menos",
+      "deitou": "01:00",
+      "levantou": "06:41",
+      "acordes": 2
+    },
+    "cansaco": 3,
+    "observacao": "",
+    "salvoEm": "2026-09-27T19:57:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 37,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 77,
+    "pacienteId": 5,
+    "data": "2026-09-28",
+    "dor": [
+      {
+        "valor": 3,
+        "hora": "08:43"
+      }
+    ],
+    "regioes": {
+      "costas": 1,
+      "ombro-d": 3,
+      "mao-e": 1
+    },
+    "humor": [
+      "Calma"
+    ],
+    "sono": {
+      "horas": 7.5,
+      "acordou": "mais-ou-menos",
+      "deitou": "22:47",
+      "levantou": "06:21",
+      "acordes": 0
+    },
+    "cansaco": 1,
+    "observacao": "",
+    "salvoEm": "2026-09-28T11:46:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Parcialmente nublado",
+      "temperatura": 33,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 78,
+    "pacienteId": 5,
+    "data": "2026-09-29",
+    "dor": [
+      {
+        "valor": 4,
+        "hora": "07:11"
+      }
+    ],
+    "regioes": {
+      "lombar": 4
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 5,
+      "acordou": "mais-ou-menos",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 3,
+    "observacao": "Hidroginástica, me senti bem depois.",
+    "salvoEm": "2026-09-29T10:14:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 33,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 79,
+    "pacienteId": 5,
+    "data": "2026-09-30",
+    "dor": [
+      {
+        "valor": 5,
+        "hora": "09:08"
+      },
+      {
+        "valor": 4,
+        "hora": "16:10"
+      }
+    ],
+    "regioes": {
+      "lombar": 3,
+      "ombro-d": 5
+    },
+    "humor": [
+      "Calma"
+    ],
+    "sono": {
+      "horas": 7,
+      "acordou": "bem",
+      "deitou": "23:47",
+      "levantou": "06:48",
+      "acordes": 2
+    },
+    "cansaco": 4,
+    "observacao": "",
+    "salvoEm": "2026-09-30T19:13:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Pancadas de chuva",
+      "temperatura": 28,
+      "tipo": "chuva"
+    }
+  },
+  {
+    "id": 80,
+    "pacienteId": 5,
+    "data": "2026-10-01",
+    "dor": [
+      {
+        "valor": 3,
+        "hora": "07:53"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 3,
+      "pescoco": 2,
+      "pe-e": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 6,
+      "acordou": "mais-ou-menos",
+      "deitou": "23:44",
+      "levantou": "06:13",
+      "acordes": 0
+    },
+    "cansaco": 2,
+    "observacao": "Saí com a minha irmã.",
+    "salvoEm": "2026-10-01T10:55:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 34,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 81,
+    "pacienteId": 5,
+    "data": "2026-10-02",
+    "dor": [
+      {
+        "valor": 4,
+        "hora": "07:43"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 4,
+      "pescoco": 4
+    },
+    "humor": [
+      "Calma",
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 6,
+      "acordou": "mal",
+      "deitou": "00:26",
+      "levantou": "06:44",
+      "acordes": 0
+    },
+    "cansaco": 3,
+    "observacao": "",
+    "salvoEm": "2026-10-02T10:45:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Parcialmente nublado",
+      "temperatura": 32,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 82,
+    "pacienteId": 5,
+    "data": "2026-10-03",
+    "dor": [
+      {
+        "valor": 1,
+        "hora": "08:32"
+      },
+      {
+        "valor": 2,
+        "hora": "16:33"
+      }
+    ],
+    "regioes": {
+      "pescoco": 1,
+      "pe-e": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 8,
+      "acordou": "bem",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 0,
+    "observacao": "Dormi bem, fez diferença.",
+    "salvoEm": "2026-10-03T19:39:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 35,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 83,
+    "pacienteId": 5,
+    "data": "2026-10-04",
+    "dor": [
+      {
+        "valor": 0,
+        "hora": "07:02"
+      },
+      {
+        "valor": 1,
+        "hora": "16:35"
+      }
+    ],
+    "regioes": {
+      "pescoco": 1
+    },
+    "humor": [
+      "Calma"
+    ],
+    "sono": {
+      "horas": 8.5,
+      "acordou": "bem",
+      "deitou": "21:20",
+      "levantou": "06:22",
+      "acordes": 2
+    },
+    "cansaco": 0,
+    "observacao": "",
+    "salvoEm": "2026-10-04T19:42:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 34,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 84,
+    "pacienteId": 5,
+    "data": "2026-10-05",
+    "dor": [
+      {
+        "valor": 1,
+        "hora": "07:04"
+      },
+      {
+        "valor": 2,
+        "hora": "16:29"
+      }
+    ],
+    "regioes": {
+      "costas": 1,
+      "pescoco": 1,
+      "quadril": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 6.5,
+      "acordou": "bem",
+      "deitou": "00:04",
+      "levantou": "07:05",
+      "acordes": 2
+    },
+    "cansaco": 1,
+    "observacao": "",
+    "salvoEm": "2026-10-05T19:38:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Parcialmente nublado",
+      "temperatura": 33,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 85,
+    "pacienteId": 5,
+    "data": "2026-10-06",
+    "dor": [
+      {
+        "valor": 3,
+        "hora": "07:48"
+      },
+      {
+        "valor": 0,
+        "hora": "15:51"
+      }
+    ],
+    "regioes": {
+      "pescoco": 3,
+      "quadril": 1
+    },
+    "humor": [
+      "Não sei"
+    ],
+    "sono": {
+      "horas": 5.5,
+      "acordou": "mal",
+      "deitou": "01:11",
+      "levantou": "07:19",
+      "acordes": 4
+    },
+    "cansaco": 3,
+    "observacao": "Hidroginástica, me senti bem depois.",
+    "salvoEm": "2026-10-06T18:56:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Majoritariamente nublado",
+      "temperatura": 30,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 86,
+    "pacienteId": 5,
+    "data": "2026-10-07",
+    "dor": [
+      {
+        "valor": 6,
+        "hora": "07:23"
+      }
+    ],
+    "regioes": {
+      "lombar": 4,
+      "quadril": 3
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 4.5,
+      "acordou": "mal",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 7,
+    "observacao": "Fiz alongamento à noite.",
+    "salvoEm": "2026-10-07T10:29:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 36,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 87,
+    "pacienteId": 5,
+    "data": "2026-10-09",
+    "dor": [
+      {
+        "valor": 5,
+        "hora": "07:09"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 3
+    },
+    "humor": [
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 7.5,
+      "acordou": "bem",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 3,
+    "observacao": "Choveu o dia inteiro.",
+    "salvoEm": "2026-10-09T10:10:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Temporal",
+      "temperatura": 25,
+      "tipo": "chuva"
+    }
+  },
+  {
+    "id": 88,
+    "pacienteId": 5,
+    "data": "2026-10-10",
+    "dor": [
+      {
+        "valor": 3,
+        "hora": "07:36"
+      },
+      {
+        "valor": 1,
+        "hora": "13:02"
+      }
+    ],
+    "regioes": {
+      "ombro-e": 1,
+      "pescoco": 3,
+      "quadril": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 7,
+      "acordou": "bem",
+      "deitou": "23:47",
+      "levantou": "07:24",
+      "acordes": 2
+    },
+    "cansaco": 1,
+    "observacao": "",
+    "salvoEm": "2026-10-10T16:03:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 35,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 89,
+    "pacienteId": 5,
+    "data": "2026-10-11",
+    "dor": [
+      {
+        "valor": 6,
+        "hora": "09:15"
+      }
+    ],
+    "regioes": {
+      "lombar": 5
+    },
+    "humor": [
+      "Calma"
+    ],
+    "sono": {
+      "horas": 6,
+      "acordou": "bem",
+      "deitou": "01:16",
+      "levantou": "07:17",
+      "acordes": 0
+    },
+    "cansaco": 6,
+    "observacao": "Dia corrido no trabalho.",
+    "salvoEm": "2026-10-11T12:22:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Majoritariamente nublado",
+      "temperatura": 33,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 90,
+    "pacienteId": 5,
+    "data": "2026-10-12",
+    "dor": [
+      {
+        "valor": 6,
+        "hora": "09:27"
+      }
+    ],
+    "regioes": {
+      "lombar": 6,
+      "costas": 6
+    },
+    "humor": [
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 4.5,
+      "acordou": "mal",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 4,
+    "observacao": "",
+    "salvoEm": "2026-10-12T12:29:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 36,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 91,
+    "pacienteId": 5,
+    "data": "2026-10-13",
+    "dor": [
+      {
+        "valor": 6,
+        "hora": "09:30"
+      },
+      {
+        "valor": 4,
+        "hora": "13:08"
+      },
+      {
+        "valor": 7,
+        "hora": "20:41"
+      }
+    ],
+    "regioes": {
+      "costas": 6,
+      "ombro-d": 5,
+      "pescoco": 7,
+      "joelho-d": 5,
+      "braco-e": 6,
+      "mao-e": 5
+    },
+    "humor": [
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 4.5,
+      "acordou": "mal",
+      "deitou": "01:37",
+      "levantou": "06:18",
+      "acordes": 2
+    },
+    "cansaco": 5,
+    "observacao": "Crise forte à tarde.",
+    "salvoEm": "2026-10-13T23:48:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 36,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 92,
+    "pacienteId": 5,
+    "data": "2026-10-14",
+    "dor": [
+      {
+        "valor": 7,
+        "hora": "09:35"
+      },
+      {
+        "valor": 4,
+        "hora": "16:36"
+      }
+    ],
+    "regioes": {
+      "ombro-e": 7,
+      "lombar": 7,
+      "joelho-e": 4
+    },
+    "humor": [
+      "Com ansiedade",
+      "Com cansaço"
+    ],
+    "sono": null,
+    "cansaco": 7,
+    "observacao": "Acordei travada, demorei pra sair da cama.",
+    "salvoEm": "2026-10-14T19:40:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 33,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 93,
+    "pacienteId": 5,
+    "data": "2026-10-15",
+    "dor": [
+      {
+        "valor": 6,
+        "hora": "07:38"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 4
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 4.5,
+      "acordou": "mais-ou-menos",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 6,
+    "observacao": "",
+    "salvoEm": "2026-10-15T10:40:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 35,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 94,
+    "pacienteId": 5,
+    "data": "2026-10-17",
+    "dor": [
+      {
+        "valor": 1,
+        "hora": "07:04"
+      },
+      {
+        "valor": 3,
+        "hora": "14:54"
+      }
+    ],
+    "regioes": {
+      "lombar": 1,
+      "costas": 2,
+      "coxa-d": 1
+    },
+    "humor": [
+      "Bem",
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 6,
+      "acordou": "mal",
+      "deitou": "00:08",
+      "levantou": "06:14",
+      "acordes": 0
+    },
+    "cansaco": 3,
+    "observacao": "Hidroginástica, me senti bem depois.",
+    "salvoEm": "2026-10-17T17:57:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Majoritariamente nublado",
+      "temperatura": 33,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 95,
+    "pacienteId": 5,
+    "data": "2026-10-18",
+    "dor": [
+      {
+        "valor": 2,
+        "hora": "09:06"
+      }
+    ],
+    "regioes": {
+      "pescoco": 1,
+      "costas": 2,
+      "joelho-d": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 7.5,
+      "acordou": "mais-ou-menos",
+      "deitou": "23:44",
+      "levantou": "07:24",
+      "acordes": 1
+    },
+    "cansaco": 0,
+    "observacao": "",
+    "salvoEm": "2026-10-18T12:07:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Majoritariamente nublado",
+      "temperatura": 32,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 96,
+    "pacienteId": 5,
+    "data": "2026-10-19",
+    "dor": [
+      {
+        "valor": 5,
+        "hora": "08:17"
+      },
+      {
+        "valor": 4,
+        "hora": "14:50"
+      },
+      {
+        "valor": 4,
+        "hora": "22:47"
+      }
+    ],
+    "regioes": {
+      "lombar": 4
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 4.5,
+      "acordou": "mal",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 4,
+    "observacao": "Fiz alongamento à noite.",
+    "salvoEm": "2026-10-20T01:53:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 34,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 97,
+    "pacienteId": 5,
+    "data": "2026-10-20",
+    "dor": [
+      {
+        "valor": 2,
+        "hora": "09:37"
+      },
+      {
+        "valor": 3,
+        "hora": "14:19"
+      }
+    ],
+    "regioes": {
+      "costas": 2,
+      "joelho-d": 1
+    },
+    "humor": [
+      "Calma"
+    ],
+    "sono": {
+      "horas": 6,
+      "acordou": "mais-ou-menos",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 2,
+    "observacao": "",
+    "salvoEm": "2026-10-20T17:20:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 35,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 98,
+    "pacienteId": 5,
+    "data": "2026-10-21",
+    "dor": [
+      {
+        "valor": 2,
+        "hora": "09:14"
+      },
+      {
+        "valor": 4,
+        "hora": "13:22"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 4
+    },
+    "humor": [
+      "Bem",
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 5.5,
+      "acordou": "bem",
+      "deitou": "00:38",
+      "levantou": "06:33",
+      "acordes": 2
+    },
+    "cansaco": 4,
+    "observacao": "",
+    "salvoEm": "2026-10-21T16:27:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 35,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 99,
+    "pacienteId": 5,
+    "data": "2026-10-22",
+    "dor": [
+      {
+        "valor": 4,
+        "hora": "09:33"
+      },
+      {
+        "valor": 3,
+        "hora": "13:45"
+      }
+    ],
+    "regioes": {
+      "pescoco": 3
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 4.5,
+      "acordou": "mal",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": null,
+    "observacao": "",
+    "salvoEm": "2026-10-22T16:49:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 35,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 100,
+    "pacienteId": 5,
+    "data": "2026-10-23",
+    "dor": [
+      {
+        "valor": 4,
+        "hora": "07:00"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 3,
+      "quadril": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 6.5,
+      "acordou": "mal",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 3,
+    "observacao": "",
+    "salvoEm": "2026-10-23T10:02:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Majoritariamente nublado",
+      "temperatura": 31,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 101,
+    "pacienteId": 5,
+    "data": "2026-10-24",
+    "dor": [
+      {
+        "valor": 4,
+        "hora": "09:50"
+      }
+    ],
+    "regioes": {
+      "costas": 4,
+      "pescoco": 4,
+      "coxa-e": 2
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 6.5,
+      "acordou": "bem",
+      "deitou": "23:37",
+      "levantou": "06:39",
+      "acordes": 1
+    },
+    "cansaco": 4,
+    "observacao": "",
+    "salvoEm": "2026-10-24T12:59:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 33,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 102,
+    "pacienteId": 5,
+    "data": "2026-10-25",
+    "dor": [
+      {
+        "valor": 1,
+        "hora": "09:40"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 1,
+      "pe-e": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 9,
+      "acordou": "mais-ou-menos",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 0,
+    "observacao": "Hidroginástica, me senti bem depois.",
+    "salvoEm": "2026-10-25T12:48:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 36,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 103,
+    "pacienteId": 5,
+    "data": "2026-10-26",
+    "dor": [
+      {
+        "valor": 2,
+        "hora": "07:16"
+      },
+      {
+        "valor": 1,
+        "hora": "13:53"
+      }
+    ],
+    "regioes": {
+      "lombar": 1,
+      "costas": 1,
+      "cabeca": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 8,
+      "acordou": "bem",
+      "deitou": "22:32",
+      "levantou": "06:58",
+      "acordes": 0
+    },
+    "cansaco": 0,
+    "observacao": "Consegui arrumar a casa sem dor forte.",
+    "salvoEm": "2026-10-26T16:56:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Majoritariamente nublado",
+      "temperatura": 31,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 104,
+    "pacienteId": 5,
+    "data": "2026-10-27",
+    "dor": [
+      {
+        "valor": 0,
+        "hora": "09:37"
+      },
+      {
+        "valor": 1,
+        "hora": "13:49"
+      }
+    ],
+    "regioes": {
+      "lombar": 1,
+      "mao-d": 1
+    },
+    "humor": [],
+    "sono": {
+      "horas": 8,
+      "acordou": "bem",
+      "deitou": "22:50",
+      "levantou": "07:02",
+      "acordes": 2
+    },
+    "cansaco": 0,
+    "observacao": "",
+    "salvoEm": "2026-10-27T16:50:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 34,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 105,
+    "pacienteId": 5,
+    "data": "2026-10-29",
+    "dor": [
+      {
+        "valor": 1,
+        "hora": "09:10"
+      },
+      {
+        "valor": 4,
+        "hora": "16:38"
+      }
+    ],
+    "regioes": {
+      "lombar": 4,
+      "ombro-d": 3,
+      "joelho-e": 2
+    },
+    "humor": [
+      "Não sei"
+    ],
+    "sono": null,
+    "cansaco": 3,
+    "observacao": "",
+    "salvoEm": "2026-10-29T19:45:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Parcialmente nublado",
+      "temperatura": 31,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 106,
+    "pacienteId": 5,
+    "data": "2026-10-30",
+    "dor": [
+      {
+        "valor": 6,
+        "hora": "07:39"
+      },
+      {
+        "valor": 7,
+        "hora": "13:56"
+      }
+    ],
+    "regioes": {
+      "lombar": 7,
+      "ombro-d": 5,
+      "pescoco": 7,
+      "braco-e": 6
+    },
+    "humor": [
+      "Com irritação",
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 4.5,
+      "acordou": "mais-ou-menos",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 6,
+    "observacao": "Crise forte à tarde.",
+    "salvoEm": "2026-10-30T17:04:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Majoritariamente nublado",
+      "temperatura": 31,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 107,
+    "pacienteId": 5,
+    "data": "2026-11-01",
+    "dor": [
+      {
+        "valor": 6,
+        "hora": "09:54"
+      },
+      {
+        "valor": 3,
+        "hora": "15:46"
+      },
+      {
+        "valor": 3,
+        "hora": "20:54"
+      }
+    ],
+    "regioes": {
+      "costas": 4
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 5.5,
+      "acordou": "mal",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 5,
+    "observacao": "",
+    "salvoEm": "2026-11-01T23:56:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Parcialmente nublado",
+      "temperatura": 32,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 108,
+    "pacienteId": 5,
+    "data": "2026-11-02",
+    "dor": [
+      {
+        "valor": 7,
+        "hora": "09:07"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 7,
+      "costas": 6,
+      "pe-e": 4,
+      "braco-e": 4,
+      "joelho-d": 6
+    },
+    "humor": [
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 4.5,
+      "acordou": "mal",
+      "deitou": "01:43",
+      "levantou": "06:30",
+      "acordes": 4
+    },
+    "cansaco": 6,
+    "observacao": "Dormi mal, acordei várias vezes.",
+    "salvoEm": "2026-11-02T12:09:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 35,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 109,
+    "pacienteId": 5,
+    "data": "2026-11-03",
+    "dor": [
+      {
+        "valor": 8,
+        "hora": "07:27"
+      }
+    ],
+    "regioes": {
+      "lombar": 7,
+      "costas": 7,
+      "ombro-e": 7,
+      "quadril": 5,
+      "mao-d": 6
+    },
+    "humor": [
+      "Com irritação",
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 5,
+      "acordou": "mais-ou-menos",
+      "deitou": "02:00",
+      "levantou": "07:03",
+      "acordes": 5
+    },
+    "cansaco": 8,
+    "observacao": "Muita rigidez de manhã.",
+    "salvoEm": "2026-11-03T10:35:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Chuva fraca",
+      "temperatura": 27,
+      "tipo": "chuva"
+    }
+  },
+  {
+    "id": 110,
+    "pacienteId": 5,
+    "data": "2026-11-04",
+    "dor": [
+      {
+        "valor": 4,
+        "hora": "07:05"
+      }
+    ],
+    "regioes": {
+      "lombar": 2,
+      "costas": 3
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 5,
+      "acordou": "mais-ou-menos",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 5,
+    "observacao": "",
+    "salvoEm": "2026-11-04T10:11:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Majoritariamente nublado",
+      "temperatura": 32,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 111,
+    "pacienteId": 5,
+    "data": "2026-11-05",
+    "dor": [
+      {
+        "valor": 4,
+        "hora": "09:07"
+      }
+    ],
+    "regioes": {
+      "costas": 4,
+      "lombar": 2,
+      "joelho-e": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 7,
+      "acordou": "bem",
+      "deitou": "00:05",
+      "levantou": "07:08",
+      "acordes": 0
+    },
+    "cansaco": 3,
+    "observacao": "Mudou o tempo e o corpo sentiu.",
+    "salvoEm": "2026-11-05T12:14:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Temporal",
+      "temperatura": 27,
+      "tipo": "chuva"
+    }
+  },
+  {
+    "id": 112,
+    "pacienteId": 5,
+    "data": "2026-11-06",
+    "dor": [
+      {
+        "valor": 3,
+        "hora": "07:04"
+      }
+    ],
+    "regioes": {
+      "costas": 2
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 8,
+      "acordou": "mais-ou-menos",
+      "deitou": "22:20",
+      "levantou": "06:33",
+      "acordes": 0
+    },
+    "cansaco": 1,
+    "observacao": "Choveu o dia inteiro.",
+    "salvoEm": "2026-11-06T10:06:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Temporal",
+      "temperatura": 27,
+      "tipo": "chuva"
+    }
+  },
+  {
+    "id": 113,
+    "pacienteId": 5,
+    "data": "2026-11-07",
+    "dor": [
+      {
+        "valor": 4,
+        "hora": "08:36"
+      }
+    ],
+    "regioes": {
+      "pescoco": 4,
+      "pe-e": 3
+    },
+    "humor": [
+      "Calma",
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 5.5,
+      "acordou": "mal",
+      "deitou": "01:22",
+      "levantou": "07:17",
+      "acordes": 4
+    },
+    "cansaco": 4,
+    "observacao": "Hidroginástica, me senti bem depois.",
+    "salvoEm": "2026-11-07T11:40:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 34,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 114,
+    "pacienteId": 5,
+    "data": "2026-11-08",
+    "dor": [
+      {
+        "valor": 2,
+        "hora": "07:12"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 1,
+      "pescoco": 2,
+      "joelho-d": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 8,
+      "acordou": "bem",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 1,
+    "observacao": "",
+    "salvoEm": "2026-11-08T10:16:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Parcialmente nublado",
+      "temperatura": 33,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 115,
+    "pacienteId": 5,
+    "data": "2026-11-09",
+    "dor": [
+      {
+        "valor": 3,
+        "hora": "07:41"
+      },
+      {
+        "valor": 0,
+        "hora": "13:40"
+      }
+    ],
+    "regioes": {
+      "lombar": 2,
+      "pe-e": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 8,
+      "acordou": "bem",
+      "deitou": "21:59",
+      "levantou": "06:21",
+      "acordes": 1
+    },
+    "cansaco": 2,
+    "observacao": "Dormi bem, fez diferença.",
+    "salvoEm": "2026-11-09T16:48:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Parcialmente nublado",
+      "temperatura": 32,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 116,
+    "pacienteId": 5,
+    "data": "2026-11-10",
+    "dor": [
+      {
+        "valor": 2,
+        "hora": "07:20"
+      }
+    ],
+    "regioes": {
+      "ombro-e": 2,
+      "joelho-d": 1
+    },
+    "humor": [
+      "Bem",
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 7.5,
+      "acordou": "mais-ou-menos",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 2,
+    "observacao": "Dia tranquilo.",
+    "salvoEm": "2026-11-10T10:29:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 34,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 117,
+    "pacienteId": 5,
+    "data": "2026-11-11",
+    "dor": [
+      {
+        "valor": 3,
+        "hora": "08:15"
+      },
+      {
+        "valor": 4,
+        "hora": "15:00"
+      },
+      {
+        "valor": 2,
+        "hora": "20:24"
+      }
+    ],
+    "regioes": {
+      "lombar": 4,
+      "pe-d": 2
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 7.5,
+      "acordou": "bem",
+      "deitou": "23:14",
+      "levantou": "06:53",
+      "acordes": 1
+    },
+    "cansaco": 2,
+    "observacao": "Choveu o dia inteiro.",
+    "salvoEm": "2026-11-11T23:32:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Chuva fraca",
+      "temperatura": 27,
+      "tipo": "chuva"
+    }
+  },
+  {
+    "id": 118,
+    "pacienteId": 5,
+    "data": "2026-11-12",
+    "dor": [
+      {
+        "valor": 0,
+        "hora": "09:31"
+      },
+      {
+        "valor": 3,
+        "hora": "13:32"
+      },
+      {
+        "valor": 2,
+        "hora": "21:53"
+      }
+    ],
+    "regioes": {
+      "lombar": 2,
+      "ombro-e": 2,
+      "pe-e": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 7.5,
+      "acordou": "bem",
+      "deitou": "23:24",
+      "levantou": "06:56",
+      "acordes": 1
+    },
+    "cansaco": 2,
+    "observacao": "Hidroginástica, me senti bem depois.",
+    "salvoEm": "2026-11-13T01:01:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Parcialmente nublado",
+      "temperatura": 33,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 119,
+    "pacienteId": 5,
+    "data": "2026-11-13",
+    "dor": [
+      {
+        "valor": 7,
+        "hora": "09:59"
+      }
+    ],
+    "regioes": {
+      "ombro-e": 6,
+      "pescoco": 5,
+      "lombar": 5,
+      "costas": 7,
+      "quadril": 5,
+      "braco-e": 5
+    },
+    "humor": [
+      "Com ansiedade"
+    ],
+    "sono": {
+      "horas": 4.5,
+      "acordou": "mal",
+      "deitou": "02:05",
+      "levantou": "07:15",
+      "acordes": 3
+    },
+    "cansaco": 6,
+    "observacao": "Crise forte à tarde.",
+    "salvoEm": "2026-11-13T13:01:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Temporal",
+      "temperatura": 25,
+      "tipo": "chuva"
+    }
+  },
+  {
+    "id": 120,
+    "pacienteId": 5,
+    "data": "2026-11-14",
+    "dor": [
+      {
+        "valor": 2,
+        "hora": "07:47"
+      },
+      {
+        "valor": 5,
+        "hora": "14:51"
+      }
+    ],
+    "regioes": {
+      "pescoco": 4,
+      "braco-d": 3
+    },
+    "humor": [
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 8,
+      "acordou": "bem",
+      "deitou": "21:43",
+      "levantou": "06:20",
+      "acordes": 0
+    },
+    "cansaco": null,
+    "observacao": "Mudou o tempo e o corpo sentiu.",
+    "salvoEm": "2026-11-14T17:52:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Temporal",
+      "temperatura": 24,
+      "tipo": "chuva"
+    }
+  },
+  {
+    "id": 121,
+    "pacienteId": 5,
+    "data": "2026-11-15",
+    "dor": [
+      {
+        "valor": 1,
+        "hora": "09:37"
+      }
+    ],
+    "regioes": {
+      "lombar": 1,
+      "pe-e": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 9,
+      "acordou": "bem",
+      "deitou": "21:25",
+      "levantou": "07:03",
+      "acordes": 2
+    },
+    "cansaco": null,
+    "observacao": "",
+    "salvoEm": "2026-11-15T12:40:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 34,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 122,
+    "pacienteId": 5,
+    "data": "2026-11-17",
+    "dor": [
+      {
+        "valor": 5,
+        "hora": "08:11"
+      },
+      {
+        "valor": 3,
+        "hora": "14:47"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 5
+    },
+    "humor": [
+      "Com ansiedade"
+    ],
+    "sono": {
+      "horas": 5,
+      "acordou": "mais-ou-menos",
+      "deitou": "02:02",
+      "levantou": "07:21",
+      "acordes": 3
+    },
+    "cansaco": 6,
+    "observacao": "Dia corrido no trabalho.",
+    "salvoEm": "2026-11-17T17:53:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Parcialmente nublado",
+      "temperatura": 33,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 123,
+    "pacienteId": 5,
+    "data": "2026-11-18",
+    "dor": [
+      {
+        "valor": 2,
+        "hora": "09:12"
+      },
+      {
+        "valor": 3,
+        "hora": "14:19"
+      }
+    ],
+    "regioes": {
+      "costas": 2,
+      "ombro-d": 1,
+      "coxa-e": 1
+    },
+    "humor": [
+      "Calma"
+    ],
+    "sono": {
+      "horas": 7.5,
+      "acordou": "mais-ou-menos",
+      "deitou": "21:53",
+      "levantou": "06:02",
+      "acordes": 1
+    },
+    "cansaco": 1,
+    "observacao": "",
+    "salvoEm": "2026-11-18T17:23:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 35,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 124,
+    "pacienteId": 5,
+    "data": "2026-11-19",
+    "dor": [
+      {
+        "valor": 2,
+        "hora": "08:34"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 1,
+      "joelho-d": 1
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 8,
+      "acordou": "bem",
+      "deitou": "22:56",
+      "levantou": "07:25",
+      "acordes": 1
+    },
+    "cansaco": 0,
+    "observacao": "Dormi bem, fez diferença.",
+    "salvoEm": "2026-11-19T11:38:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Ensolarado",
+      "temperatura": 35,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 125,
+    "pacienteId": 5,
+    "data": "2026-11-20",
+    "dor": [
+      {
+        "valor": 2,
+        "hora": "08:57"
+      },
+      {
+        "valor": 3,
+        "hora": "15:39"
+      }
+    ],
+    "regioes": {
+      "lombar": 3
+    },
+    "humor": [
+      "Não sei"
+    ],
+    "sono": null,
+    "cansaco": 3,
+    "observacao": "Caminhada leve de 20 minutos.",
+    "salvoEm": "2026-11-20T18:47:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 36,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 126,
+    "pacienteId": 5,
+    "data": "2026-11-21",
+    "dor": [
+      {
+        "valor": 4,
+        "hora": "07:40"
+      }
+    ],
+    "regioes": {
+      "lombar": 4
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 6.5,
+      "acordou": "mal",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 3,
+    "observacao": "",
+    "salvoEm": "2026-11-21T10:41:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Majoritariamente nublado",
+      "temperatura": 30,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 127,
+    "pacienteId": 5,
+    "data": "2026-11-22",
+    "dor": [
+      {
+        "valor": 1,
+        "hora": "09:25"
+      },
+      {
+        "valor": 3,
+        "hora": "13:44"
+      }
+    ],
+    "regioes": {
+      "lombar": 2,
+      "pescoco": 2,
+      "quadril": 2
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 7,
+      "acordou": "mais-ou-menos",
+      "deitou": "23:08",
+      "levantou": "06:15",
+      "acordes": 2
+    },
+    "cansaco": 3,
+    "observacao": "",
+    "salvoEm": "2026-11-22T16:47:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 34,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 128,
+    "pacienteId": 5,
+    "data": "2026-11-23",
+    "dor": [
+      {
+        "valor": 5,
+        "hora": "09:00"
+      }
+    ],
+    "regioes": {
+      "costas": 4
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 6,
+      "acordou": "mal",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 5,
+    "observacao": "Fiz alongamento à noite.",
+    "salvoEm": "2026-11-23T12:07:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 37,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 129,
+    "pacienteId": 5,
+    "data": "2026-11-24",
+    "dor": [
+      {
+        "valor": 4,
+        "hora": "07:33"
+      },
+      {
+        "valor": 7,
+        "hora": "16:31"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 6,
+      "pescoco": 5,
+      "costas": 5,
+      "joelho-d": 6,
+      "joelho-e": 6
+    },
+    "humor": [
+      "Triste"
+    ],
+    "sono": {
+      "horas": 5.5,
+      "acordou": "mal",
+      "deitou": "00:52",
+      "levantou": "06:42",
+      "acordes": 2
+    },
+    "cansaco": 6,
+    "observacao": "Acordei travada, demorei pra sair da cama.",
+    "salvoEm": "2026-11-24T19:32:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Majoritariamente nublado",
+      "temperatura": 33,
+      "tipo": "nuvem"
+    }
+  },
+  {
+    "id": 130,
+    "pacienteId": 5,
+    "data": "2026-11-25",
+    "dor": [
+      {
+        "valor": 9,
+        "hora": "08:18"
+      }
+    ],
+    "regioes": {
+      "lombar": 9,
+      "costas": 9,
+      "pescoco": 7,
+      "joelho-e": 8,
+      "quadril": 8,
+      "pe-d": 6
+    },
+    "humor": [
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 5,
+      "acordou": "mais-ou-menos",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 7,
+    "observacao": "Choveu o dia inteiro.",
+    "salvoEm": "2026-11-25T11:19:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Pancadas de chuva",
+      "temperatura": 25,
+      "tipo": "chuva"
+    }
+  },
+  {
+    "id": 131,
+    "pacienteId": 5,
+    "data": "2026-11-26",
+    "dor": [
+      {
+        "valor": 8,
+        "hora": "09:33"
+      }
+    ],
+    "regioes": {
+      "ombro-d": 6,
+      "pescoco": 8,
+      "quadril": 6
+    },
+    "humor": [
+      "Com ansiedade"
+    ],
+    "sono": {
+      "horas": 4,
+      "acordou": "mais-ou-menos",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 6,
+    "observacao": "Muita rigidez de manhã.",
+    "salvoEm": "2026-11-26T12:38:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Céu limpo",
+      "temperatura": 35,
+      "tipo": "sol"
+    }
+  },
+  {
+    "id": 132,
+    "pacienteId": 5,
+    "data": "2026-11-27",
+    "dor": [
+      {
+        "valor": 4,
+        "hora": "07:39"
+      },
+      {
+        "valor": 7,
+        "hora": "13:25"
+      }
+    ],
+    "regioes": {
+      "lombar": 5,
+      "costas": 7,
+      "pescoco": 6,
+      "ombro-d": 5,
+      "cabeca": 6,
+      "coxa-e": 6,
+      "braco-e": 6
+    },
+    "humor": [
+      "Com irritação",
+      "Com cansaço"
+    ],
+    "sono": {
+      "horas": 5,
+      "acordou": "mal",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 7,
+    "observacao": "",
+    "salvoEm": "2026-11-27T16:26:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Chuva fraca",
+      "temperatura": 28,
+      "tipo": "chuva"
+    }
+  },
+  {
+    "id": 133,
+    "pacienteId": 5,
+    "data": "2026-11-28",
+    "dor": [
+      {
+        "valor": 4,
+        "hora": "09:35"
+      }
+    ],
+    "regioes": {
+      "lombar": 3,
+      "costas": 3
+    },
+    "humor": [
+      "Calma"
+    ],
+    "sono": {
+      "horas": 8,
+      "acordou": "bem",
+      "deitou": "22:03",
+      "levantou": "06:16",
+      "acordes": 2
+    },
+    "cansaco": 3,
+    "observacao": "Hidroginástica, me senti bem depois.",
+    "salvoEm": "2026-11-28T12:41:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Pancadas de chuva",
+      "temperatura": 27,
+      "tipo": "chuva"
+    }
+  },
+  {
+    "id": 134,
+    "pacienteId": 5,
+    "data": "2026-11-29",
+    "dor": [
+      {
+        "valor": 4,
+        "hora": "09:01"
+      }
+    ],
+    "regioes": {
+      "costas": 2
+    },
+    "humor": [
+      "Bem"
+    ],
+    "sono": {
+      "horas": 6.5,
+      "acordou": "bem",
+      "deitou": null,
+      "levantou": null,
+      "acordes": null
+    },
+    "cansaco": 2,
+    "observacao": "Choveu o dia inteiro.",
+    "salvoEm": "2026-11-29T12:10:00.000Z",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Pancadas de chuva",
+      "temperatura": 25,
+      "tipo": "chuva"
+    }
+  },
+  {
+    "id": 135,
+    "pacienteId": 5,
+    "data": "2026-11-30",
+    "dor": [
+      {
+        "valor": 8,
+        "hora": "15:26"
+      }
+    ],
+    "regioes": {
+      "quadril": 7,
+      "pe-d": 2,
+      "peito": 5
+    },
+    "humor": [
+      "Com cansaço",
+      "Com ansiedade",
+      "Com irritação"
+    ],
+    "sono": {
+      "horas": 6,
+      "acordou": "mais-ou-menos",
+      "deitou": "21:00",
+      "levantou": "05:00",
+      "acordes": 0
+    },
+    "cansaco": 7,
+    "observacao": "Trabalho muito",
+    "clima": {
+      "cidade": "Floriano",
+      "condicao": "Majoritariamente nublado",
+      "temperatura": 32,
+      "tipo": "nuvem"
+    },
+    "salvoEm": "2026-11-30T18:38:12.303Z"
   }
 ]

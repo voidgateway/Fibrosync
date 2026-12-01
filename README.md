@@ -25,7 +25,7 @@
 ```bash
 pnpm install
 pnpm dev
-pnpm test   # smoke test, o mesmo que o CI roda em cada PR
+pnpm test   # smoke test e testes da API, os mesmos que o CI roda em cada PR
 ```
 
 Acesse `http://localhost:3000`. Detalhes em [Configuração do ambiente](docs/development/setup.md).
@@ -68,7 +68,7 @@ D Fibrosync/
 │   │   ├── F overview.md                  # mapa das decisões de arquitetura (ADRs)
 │   │   └── F template.md                  # modelo para novos ADRs
 │   ├── D design/
-│   │   ├── D assets/
+│   │   ├── D assets/                      # marca em PNG e SVG (logo, nome e símbolo, claro e escuro)
 │   │   │   ├── P legado.png               # logo antiga
 │   │   │   ├── P logo.png                 # símbolo usado na documentação
 │   │   │   └── P nome.png                 # nome usado na documentação
@@ -91,7 +91,7 @@ D Fibrosync/
 │   │   ├── D css/                         # fibrosync-tokens.css, base.css, entrada.css
 │   │   │   └── D componentes/             # um CSS por componente
 │   │   ├── D icones/                      # ícones em SVG
-│   │   ├── D js/                          # tema.js, movimento.js, lembrete.js, entrada.js
+│   │   ├── D js/                          # tema, movimento, lembrete, sessao, troca-de-tela, entrada
 │   │   │   └── D componentes/             # um JS por componente interativo
 │   │   └── D marca/                       # símbolo, nome e favicon
 │   └── D views/                           # uma pasta por tela (cada pasta vira uma URL)
@@ -114,18 +114,27 @@ D Fibrosync/
 │   ├── D config/
 │   │   ├── F env.js                       # variáveis de ambiente
 │   │   └── F paths.js                     # caminhos das pastas public/
+│   ├── D controllers/                     # lê a requisição e monta a resposta (um por assunto)
 │   ├── D middlewares/
 │   │   ├── F error.middleware.js          # tratamento de erros (500)
-│   │   └── F not-found.middleware.js      # resposta 404 (página ou JSON)
-│   ├── D mocks/
-│   │   └── F estrutura.txt                # organização prevista dos dados mockados
+│   │   ├── F not-found.middleware.js      # resposta 404 (página ou JSON)
+│   │   └── F sessao.middleware.js         # sessão por cookie (401 na API sem login)
+│   ├── D mocks/                           # dados mockados (pacientes, registros, clima)
+│   │   └── F estrutura.txt                # organização e formato dos dados mockados
+│   ├── D repositories/                    # único lugar que lê e grava os mocks
 │   ├── D routes/
 │   │   ├── F index.js                     # junta os routers (API e páginas)
-│   │   └── F pages.routes.js              # serve public/views como páginas
+│   │   ├── F pages.routes.js              # serve public/views como páginas
+│   │   └── F *.routes.js                  # uma rota de /api por assunto
+│   ├── D services/                        # regras de negócio
 │   ├── F app.js                           # configuração do Express
 │   └── F server.js                        # inicia o servidor
-├── D tests/
-│   └── F smoke.test.js                    # smoke test (pnpm test e CI)
+├── D tests/                               # pnpm test e CI
+│   ├── D apoio/                           # ajudantes (entrar com sessão)
+│   ├── F smoke.test.js                    # smoke test das páginas
+│   └── F *.test.js                        # testes da API, um por assunto
+├── D .vscode/
+│   └── F settings.json                    # configurações do editor
 ├── F .env.example                         # modelo das variáveis de ambiente
 ├── F .gitignore                           # arquivos ignorados pelo Git
 ├── F CHANGELOG.md                         # histórico de mudanças do projeto

@@ -16,7 +16,7 @@ Este diretório centraliza as decisões técnicas relevantes para a arquitetura 
 | ADR | Decisão | Status | Jira | Confluence | Figma | Pull Request |
 |---|---|---|---|---|---|---|
 | [0001](0001-trunk-based-development.md) | Adoção de trunk-based development | `Accepted` | [FIB-74](https://aluno-team-zylgcwkh.atlassian.net/browse/FIB-74) | Não aplicável | Não aplicável | [#17](https://github.com/voidgateway/Fibrosync/pull/17) |
-| [0002](0002-pnpm-como-gerenciador-de-pacotes.md) | pnpm como gerenciador de pacotes | `Accepted` | [FIB-74](https://aluno-team-zylgcwkh.atlassian.net/browse/FIB-74) | Não aplicável | Não aplicável | A definir |
+| [0002](0002-pnpm-como-gerenciador-de-pacotes.md) | pnpm como gerenciador de pacotes | `Accepted` | [FIB-74](https://aluno-team-zylgcwkh.atlassian.net/browse/FIB-74) | Não aplicável | Não aplicável | [#20](https://github.com/voidgateway/Fibrosync/pull/20) |
 | [0003](0003-ci-com-github-actions.md) | CI com GitHub Actions | `Accepted` | [FIB-74](https://aluno-team-zylgcwkh.atlassian.net/browse/FIB-74) | Não aplicável | Não aplicável | [#21](https://github.com/voidgateway/Fibrosync/pull/21) |
 
 ## Estrutura dos registros

@@ -53,5 +53,24 @@
         "cidade": "Floriano"
       }
     }
+  },
+  {
+    "id": 5,
+    "nome": "Marina Rocha",
+    "email": "marina@fibrosync.com",
+    "senha": "Marina@2026",
+    "preferencias": {
+      "lembrete": {
+        "ligado": true,
+        "hora": "21:00"
+      },
+      "clima": {
+        "ligado": true,
+        "cidade": "Floriano"
+      }
+    },
+    "nascimento": "2004-08-01",
+    "peso": 75,
+    "altura": 120
   }
 ]

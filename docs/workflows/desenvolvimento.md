@@ -54,13 +54,19 @@ src/                             # servidor
 ├── app.js                       # configura o Express: assets, rotas, 404, erros
 ├── config/                      # variáveis de ambiente e caminhos
 ├── routes/
-│   ├── index.js                 # junta todos os routers
-│   └── pages.routes.js          # serve as páginas de public/views
-├── middlewares/                 # 404 e tratamento de erros
+│   ├── index.js                 # junta todos os routers (API antes das páginas)
+│   ├── pages.routes.js          # serve as páginas de public/views
+│   └── *.routes.js              # uma rota de /api por assunto
+├── controllers/                 # lê a requisição e monta a resposta
+├── services/                    # regras de negócio
+├── repositories/                # único lugar que lê e grava os dados
+├── middlewares/                 # sessão, 404 e tratamento de erros
 └── mocks/                       # dados mockados (ver src/mocks/estrutura.txt)
 
 tests/
-└── smoke.test.js                # smoke test rodado por `pnpm test` e pelo CI
+├── smoke.test.js                # smoke test das páginas
+├── *.test.js                    # testes da API, um por assunto
+└── apoio/                       # ajudantes dos testes (entrar com sessão)
 
 .github/workflows/
 └── ci.yml                       # CI: roda em todo PR para a main
@@ -149,7 +155,7 @@ A pasta `public/views/404/` contém a página mostrada quando uma URL não exist
 
 ## 7. Adicionando rotas de API
 
-Quando houver back-end, as rotas seguem a estrutura em camadas abaixo. Crie as pastas conforme forem necessárias:
+As rotas de API seguem a estrutura em camadas abaixo (as rotas que já existem estão em [Arquitetura](../architecture/overview.md#fluxo-de-dados)):
 
 ```text
 src/
@@ -162,9 +168,12 @@ src/
 Registre o novo router em [`src/routes/index.js`](../../src/routes/index.js), **antes** das páginas e sob o prefixo `/api`:
 
 ```js
-router.use('/api/pacientes', require('./pacientes.routes'));
+router.use('/api/pacientes', require('./pacientes.routes'));                        // aberta
+router.use('/api/registros', exigirSessaoNaApi, require('./registros.routes'));     // só com login
 router.use(pagesRoutes);
 ```
+
+Rotas que dependem do paciente passam pelo `exigirSessaoNaApi` ([`sessao.middleware.js`](../../src/middlewares/sessao.middleware.js)): sem sessão respondem `401`, e com sessão o controller usa `req.pacienteId`, nunca um id vindo da requisição. Crie também um `tests/<assunto>.test.js` para a rota nova.
 
 Rotas de API inexistentes respondem `404` em JSON (`{ "error": "Recurso não encontrado" }`). Ver [API](../api/overview.md).
 
@@ -198,15 +207,15 @@ Não commite `package-lock.json` nem `yarn.lock` (eles já estão no `.gitignore
 
 ## 10. Validação antes do Pull Request
 
-Rode o smoke test, que é o mesmo que o CI roda em cada PR:
+Rode os testes, os mesmos que o CI roda em cada PR:
 
 ```bash
 pnpm test
 ```
 
-Ele confere automaticamente que cada página de `public/views` abre, que seus CSS, scripts e imagens carregam, que nenhum caminho começa com `/public/` e que a página 404 funciona. Se um teste falhar, a mensagem mostra qual arquivo e qual página.
+O smoke test confere automaticamente que cada página de `public/views` abre (as do app, com sessão), que seus CSS, scripts e imagens carregam, que nenhum caminho começa com `/public/` e que a página 404 funciona. Os testes da API conferem as rotas de `/api`. Se um teste falhar, a mensagem mostra qual arquivo e qual página.
 
-O smoke test não vê a tela. Para mudanças de interface, valide também manualmente ([Estratégia de testes](../testing/strategy.md)):
+Os testes não veem a tela. Para mudanças de interface, valide também manualmente ([Estratégia de testes](../testing/strategy.md)):
 
 - [ ] `pnpm dev` sobe sem erros no terminal;
 - [ ] as páginas alteradas abrem pelo servidor (`http://localhost:3000/<pagina>/`);

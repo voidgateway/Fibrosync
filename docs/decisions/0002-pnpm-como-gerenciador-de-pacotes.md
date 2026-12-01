@@ -47,4 +47,4 @@ Fontes:
 - Jira: [FIB-74](https://aluno-team-zylgcwkh.atlassian.net/browse/FIB-74)
 - Confluence: (não aplicável)
 - Figma: (não aplicável)
-- Pull Request: (a definir)
+- Pull Request: [#20](https://github.com/voidgateway/Fibrosync/pull/20)
