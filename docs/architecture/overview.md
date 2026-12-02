@@ -53,7 +53,8 @@ Ordem em que o servidor tenta atender uma requisição:
 | `src/app.js` | Configura o Express: assets, rotas, 404 e erros | Express |
 | `src/routes/index.js` | Junta os routers (API e páginas) | `pages.routes.js` |
 | `src/routes/pages.routes.js` | Serve as pastas de `public/views` como páginas | `config/paths.js` |
-| `src/middlewares/` | Resposta 404 e tratamento de erros | `config/` |
+| `src/middlewares/` | Sessão por cookie, resposta 404 e tratamento de erros | `config/`, `services/` |
+| `src/controllers/`, `src/services/`, `src/repositories/` | A API, em três camadas (abaixo) | `src/mocks/` |
 | `src/config/` | Variáveis de ambiente e caminhos das pastas | — |
 
 A API tem três camadas: `controllers/` lê a requisição e monta a resposta, `services/` guarda as regras e `repositories/` é o único lugar que lê e grava os dados (ver [Fluxo de desenvolvimento](../workflows/desenvolvimento.md#7-adicionando-rotas-de-api)).

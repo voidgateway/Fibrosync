@@ -95,7 +95,7 @@ Os três atuam em níveis diferentes e se complementam: o Scrum organiza o traba
 - **Pequenas entregas:** incrementos pequenos facilitam a revisão e a reversão, embora o merge em `main` não signifique publicação.
 - **Propriedade coletiva e padrões de código:** a `main` compartilhada e a revisão por PR expõem o código a toda a equipe e mantêm um padrão comum.
 
-No XP, a integração contínua também depende de build e testes automatizados. O Fibrosync já roda um smoke test automatizado em cada PR; enquanto testes unitários e de integração permanecem **A definir**, a validação também depende da revisão e das evidências de cada PR.
+No XP, a integração contínua também depende de build e testes automatizados. O Fibrosync já roda o smoke test e os testes da API em cada PR; enquanto testes unitários e de ponta a ponta permanecem **A definir**, a validação também depende da revisão e das evidências de cada PR.
 
 Referências:
 
@@ -312,17 +312,17 @@ Situação das etapas de automação e entrega:
 |---|---|---|
 | Integração contínua (CI) | GitHub Actions ([ADR 0003](../decisions/0003-ci-com-github-actions.md)) | Exigir o check na proteção da `main` |
 | Lint | A definir | Ferramenta e regras |
-| Testes | Smoke test (`pnpm test`) | Testes unitários e de integração |
+| Testes | Smoke test e testes da API (`pnpm test`) | Testes unitários e de ponta a ponta |
 | Build | Não necessário | As páginas são servidas pelo Express sem etapa de build |
 | Deploy | A definir | Ambientes, gatilhos, aprovações e rollback |
 
 ### CI
 
-O workflow [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) roda em todo Pull Request para a `main` e em todo push na `main`. Ele instala as dependências com `pnpm install --frozen-lockfile` e roda o smoke test (`pnpm test`).
+O workflow [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) roda em todo Pull Request para a `main` e em todo push na `main`. Ele instala as dependências com `pnpm install --frozen-lockfile` e roda os testes (`pnpm test`: smoke test e testes da API).
 
 O resultado aparece no Pull Request como o check **CI / Instala e testa**:
 
-- **verde:** o projeto instala e as páginas, seus arquivos e a página 404 funcionam;
+- **verde:** o projeto instala, as páginas, seus arquivos e a página 404 funcionam e a API responde como esperado;
 - **vermelho:** abra o check, veja qual teste falhou e corrija na mesma branch. Um novo `push` roda o CI de novo.
 
 Rode `pnpm test` localmente antes do `push` para não depender do CI para descobrir o erro. O CI não substitui a revisão nem a [validação manual](desenvolvimento.md#10-validação-antes-do-pull-request) de mudanças de interface.

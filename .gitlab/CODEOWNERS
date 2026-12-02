@@ -14,10 +14,9 @@
 /docs @voidgateway
 
 # Páginas
-/public/views/landing-page @Laissafr
-/public/views/login-paciente @ViviannySantos-droid
-/public/views/cadastro @eujalves
-/public/views/dados-complementares @eujalves
+/public/views/landing @Laissafr
+/public/views/entrar @ViviannySantos-droid
+/public/views/criar-conta @eujalves
 
 # Stack e questões técnicas
 /src @voidgateway

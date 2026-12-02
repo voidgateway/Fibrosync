@@ -50,6 +50,8 @@ Os scripts carregam o `.env` automaticamente, se ele existir. O `.env` não é v
 |---|---|---|---|
 | `PORT` | Não | Porta do servidor (padrão `3000`) | `3000` |
 | `NODE_ENV` | Não | Ambiente de execução (padrão `development`) | `development` |
+| `PACIENTES_ARQUIVO` | Não | Troca o arquivo de pacientes (padrão `src/mocks/pacientes.json`); usada pelos testes | caminho de uma cópia temporária |
+| `REGISTROS_ARQUIVO` | Não | Troca o arquivo de registros (padrão `src/mocks/registros.json`); usada pelos testes | caminho de uma cópia temporária |
 
 ## Execução local
 
@@ -85,7 +87,7 @@ Cada pasta em `public/views/` vira uma página automaticamente. URLs que não ex
 | Verificação | Comando | Status |
 |---|---|---|
 | Lint | — | A definir |
-| Smoke test | `pnpm test` | Implementado ([Estratégia de testes](../testing/strategy.md)) |
+| Smoke test e testes da API | `pnpm test` | Implementado ([Estratégia de testes](../testing/strategy.md)) |
 | CI | Automático em cada PR | GitHub Actions ([ADR 0003](../decisions/0003-ci-com-github-actions.md)) |
 | Build | — | Não necessário: as páginas são servidas sem etapa de build |
 

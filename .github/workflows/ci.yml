@@ -1,6 +1,6 @@
 # CI do Fibrosync
 # roda a cada Pull Request para a main e a cada push na main
-# instala as dependências e roda o smoke test (tests/smoke.test.js)
+# instala as dependências e roda os testes: smoke test das páginas e testes da API (tests/*.test.js)
 # decisão registrada no ADR 0003 (docs/decisions/0003-ci-com-github-actions.md)
 
 name: CI
@@ -45,5 +45,5 @@ jobs:
       - name: Instala as dependências
         run: pnpm install --frozen-lockfile
 
-      - name: Roda o smoke test
+      - name: Roda os testes
         run: pnpm test
