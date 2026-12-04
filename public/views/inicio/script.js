@@ -224,6 +224,8 @@
     tabela.hidden = !tabela.hidden;
     this.setAttribute('aria-expanded', String(!tabela.hidden));
     this.textContent = tabela.hidden ? 'Ver em tabela' : 'Esconder tabela';
+    // ao abrir, a tela rola até a tabela (03/12/2026); com "reduzir movimento", salta direto. O foco fica no botão.
+    if (!tabela.hidden) tabela.scrollIntoView({ behavior: window.movimento.reduzido() ? 'auto' : 'smooth', block: 'start' });
   });
   var redimensionar;
   window.addEventListener('resize', function () {

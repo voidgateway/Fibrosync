@@ -119,6 +119,7 @@
   pointer-events: none;
   transform: translate(-50%, calc(-100% - var(--space-2)));
 }
+#tabela { scroll-margin-top: var(--space-6); } /* respiro acima da tabela quando "Ver em tabela" rola até ela */
 .tabela { width: 100%; margin-top: var(--space-4); border-collapse: collapse; font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); }
 .tabela th, .tabela td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border-subtle); text-align: left; }
 .tabela th { color: var(--text-secondary); font-weight: var(--weight-strong); }
