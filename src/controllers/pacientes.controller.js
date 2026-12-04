@@ -157,7 +157,7 @@ const idDaUrl = (req) => req.pacienteId;
 // número ou null (campo opcional vazio)
 const numeroOuNada = (v) => (v === null || v === undefined || v === '' ? null : Number(v));
 
-// PATCH /api/conta  { nome, email, nascimento, peso, altura }
+// PATCH /api/conta  { nome, email, nascimento, peso, altura, genero? }
 // 200 com o paciente e emailMudou; 409 quando o e-mail novo já tem conta
 function atualizarPerfil(req, res) {
   const id = idDaUrl(req);
@@ -168,6 +168,8 @@ function atualizarPerfil(req, res) {
     nascimento: texto(corpo.nascimento).trim() || null,
     peso: numeroOuNada(corpo.peso),
     altura: numeroOuNada(corpo.altura),
+    // sem o campo no pedido, o gênero fica como está
+    genero: corpo.genero === undefined ? undefined : texto(corpo.genero).trim() || null,
   });
   if (erro === 'paciente') return res.status(404).json({ error: 'Paciente não encontrado.' });
   if (erro === 'existe') return res.status(409).json({ error: 'Já existe uma conta com este e-mail.' });

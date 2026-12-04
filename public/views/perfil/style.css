@@ -1,7 +1,7 @@
 /* Perfil (aprovado em 18/11/2026). Protótipo: redesign/revisao/telas/perfil/02-prototipo.html (tela "perfil").
    Wireframe B · leitura com "Editar" por bloco: Salvar e Cancelar só naquele bloco, um bloco editando
    por vez. Uma linha com dado real sob o título, sem parabéns nem sequência.
-   Blocos: Você (nome, e-mail, senha) e Para a consulta (nascimento, peso, altura; "Tudo opcional").
+   Blocos: Foto e nome (03/12/2026, sem título), Você (e-mail, senha, gênero) e Para a consulta (nascimento, peso, altura; "Tudo opcional").
    Trocar senha (29/11/2026): formulário no próprio bloco, com a senha atual e a lista de regras da Entrada.
    Componentes: barra lateral, botões, campo, aviso. */
 
@@ -17,6 +17,34 @@
 .bloco-topo { display: flex; align-items: center; gap: var(--space-3); min-height: var(--size-control); }
 .bloco-topo h2 { margin-right: auto; font: var(--weight-strong) var(--text-h3-size)/var(--text-h3-line) var(--font-display); }
 .bloco-sub { margin-top: calc(var(--space-1) * -1); color: var(--text-secondary); font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); }
+
+/* foto e nome (03/12/2026): o card abre a página, sem título; o nome é o título (h2). Círculo de 96
+   (medida nova, sem protótipo); a imagem cobre o ícone de perfil */
+.foto-corpo { display: flex; align-items: center; gap: var(--space-5); }
+.foto-nome { margin-right: auto; font: var(--weight-strong) var(--text-h2-size)/var(--text-h2-line) var(--font-display); overflow-wrap: anywhere; }
+.foto-circulo { position: relative; display: grid; place-items: center; flex: none; width: 96px; height: 96px; border-radius: 50%; overflow: hidden; background: var(--bg-sunken); color: var(--text-secondary); box-shadow: inset 0 0 0 1px var(--border-subtle); }
+.foto-circulo .foto-icone { width: 40px; height: 40px; }
+.foto-circulo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* gênero: o mesmo segmento de Configurações (configuracoes/style.css) */
+.segmento { display: inline-flex; flex-wrap: wrap; gap: var(--space-1); padding: var(--space-1); border-radius: var(--radius-control); background: var(--bg-sunken); }
+.segmento button {
+  appearance: none;
+  min-height: calc(var(--space-6) + var(--space-2));
+  padding: 0 var(--space-4);
+  border: var(--border-width-strong) solid transparent;
+  border-radius: var(--radius-inner);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease), border-color var(--motion-fast) var(--motion-ease);
+}
+.segmento button:hover { color: var(--text-primary); }
+.segmento button[aria-checked="true"] { border-color: var(--accent); background: var(--bg-surface); color: var(--text-primary); font-weight: var(--weight-strong); }
+[data-theme="dark"] .segmento button[aria-checked="true"] { background: linear-gradient(180deg, color-mix(in oklab, var(--bg-surface), var(--text-primary) 6%), var(--bg-surface)); }
+.campo > .segmento { justify-self: start; width: fit-content; margin-top: var(--space-2); }
+.genero-outro { max-width: calc(50% - var(--space-2)); } /* a mesma largura do e-mail */
+@media (max-width: 760px) { .genero-outro { max-width: none; } }
 
 /* leitura */
 .linhas { margin-top: var(--space-2); }

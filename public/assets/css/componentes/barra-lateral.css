@@ -70,6 +70,8 @@
 .barra-nav a[aria-disabled="true"] { color: var(--state-disabled-text); cursor: default; }
 .barra-nav a[aria-disabled="true"]:hover { background: transparent; color: var(--state-disabled-text); }
 .barra-nav .icone { width: 26px; height: 26px; }
+/* foto de perfil no lugar do ícone de "Perfil" (03/12/2026): o servidor troca no HTML (pages.routes.js) */
+.barra-foto { flex: none; width: 26px; height: 26px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--border-subtle); }
 
 .barra-rodape { margin-top: auto; }
 .barra-rodape a { color: var(--text-tertiary); }

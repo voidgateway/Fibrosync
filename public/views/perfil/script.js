@@ -55,6 +55,23 @@
     var d = new Date(iso + 'T00:00:00');
     return isNaN(d) || d.getDate() !== Number(m[1]) ? null : iso;
   }
+  // Máscara da data (03/12/2026): a pessoa digita só os números e as barras entram sozinhas (14031988 -> 14/03/1988).
+  // A barra só aparece quando vem número depois dela, então apagar não trava numa barra. O cursor fica
+  // depois do mesmo número de dígitos em que estava, para editar no meio também funcionar.
+  function formatarData(digitos) {
+    return digitos.slice(0, 2) + (digitos.length > 2 ? '/' + digitos.slice(2, 4) : '') + (digitos.length > 4 ? '/' + digitos.slice(4, 8) : '');
+  }
+  function mascaraDeData(input) {
+    input.addEventListener('input', function () {
+      var antes = input.value.slice(0, input.selectionStart).replace(/\D/g, '').length;
+      var novo = formatarData(input.value.replace(/\D/g, '').slice(0, 8));
+      if (novo === input.value) return;
+      input.value = novo;
+      var pos = 0;
+      for (var vistos = 0; pos < novo.length && vistos < antes; pos++) if (/\d/.test(novo[pos])) vistos++;
+      input.setSelectionRange(pos, pos);
+    });
+  }
   var virgula = function (v) { return String(v).replace('.', ','); };
   var altura = function (cm) { return (cm / 100).toFixed(2).replace('.', ',') + ' m'; };
 
@@ -86,13 +103,53 @@
   };
 
   // ---------- os blocos ----------
+  // Foto e nome (03/12/2026): o card abre a página com a foto e o nome, sem título; "Editar" abre o nome
+  // e o botão de foto. Escolher uma foto ainda não existe e avisa; a foto só vem dos mocks.
+  // Sem foto (ou se ela não carregar), o ícone de perfil no círculo.
+  var fotoDe = function (p) { return p && typeof p.foto === 'string' && /^https?:\/\/\S+$/i.test(p.foto.trim()) ? p.foto.trim() : ''; };
+  function circulo() {
+    var url = fotoDe(P);
+    return '<span class="foto-circulo">' + icone('perfil', 'foto-icone') + (url ? '<img src="' + texto(url) + '" alt="Sua foto">' : '') + '</span>';
+  }
+  function desenharFoto() {
+    var caixa = $('#foto');
+    if (editando === 'foto') {
+      caixa.innerHTML = '<h2 class="visualmente-oculto" id="foto-t">Foto e nome</h2>'
+        + '<form data-form="foto" novalidate><div class="foto-corpo">' + circulo()
+        + '<button type="button" class="btn btn-secondary" data-escolher-foto>' + (fotoDe(P) ? 'Trocar foto' : 'Escolher foto') + '</button></div>'
+        + '<div class="campos dois">' + campo('nome', 'Nome', { valor: P.nome, atributos: ' autocomplete="name"' }) + '</div>'
+        + acoes() + '</form>';
+      $('[data-escolher-foto]').addEventListener('click', function () { window.aviso.mostrar('Em breve dá para escolher uma foto.'); });
+    } else {
+      caixa.innerHTML = '<div class="foto-corpo">' + circulo() + '<h2 class="foto-nome" id="foto-t">' + texto(P.nome) + '</h2>' + botaoEditar('foto') + '</div>';
+    }
+    var img = caixa.querySelector('img');
+    if (img) img.addEventListener('error', function () { img.remove(); });
+  }
+
+  // Gênero (03/12/2026): opções + "Outro" com campo para escrever; opcional, toque de novo para desmarcar.
+  var GENEROS = ['Mulher', 'Homem', 'Não binário', 'Prefiro não dizer'];
+  function segmentoGenero() {
+    var g = P.genero || '';
+    var outro = g && GENEROS.indexOf(g) === -1;
+    var opcoes = GENEROS.slice(0, 3).concat('Outro', GENEROS[3]);
+    return '<div class="campo"><span class="campo-rotulo" id="genero-t">Gênero</span>'
+      + '<div class="segmento" role="radiogroup" aria-labelledby="genero-t" data-genero>'
+      + opcoes.map(function (o) {
+        var marcado = o === 'Outro' ? outro : o === g;
+        return '<button type="button" role="radio" aria-checked="' + marcado + '" data-valor="' + texto(o) + '">' + texto(o) + '</button>';
+      }).join('')
+      + '</div></div>'
+      + '<div class="genero-outro"' + (outro ? '' : ' hidden') + '>' + campo('genero-outro', 'Como você se descreve', { valor: outro ? g : '', atributos: ' maxlength="40"' }) + '</div>';
+  }
+
   function desenharVoce() {
     var caixa = $('#voce');
     var corpo;
     if (editando === 'voce') {
       corpo = '<form data-form="voce" novalidate><div class="campos dois">'
-        + campo('nome', 'Nome', { valor: P.nome, atributos: ' autocomplete="name"' })
         + campo('email', 'E-mail', { valor: P.email, atributos: ' type="email" autocomplete="email"', dica: 'Se trocar, mandamos um link para confirmar o e-mail novo.' })
+        + '</div><div class="campos">' + segmentoGenero()
         + '</div>' + acoes() + '</form>';
     } else if (editando === 'senha') {
       corpo = '<form data-form="senha" novalidate><div class="campos dois">'
@@ -100,8 +157,9 @@
         + campo('senha-nova', 'Senha nova', { atributos: ' type="password" autocomplete="new-password"', senha: true, regras: true })
         + '</div>' + acoes('Salvar senha nova') + '</form>';
     } else {
-      corpo = '<div class="linhas">' + linha('Nome', P.nome) + linha('E-mail', P.email)
-        + linha('Senha', '••••••••', editando ? '<span></span>' : '<button type="button" class="btn btn-quiet" data-editar="senha">Trocar senha</button>') + '</div>';
+      corpo = '<div class="linhas">' + linha('E-mail', P.email)
+        + linha('Senha', '••••••••', editando ? '<span></span>' : '<button type="button" class="btn btn-quiet" data-editar="senha">Trocar senha</button>')
+        + linha('Gênero', P.genero || '') + '</div>';
     }
     caixa.innerHTML = '<div class="bloco-topo"><h2 id="voce-t">Você</h2>' + (editando === 'voce' || editando === 'senha' ? '' : botaoEditar('voce')) + '</div>' + corpo;
   }
@@ -121,6 +179,7 @@
   }
 
   function desenhar() {
+    desenharFoto();
     desenharVoce();
     desenharConsulta();
     ligar();
@@ -151,9 +210,22 @@
     form.querySelector('[data-cancelar]').addEventListener('click', function () { fechar(bloco); });
     form.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(bloco); });
 
-    if (bloco === 'voce') {
+    if (bloco === 'foto') {
       window.campo.validarAoSair($('#nome'), function (v) { return v ? '' : MSG.nomeVazio; });
+    }
+    if (bloco === 'voce') {
       window.campo.validarAoSair($('#email'), function (v) { return !v ? MSG.emailVazio : /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : MSG.emailRuim; });
+      // gênero: um toque marca, outro toque na mesma opção desmarca; "Outro" abre o campo para escrever
+      var grupo = form.querySelector('[data-genero]');
+      grupo.addEventListener('click', function (e) {
+        var b = e.target.closest('[role="radio"]');
+        if (!b) return;
+        var marcar = b.getAttribute('aria-checked') !== 'true';
+        grupo.querySelectorAll('[role="radio"]').forEach(function (x) { x.setAttribute('aria-checked', String(marcar && x === b)); });
+        var outro = form.querySelector('.genero-outro');
+        outro.hidden = !(marcar && b.dataset.valor === 'Outro');
+        if (!outro.hidden) $('#genero-outro').focus();
+      });
     }
     if (bloco === 'senha') {
       var nova = $('#senha-nova');
@@ -170,6 +242,7 @@
       window.campo.validarAoSair(nova, function (v, input) { return faltaNaSenha(input.value); });
     }
     if (bloco === 'consulta') {
+      mascaraDeData($('#nascimento'));
       // o erro diz o que está errado: o formato, uma data que não existe ou uma data depois de hoje
       window.campo.validarAoSair($('#nascimento'), function (v) {
         if (!v) return '';
@@ -221,10 +294,18 @@
   }
 
   function salvarPerfil(bloco) {
-    var dados = { nome: P.nome, email: P.email, nascimento: P.nascimento || '', peso: P.peso === null || P.peso === undefined ? '' : P.peso, altura: P.altura === null || P.altura === undefined ? '' : P.altura };
-    if (bloco === 'voce') {
+    var dados = { nome: P.nome, email: P.email, nascimento: P.nascimento || '', peso: P.peso === null || P.peso === undefined ? '' : P.peso, altura: P.altura === null || P.altura === undefined ? '' : P.altura, genero: P.genero || '' };
+    if (bloco === 'foto') {
       dados.nome = $('#nome').value.trim();
+    } else if (bloco === 'voce') {
       dados.email = $('#email').value.trim();
+      var marcado = document.querySelector('[data-genero] [aria-checked="true"]');
+      dados.genero = !marcado ? '' : marcado.dataset.valor === 'Outro' ? $('#genero-outro').value.trim() : marcado.dataset.valor;
+      if (marcado && marcado.dataset.valor === 'Outro' && !dados.genero) {
+        var vazio = new Error('Escreva como você se descreve, ou escolha outra opção.');
+        vazio.campo = $('#genero-outro');
+        return Promise.reject(vazio);
+      }
     } else {
       dados.nascimento = $('#nascimento').value.trim() ? paraIso($('#nascimento').value) : '';
       dados.peso = $('#peso').value.trim() ? Number($('#peso').value.replace(',', '.')) : '';

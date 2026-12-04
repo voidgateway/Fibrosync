@@ -167,7 +167,7 @@
   // ---------- relatório: período e o que entra ----------
   var INCLUI = [
     ['dor', 'Dor de cada dia', true], ['onde', 'Onde doeu', true], ['sono', 'Sono', true], ['cansaco', 'Cansaço', true],
-    ['humor', 'Humor', false], ['obs', 'Observações', false], ['corpo', 'Peso, altura e idade (do seu Perfil)', false],
+    ['humor', 'Humor', false], ['obs', 'Observações', false], ['corpo', 'Gênero, idade, peso e altura (do seu Perfil)', false],
   ];
   $('#inclui').innerHTML = INCLUI.map(function (i) {
     return '<label class="caixa"><input type="checkbox" data-inclui="' + i[0] + '"' + (i[2] ? ' checked' : '') + '>'
@@ -256,7 +256,8 @@
     var html = '<h1>Relatório para a consulta</h1>'
       + '<p class="rel-sub">' + texto(P.nome) + ' · ' + curta(I.de) + ' – ' + curta(I.ate) + ' de ' + paraData(I.ate).getFullYear() + ' · ' + regs.length + ' de ' + dias + ' dias registrados</p>';
     if (inc.corpo) {
-      var corpo = [P.nascimento ? idade(P.nascimento, H.hoje) + ' anos' : '', P.peso ? virgula(P.peso) + ' kg' : '', P.altura ? (P.altura / 100).toFixed(2).replace('.', ',') + ' m' : ''].filter(Boolean);
+      // gênero junto da idade (03/12/2026); "Prefiro não dizer" não entra
+      var corpo = [P.genero && P.genero !== 'Prefiro não dizer' ? texto(P.genero) : '', P.nascimento ? idade(P.nascimento, H.hoje) + ' anos' : '', P.peso ? virgula(P.peso) + ' kg' : '', P.altura ? (P.altura / 100).toFixed(2).replace('.', ',') + ' m' : ''].filter(Boolean);
       if (corpo.length) html += '<p class="rel-sub">' + corpo.join(' · ') + '</p>';
     }
     if (!regs.length) {

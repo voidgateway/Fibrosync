@@ -43,6 +43,7 @@
     "email": "josue@fibrosync.com",
     "senha": "97RXztWKqrbfrS5@",
     "emailConfirmado": true,
+    "foto": "https://preview.redd.it/probably-the-hardest-picture-of-anthony-daniels-to-date-v0-6kkp7pqv4tbd1.jpeg?auto=webp&s=64b8c935c3b36077a94add2e5fb7ec77f47814b1",
     "preferencias": {
       "lembrete": {
         "ligado": false,
@@ -52,7 +53,11 @@
         "ligado": true,
         "cidade": "Floriano"
       }
-    }
+    },
+    "nascimento": "2004-08-01",
+    "peso": 65,
+    "altura": 170,
+    "genero": "Homem"
   },
   {
     "id": 5,

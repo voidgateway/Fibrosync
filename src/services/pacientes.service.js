@@ -113,6 +113,7 @@ function confirmarEmail(token) {
 
 // ---------- perfil (redesign, Perfil de 18/11/2026) ----------
 // Nome e e-mail obrigatórios; nascimento, peso e altura opcionais ("Tudo opcional").
+// Gênero (03/12/2026) opcional: uma das opções da tela ou o que a pessoa escrever em "Outro" (até 40 letras).
 // Trocar o e-mail pede confirmar o novo (o link sai no terminal, como no cadastro).
 const dataValida = (t) => /^\d{4}-\d{2}-\d{2}$/.test(t) && new Date(`${t}T00:00:00Z`).toISOString().slice(0, 10) === t;
 
@@ -125,6 +126,7 @@ function problemaNoPerfil(dados, hoje = new Date()) {
   }
   if (dados.peso !== null && !(typeof dados.peso === 'number' && dados.peso >= 20 && dados.peso <= 400)) return 'Confira o peso, em kg.';
   if (dados.altura !== null && !(Number.isInteger(dados.altura) && dados.altura >= 50 && dados.altura <= 250)) return 'Confira a altura, em cm.';
+  if (dados.genero !== null && dados.genero !== undefined && !(typeof dados.genero === 'string' && dados.genero.length <= 40)) return 'Confira o gênero: até 40 letras.';
   return null;
 }
 
@@ -139,6 +141,7 @@ function atualizarPerfil(id, dados) {
   if (emailMudou && pacientesRepository.buscarPorEmail(dados.email)) return { erro: 'existe' };
 
   const campos = { nome: dados.nome, email: dados.email, nascimento: dados.nascimento, peso: dados.peso, altura: dados.altura };
+  if (dados.genero !== undefined) campos.genero = dados.genero;
   if (emailMudou) campos.emailConfirmado = false;
   return { paciente: semSenha(pacientesRepository.atualizar(id, campos)), emailMudou };
 }
@@ -194,6 +197,14 @@ function apagarConta(id) {
   return pacientesRepository.apagar(id);
 }
 
+// ---------- foto de perfil (03/12/2026) ----------
+// Por ora só vem dos mocks (campo "foto", uma URL); enviar foto ainda não existe.
+// Só endereços http(s): nada de javascript: ou data: dentro do src.
+function fotoDe(paciente) {
+  const foto = paciente && typeof paciente.foto === 'string' ? paciente.foto.trim() : '';
+  return /^https?:\/\/\S+$/i.test(foto) ? foto : null;
+}
+
 // a senha nunca sai do servidor
 function semSenha(paciente) {
   const { senha, ...resto } = paciente;
@@ -217,4 +228,5 @@ module.exports = {
   atualizarPreferencias,
   apagarRegistros,
   apagarConta,
+  fotoDe,
 };

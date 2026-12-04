@@ -60,6 +60,9 @@ dor -> uma medida sem hora, areas -> regioes, sintomas.fadiga -> cansaco.
 formato de um paciente (pacientes.json): { id, nome, email, senha, emailConfirmado }
 emailConfirmado só existe nas contas criadas pelo cadastro (false até confirmar);
 sem o campo, a conta conta como confirmada.
+foto (opcional, 03/12/2026): URL http(s) da foto de perfil, mostrada no Perfil e na barra lateral.
+Ainda não dá para enviar foto pelo app; por ora ela só vem daqui. A do paciente 4 é provisória (Unsplash).
+genero (opcional, 03/12/2026): "Mulher", "Homem", "Não binário", "Prefiro não dizer" ou o texto de "Outro" (até 40).
 
 fluxo
 
