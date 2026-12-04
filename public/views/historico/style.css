@@ -70,7 +70,7 @@
 .busca-sugestoes time { font: var(--weight-strong) var(--text-caption-size)/var(--text-body-line) var(--font-text); color: var(--text-secondary); }
 .busca-sugestoes span { font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); }
 .busca-sugestoes .nenhuma { padding: var(--space-2) var(--space-3); }
-mark { padding: 0 2px; border-radius: 3px; background: var(--accent-subtle); color: inherit; box-shadow: inset 0 calc(var(--border-width-strong) * -1) 0 var(--accent); } /* 2 e 3 px: medidas do protótipo */
+mark { padding: 0 2px; border-radius: 3px; background: var(--accent-subtle); color: inherit; } /* 2 e 3 px: medidas do protótipo; a barra de baixo saiu em 03/12/2026 (sinal de slop) */
 
 /* ---------- cabeçalho do mês ---------- */
 .mes-topo { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); }
@@ -104,7 +104,9 @@ mark { padding: 0 2px; border-radius: 3px; background: var(--accent-subtle); col
 .calendario-dia .dia-pendente { position: absolute; left: var(--space-3); bottom: var(--space-2); font: var(--weight-regular) var(--text-caption-size)/1 var(--font-text); color: var(--text-tertiary); }
 [data-theme="dark"] .calendario-dia .dia-pendente { color: var(--text-secondary); }
 .calendario-dia .dia-marca { position: absolute; top: var(--space-2); right: var(--space-3); width: 18px; height: 18px; color: var(--accent); } /* 18: medida do protótipo */
-.calendario-dia.hoje .dia-marca { top: auto; bottom: var(--space-3); }
+/* hoje: o canto de cima é do rótulo "hoje"; a marca fica logo acima da barra de dor (6 de altura),
+   que pode ocupar a largura toda (03/12/2026; antes ficava por baixo da barra, como no protótipo) */
+.calendario-dia.hoje .dia-marca { top: auto; bottom: calc(var(--calendario-respiro) + 6px + var(--space-1)); }
 .calendario-dia { transition: border-color var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease), opacity var(--motion-base) var(--motion-ease); }
 /* escuro (protótipo): borda das células um pouco mais visível e o tracejado do futuro mais forte */
 [data-theme="dark"] .calendario-grande .calendario-dia { border-color: color-mix(in oklab, var(--border-subtle), var(--text-tertiary) 30%); }
