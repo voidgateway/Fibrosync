@@ -3,6 +3,7 @@ const path = require('node:path');
 const express = require('express');
 const dadosIniciaisService = require('../services/dados-iniciais.service');
 const pacientesService = require('../services/pacientes.service');
+const barraLateralService = require('../services/barra-lateral.service');
 const { VIEWS_DIR } = require('../config/paths');
 const notFound = require('../middlewares/not-found.middleware');
 const { fecharSessao } = require('../middlewares/sessao.middleware');
@@ -34,16 +35,11 @@ Object.keys(ANTIGOS).forEach((antigo) => {
   });
 });
 
-// ---------- foto de perfil na barra lateral (03/12/2026) ----------
-// Com foto, o item "Perfil" troca o ícone pela foto; sem foto (ou se ela não carregar), fica o ícone.
+// ---------- barra lateral (03/12/2026) ----------
+// Ícones em SVG embutido (cada um com o seu gesto) e a foto de perfil no lugar do ícone de "Perfil".
 // Vai no HTML, como os dados iniciais: a barra nasce pronta e não pisca na troca de página.
-const ICONE_PERFIL = '<span class="icone" style="--icone: url(../../assets/icones/perfil.svg)" aria-hidden="true"></span>';
-function comFotoNaBarra(html, pacienteId) {
-  const foto = pacientesService.fotoDe(pacientesService.buscarPorId(pacienteId));
-  if (!foto) return html;
-  const atributo = foto.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-  const img = `<img class="barra-foto" src="${atributo}" alt="" onerror="this.previousElementSibling.hidden=false;this.remove()">`;
-  return html.replace(ICONE_PERFIL, `${ICONE_PERFIL.replace('<span ', '<span hidden ')}${img}`);
+function comBarraPronta(html, pacienteId) {
+  return barraLateralService.montar(html, pacientesService.fotoDe(pacientesService.buscarPorId(pacienteId)));
 }
 
 // ---------- sessão nas páginas ----------
@@ -61,7 +57,7 @@ router.get(DO_APP.flatMap((p) => [`/${p}/`, `/${p}/index.html`]), (req, res, nex
     // "<" escapado: nenhum texto do usuário fecha o <script> nem abre comentário
     const json = JSON.stringify(dados).replace(/</g, '\\u003c');
     const bloco = `<script type="application/json" id="dados-iniciais">${json}</script>\n`;
-    return res.type('html').send(comFotoNaBarra(html.replace('</head>', `${bloco}</head>`), req.pacienteId));
+    return res.type('html').send(comBarraPronta(html.replace('</head>', `${bloco}</head>`), req.pacienteId));
   });
 });
 // quem já entrou não precisa de Entrar nem de Criar conta

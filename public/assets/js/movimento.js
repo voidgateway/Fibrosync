@@ -85,6 +85,27 @@
     });
   }
 
+  // Ícones da barra lateral (03/12/2026): ao entrar o ponteiro ou o foco do teclado num item, o ícone faz
+  // o seu gesto (CSS em barra-lateral.css). Uma vez por entrada; a classe só sai quando a última parte
+  // termina, então o gesto não corta se o ponteiro sair no meio. O item da página atual não se move.
+  function gestoNaBarra(item) {
+    if (reduzido() || item.classList.contains('gesto') || item.getAttribute('aria-current') === 'page') return;
+    item.classList.add('gesto');
+    var partes = item.getAnimations({ subtree: true });
+    if (!partes.length) { item.classList.remove('gesto'); return; }
+    Promise.all(partes.map(function (a) { return a.finished.catch(function () {}); })).then(function () {
+      item.classList.remove('gesto');
+    });
+  }
+  document.addEventListener('pointerover', function (e) {
+    var item = e.target.closest && e.target.closest('.barra-nav a');
+    if (item && !item.contains(e.relatedTarget)) gestoNaBarra(item);
+  });
+  document.addEventListener('focusin', function (e) {
+    var item = e.target.closest && e.target.closest('.barra-nav a');
+    if (item && item.matches(':focus-visible')) gestoNaBarra(item);
+  });
+
   window.movimento = {
     reduzido: reduzido,
     token: token,

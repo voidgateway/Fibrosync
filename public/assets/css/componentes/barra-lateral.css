@@ -70,8 +70,59 @@
 .barra-nav a[aria-disabled="true"] { color: var(--state-disabled-text); cursor: default; }
 .barra-nav a[aria-disabled="true"]:hover { background: transparent; color: var(--state-disabled-text); }
 .barra-nav .icone { width: 26px; height: 26px; }
-/* foto de perfil no lugar do ícone de "Perfil" (03/12/2026): o servidor troca no HTML (pages.routes.js) */
+/* foto de perfil no lugar do ícone de "Perfil" (03/12/2026): o servidor troca no HTML (barra-lateral.service.js) */
 .barra-foto { flex: none; width: 26px; height: 26px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--border-subtle); }
+
+/* ---------- ícones que fazem um gesto ao passar o mouse (03/12/2026) ----------
+   Demo aprovada: redesign/revisao/movimento/04-icones-barra.html. O servidor troca os ícones da barra
+   por SVG embutido (barra-lateral.service.js) e o movimento.js põe .gesto no item ao entrar o ponteiro
+   ou o foco do teclado, e tira no fim: o gesto acontece uma vez e sempre termina. O item da página atual
+   não se move. Todos seguem a curva da mola contida (fs-mola, 420 ms), em deslocamento e giro.
+   Reduzir movimento: nenhum gesto, só a cor do hover. */
+.icone-barra { flex: none; width: 26px; height: 26px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.icone-barra [data-parte] { transform-box: view-box; }
+.icone-barra [data-parte="ponto"] { stroke-width: 2.6; transform-origin: var(--origem); }
+/* Configurações: o botão, preenchido com o fundo do item, cobre a linha (parado, igual ao desenho do set) */
+.icone-barra [data-parte="botao"] { fill: var(--bg-surface); transition: fill var(--motion-fast) var(--motion-ease); }
+.barra-nav a:hover [data-parte="botao"] { fill: var(--bg-sunken); }
+.barra-nav a[aria-current="page"] [data-parte="botao"] { fill: var(--accent-subtle); }
+
+@keyframes fs-icone-mola {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  8%   { transform: translate(calc(var(--x, 0px) *  .87), calc(var(--y, 0px) *  .87)) rotate(calc(var(--giro, 0deg) *  .87)); }
+  16%  { transform: translate(var(--x, 0px), var(--y, 0px)) rotate(var(--giro, 0deg)); }
+  24%  { transform: translate(calc(var(--x, 0px) *  .66), calc(var(--y, 0px) *  .66)) rotate(calc(var(--giro, 0deg) *  .66)); }
+  32%  { transform: translate(calc(var(--x, 0px) *  .27), calc(var(--y, 0px) *  .27)) rotate(calc(var(--giro, 0deg) *  .27)); }
+  50%  { transform: translate(calc(var(--x, 0px) * -.16), calc(var(--y, 0px) * -.16)) rotate(calc(var(--giro, 0deg) * -.16)); }
+  70%  { transform: translate(calc(var(--x, 0px) * -.05), calc(var(--y, 0px) * -.05)) rotate(calc(var(--giro, 0deg) * -.05)); }
+  85%  { transform: translate(calc(var(--x, 0px) *  .02), calc(var(--y, 0px) *  .02)) rotate(calc(var(--giro, 0deg) *  .02)); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes fs-icone-volta { to { transform: rotate(-360deg); } }
+@keyframes fs-icone-desenha { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fs-icone-ponto { 0%, 40% { transform: scale(0); } 100% { transform: scale(1); } }
+
+/* Início: o telhado se ergue e assenta */
+.gesto [data-parte="telhado"] { --y: -1.6px; animation: fs-icone-mola var(--motion-spring) linear; }
+/* Histórico: os ponteiros dão uma volta para trás */
+.gesto [data-parte="ponteiros"] { transform-origin: 12px 12px; animation: fs-icone-volta var(--motion-spring) var(--motion-ease); }
+/* Padrões: a linha se desenha e os pontos aparecem quando ela passa */
+.gesto [data-parte="linha"] { stroke-dasharray: 1; animation: fs-icone-desenha var(--motion-spring) var(--motion-ease); }
+.gesto [data-parte="ponto"] { animation: fs-icone-ponto var(--motion-spring) var(--motion-ease) calc(var(--motion-spring) * var(--quando, 0)) both; }
+/* Perfil: a cabeça acena; com foto, a foto faz a mola do sistema */
+.gesto [data-parte="cabeca"] { --giro: -14deg; transform-origin: 12px 12px; animation: fs-icone-mola var(--motion-spring) linear; }
+.gesto .barra-foto { animation: fs-mola var(--motion-spring) linear; }
+/* Configurações: os três botões deslizam no trilho, cada um para um lado */
+.gesto [data-parte="botao"] { animation: fs-icone-mola var(--motion-spring) linear; }
+/* Sair: a seta sai pela porta e volta */
+.gesto [data-parte="seta"] { --x: 2.4px; animation: fs-icone-mola var(--motion-spring) linear; }
+
+@media (forced-colors: active) { .icone-barra [data-parte="botao"] { fill: Canvas; } }
+
+:root[data-movimento="reduzir"] .gesto * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-movimento]) .gesto * { animation: none !important; }
+}
 
 .barra-rodape { margin-top: auto; }
 .barra-rodape a { color: var(--text-tertiary); }
