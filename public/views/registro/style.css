@@ -54,6 +54,9 @@
 .card-topo h2, .card-recolhido summary > span:first-child { font: var(--weight-strong) var(--text-h3-size)/var(--text-h3-line) var(--font-display); }
 .card-nota { font: var(--weight-regular) var(--text-caption-size)/var(--text-caption-line) var(--font-text); color: var(--text-secondary); }
 .registro-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+/* Humor: "Limpar" como o da régua (03/12/2026), no lugar da dica, na linha do título (40 de altura, botão de 32) */
+#b-humor { position: relative; }
+.humor-limpar { position: absolute; top: calc(var(--space-5) + var(--space-1)); right: var(--space-6); } /* o padding do .card + (40 − 32) / 2 */
 
 /* medidas anteriores do dia */
 .registro-antes {
@@ -201,6 +204,7 @@ details[open] > summary .icone { transform: rotate(180deg); }
   .registro { padding: var(--space-5) var(--space-4) var(--space-8); }
   .registro-topo { flex-wrap: wrap; }
   .card { padding: var(--space-5); }
+  .humor-limpar { right: var(--space-5); }
   .card-recolhido summary { padding: var(--space-5); }
   .card-recolhido .campo { padding: 0 var(--space-5) var(--space-5); }
   .registro-topo { position: relative; }

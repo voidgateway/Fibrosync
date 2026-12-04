@@ -87,7 +87,21 @@
     aoMudar: function (v) { S.cansaco = v; mexeu(); },
   });
   var humor = window.humorLista.ligar($('#humor'), {
-    aoMudar: function (lista) { S.humor = lista; mexeu(); },
+    aoMudar: function (lista) { S.humor = lista; mexeu(); limparDoHumor(); },
+  });
+  // "Limpar" do Humor (03/12/2026), como o da régua: aparece só com algo marcado, no lugar da dica;
+  // desmarca tudo sem mola e devolve o foco ao primeiro humor
+  function limparDoHumor() {
+    var mostra = S.humor.length > 0 && !$('#humor input').disabled;
+    $('#humor-limpar').hidden = !mostra;
+    $('#humor-nota').hidden = mostra;
+  }
+  $('#humor-limpar').addEventListener('click', function () {
+    S.humor = [];
+    humor.definir([]);
+    mexeu();
+    limparDoHumor();
+    $('#humor input').focus();
   });
   var mapa = window.corpo.ligar($('#mapa'), {
     aoMudar: function (regioes) { S.regioes = regioes; mexeu(); },
@@ -185,6 +199,7 @@
     reguaDor.definir(S.dor);
     reguaCansaco.definir(S.cansaco);
     humor.definir(S.humor);
+    limparDoHumor();
     mapa.definir(S.regioes);
     horas.value = S.horas;
     acordes.value = S.acordes;
@@ -487,6 +502,7 @@
     $('#dor').disabled = true;
     $('#cansaco').disabled = true;
     humor.desabilitar(true);
+    limparDoHumor();
     mapa.desabilitar(true);
     document.querySelectorAll('#acordou input').forEach(function (r) { r.disabled = true; });
     [horas, acordes, $('#deitou'), $('#levantou'), $('#obs')].forEach(function (campo) { campo.readOnly = true; });
