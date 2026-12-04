@@ -66,13 +66,42 @@
   }
 
   // ---------- índice: marca a seção visível ----------
-  var olhar = new IntersectionObserver(function (entradas) {
-    var visivel = entradas.filter(function (e) { return e.isIntersecting; })
-      .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; })[0];
-    if (!visivel) return;
-    $$('[data-indice]').forEach(function (a) { a.setAttribute('aria-current', String(a.dataset.indice === visivel.target.id)); });
-  }, { rootMargin: '-10% 0px -70% 0px' });
-  $$('.secao').forEach(function (s) { olhar.observe(s); });
+  // Vale a última seção cujo topo já passou da linha a 30% da janela. No fim da página vale a última
+  // seção: "Apagar" é curta e nunca chega à linha (03/12/2026, antes ficava "Seus dados" marcado).
+  var secoes = $$('.secao');
+  function marcarIndice() {
+    var linha = window.innerHeight * 0.3;
+    var atual = secoes[0];
+    secoes.forEach(function (s) { if (s.getBoundingClientRect().top <= linha) atual = s; });
+    var noFim = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    if (noFim) atual = secoes[secoes.length - 1];
+    $$('[data-indice]').forEach(function (a) { a.setAttribute('aria-current', String(a.dataset.indice === atual.id)); });
+  }
+  // Clicar num item marca esse item até a rolagem que o clique causou terminar: no fim da página,
+  // "Seus dados" não tem para onde rolar e a regra acima marcaria "Apagar".
+  // "Fim da rolagem" = 150 ms sem evento de scroll (o scrollend nativo não existe em todo navegador).
+  var clicado = false;
+  var parou = 0;
+  function soltarDepois() {
+    clearTimeout(parou);
+    parou = setTimeout(function () { clicado = false; }, 150);
+  }
+  $$('[data-indice]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      clicado = true;
+      $$('[data-indice]').forEach(function (b) { b.setAttribute('aria-current', String(b === a)); });
+      soltarDepois(); // sem nada para rolar, solta sozinho; rolando, cada scroll adia
+    });
+  });
+  var quadro = 0;
+  function aoRolar() {
+    if (clicado) { soltarDepois(); return; }
+    if (quadro) return;
+    quadro = requestAnimationFrame(function () { quadro = 0; marcarIndice(); });
+  }
+  window.addEventListener('scroll', aoRolar, { passive: true });
+  window.addEventListener('resize', aoRolar);
+  marcarIndice();
 
   // ---------- lembrete ----------
   var lembrete = $('#lembrete-ligado');
